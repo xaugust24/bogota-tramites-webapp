@@ -39,6 +39,18 @@
   var ensenadas = leerJson(CLAVE_ENSENADAS, []);
   if (!Array.isArray(ensenadas)) ensenadas = [];
   var ensenanzaPendiente = null; /* {pregunta} cuando se pulsa "Ensenar respuesta" en un mensaje del bot */
+  var memoriaEntries = null;
+  var datosInst = null;
+  fetch("data/chat-memory.md")
+    .then(function (r) { return r.ok ? r.text() : null; })
+    .then(function (txt) {
+      memoriaEntries = (txt && window.ChatCore) ? window.ChatCore.parsearMemory(txt) : null;
+    })
+    .catch(function () { memoriaEntries = null; });
+  fetch("data/instituciones-educativas.json")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { datosInst = d; })
+    .catch(function () { datosInst = null; });
 
   function guardarSesion() {
     if (sesion.historial.length > MAX_HISTORIAL) {
@@ -189,7 +201,7 @@
 
     /* Conversación normal: el núcleo NO hace red. */
     agregarTurno("tu", texto, null);
-    var respuesta = window.ChatCore.responder(texto, sesion.estado, ensenadas, datosTM);
+    var respuesta = window.ChatCore.responder(texto, sesion.estado, ensenadas, datosTM, memoriaEntries, datosInst);
     agregarTurno("bot", respuesta.texto, respuesta);
     guardarSesion();
     pintarHistorial();

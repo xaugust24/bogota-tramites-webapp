@@ -233,16 +233,16 @@
   /* Alias curados de localidad -> estacion/portal principal verificado en el grafo GIS oficial.
      Si una localidad tiene varias opciones reales, se listan (respuesta ambigua con 2-3 opciones). */
   var ALIAS_LOCALIDAD = [
-    { clave: "suba", estaciones: ["portal-suba"] },
-    { clave: "bosa", estaciones: ["portal-sur-jfk-coop-financiera"] },
-    { clave: "kennedy", estaciones: ["portal-americas"] },
-    { clave: "engativa", estaciones: ["portal-80", "portal-el-dorado-c-c-nuestro-bogota"] },
-    { clave: "fontibon", estaciones: ["portal-el-dorado-c-c-nuestro-bogota"] },
-    { clave: "usaquen", estaciones: ["portal-norte-unicervantes"] },
-    { clave: "tunjuelito", estaciones: ["portal-tunal"] },
-    { clave: "ciudad bolivar", estaciones: ["portal-tunal"] },
-    { clave: "san cristobal", estaciones: ["portal-20-de-julio"] },
-    { clave: "usme", estaciones: ["portal-usme"] }
+    { clave: "suba", nombre: "Suba", estaciones: ["portal-suba"] },
+    { clave: "bosa", nombre: "Bosa", estaciones: ["portal-sur-jfk-coop-financiera"] },
+    { clave: "kennedy", nombre: "Kennedy", estaciones: ["portal-americas"] },
+    { clave: "engativa", nombre: "Engativá", estaciones: ["portal-80", "portal-el-dorado-c-c-nuestro-bogota"] },
+    { clave: "fontibon", nombre: "Fontibón", estaciones: ["portal-el-dorado-c-c-nuestro-bogota"] },
+    { clave: "usaquen", nombre: "Usaquén", estaciones: ["portal-norte-unicervantes"] },
+    { clave: "tunjuelito", nombre: "Tunjuelito", estaciones: ["portal-tunal"] },
+    { clave: "ciudad bolivar", nombre: "Ciudad Bolívar", estaciones: ["portal-tunal"] },
+    { clave: "san cristobal", nombre: "San Cristóbal", estaciones: ["portal-20-de-julio"] },
+    { clave: "usme", nombre: "Usme", estaciones: ["portal-usme"] }
   ];
 
   function resolverRef(textoNorm, datosTM) {
@@ -326,7 +326,65 @@
     return mejor || { tipo: "sin-ruta" };
   }
 
-  function responder(mensaje, estado, ensenadas, datosTM) {
+  /* Memoria compartida (data/chat-memory.md): bloques ## tema: con campos clave: valor.
+     Es conocimiento publico identico para todos; la memoria individual sigue en la sesion. */
+  function parsearMemory(texto) {
+    var entradas = [];
+    if (!texto) return entradas;
+    String(texto).split(/^## tema:\s*/m).slice(1).forEach(function (bloque) {
+      var lineas = bloque.split(/\r?\n/);
+      var entrada = { tema: (lineas[0] || "").trim(), claves: [], pasos: [] };
+      var enPasos = false;
+      lineas.slice(1).forEach(function (linea) {
+        var t = linea.trim();
+        if (!t) return;
+        if (/^pasos:/.test(t)) { enPasos = true; return; }
+        var mCampo = /^(claves|entidad|documentos|canal|ficha|enlace|verificado|fuente):\s*(.*)$/.exec(t);
+        if (mCampo) {
+          enPasos = false;
+          if (mCampo[1] === "claves") {
+            entrada.claves = mCampo[2].split(",").map(function (c) { return normalizar(c); }).filter(Boolean);
+          } else {
+            entrada[mCampo[1]] = mCampo[2].trim();
+          }
+          return;
+        }
+        if (enPasos) {
+          var paso = t.replace(/^\d+[.)]\s*/, "");
+          if (paso) entrada.pasos.push(paso);
+        }
+      });
+      if (entrada.tema) entradas.push(entrada);
+    });
+    return entradas;
+  }
+
+  function buscarMemory(norm, memoria) {
+    var mejor = null, mejorLen = 0;
+    (memoria || []).forEach(function (e) {
+      (e.claves || []).forEach(function (clave) {
+        if (clave && norm.indexOf(clave) !== -1 && clave.length > mejorLen) {
+          mejor = e;
+          mejorLen = clave.length;
+        }
+      });
+    });
+    return mejor;
+  }
+
+  function formatearMemory(e) {
+    var partes = [];
+    if (e.entidad) partes.push(e.entidad + ":");
+    (e.pasos || []).forEach(function (p, i) { partes.push((i + 1) + ". " + p); });
+    partes.push(e.documentos && e.documentos !== "verificar-en-fuente"
+      ? "Documentos: " + e.documentos + "."
+      : "Documentos: verificarlos en la fuente enlazada (esta ficha no fija una lista).");
+    if (e.canal) partes.push("Canal: " + e.canal + ".");
+    partes.push("Verificado el " + fechaLarga(e.verificado) + ". Fuente: " + (e.fuente || e.enlace || ""));
+    return partes.join(" ");
+  }
+
+  function responder(mensaje, estado, ensenadas, datosTM, memoria, datosInst) {
     estado = estado || { nombre: null, personalidad: "amigo", ultimos: {} };
     estado.personalidad = (estado.personalidad === "terapeuta" || estado.personalidad === "terapeuta") ? "terapeuta" : "amigo";
     var banco = BANCOS[estado.personalidad];
@@ -365,6 +423,14 @@
         intencion: "memoria-nombre"
       };
     }
+
+    /* Memoria de sesion: localidad mencionada (solo en esta sesion del navegador). */
+    ALIAS_LOCALIDAD.forEach(function (a) {
+      var escapada = a.clave.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (new RegExp("(^|[^a-z0-9])" + escapada + "([^a-z0-9]|$)").test(norm)) {
+        estado.localidad = a.nombre;
+      }
+    });
 
     /* 4) Rutas TransMilenio: SITP generico, tarifa verificada, como llego / estacion cercana. */
     if (/\b(sitp|alimentador|alimentadores|zonal)\b/.test(norm)) {
@@ -499,6 +565,33 @@
       };
     }
 
+    /* 4b) Conteos honestos del snapshot y procesos desde la memoria compartida. */
+    if (/cuantos colegios/.test(norm)) {
+      var conteos = (datosInst && datosInst.conteos) || {};
+      var conteoColegios = conteos.colegiosOficiales && conteos.colegiosOficiales.conteoVerificado;
+      var totalLocal = conteos.totalLocal || 0;
+      return {
+        texto: conteoColegios
+          ? "El dataset oficial consultado reporta " + conteoColegios + " colegios. Mi registro local incluye " + totalLocal + " instituciones de todos los tipos y no es un censo de la ciudad."
+          : "No tengo un conteo verificado de colegios oficiales en mis datos actuales y no quiero inventar la cifra: el dataset oficial de la SED que consulté reporta matrícula de estudiantes, no un conteo de colegios. Mi registro local incluye " + totalLocal + " instituciones de todos los tipos (colegios, formación técnica y universidades) y no es un censo de la ciudad. El conteo oficial está en la SED.",
+        intencion: "conteo-colegios",
+        accion: { tipo: "ficha", ficha: "est-sed-colegios-oficiales", etiqueta: "Ir a la ficha de colegios oficiales (SED)" }
+      };
+    }
+    if (memoria && memoria.length) {
+      var entradaMem = buscarMemory(norm, memoria);
+      if (entradaMem) {
+        estado.ultimos.tema = entradaMem.tema;
+        return {
+          texto: conSaludo(formatearMemory(entradaMem)),
+          intencion: "proceso",
+          accion: entradaMem.ficha
+            ? { tipo: "ficha", ficha: entradaMem.ficha, etiqueta: "Abrir ficha relacionada" }
+            : { tipo: "externo", url: entradaMem.enlace, etiqueta: "Ir a la fuente oficial" }
+        };
+      }
+    }
+
     /* 5) Tramites de Bogota: derivar a la ficha existente. */
     for (var i = 0; i < FICHAS_TRAMITE.length; i++) {
       if (FICHAS_TRAMITE[i].tema.test(norm)) {
@@ -511,7 +604,7 @@
         };
       }
     }
-    if (/\b(trabajo|empleo|vacante|practica|practicas|monitoria|oficina|quiero estudiar|carrera|universidad|estudiar)\b/.test(norm)) {
+    if (/\b(trabajo|empleo|vacante|practica|practicas|monitoria|oficina|quiero estudiar|estudio|carrera|universidad|estudiar)\b/.test(norm)) {
       estado.ultimos.tema = "estudio-trabajo";
       return {
         texto: "Para estudiar o trabajar en Bogotá te derivo a los módulos de la webapp: Directorio y comparador, Becas y Empleo y práctica. Ahí están las fichas oficiales verificadas.",
@@ -564,6 +657,8 @@
     resolverRef: resolverRef,
     LUGARES_CERCA: LUGARES_CERCA,
     ALIAS_LOCALIDAD: ALIAS_LOCALIDAD,
+    parsearMemory: parsearMemory,
+    buscarMemory: buscarMemory,
     URL_PLANIFICADOR: URL_PLANIFICADOR
   };
   global.ChatCore = api;

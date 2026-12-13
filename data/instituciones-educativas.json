@@ -1,0 +1,147 @@
+{
+ "titulo": "Instituciones educativas publicas de Bogota (snapshot local, no censo)",
+ "generado": "2026-12-12",
+ "nota": "Registro local curado desde fuentes oficiales verificadas el 2026-12-12. No es un censo total de la ciudad: incluye las instituciones/dependencias ya verificadas en las fichas de esta webapp mas las sedes publicas confirmadas en esta corrida. Campos no publicados por la fuente van en null (consultar en la fuente); nunca se estiman costos, puntajes ni cupos.",
+ "conteos": {
+  "totalLocal": 12,
+  "porTipo": {
+   "Colegio oficial": 1,
+   "Instituto técnico / tecnológico": 1,
+   "Universidad pública": 5,
+   "Universidad privada": 3,
+   "Formación técnica y tecnológica": 1,
+   "Instituto técnico/tecnológico público": 1
+  },
+  "colegiosOficiales": {
+   "conteoVerificado": null,
+   "detalle": "El dataset oficial consultado (Matricula Total en Colegios Oficiales. Bogota D.C., SED, Datos Abiertos Bogota) reporta matricula de estudiantes, no un conteo de colegios verificable en esta corrida; por eso no se fija ninguna cifra de colegios."
+  },
+  "centrosSenaBogotaDataset": {
+   "registrosEnDataset": 30,
+   "dataset": "Centro de Formación y Dependencia del SENA (Atenea, Datos Abiertos Bogotá)",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/centro-de-formacion-y-dependencia-del-sena"
+  }
+ },
+ "instituciones": [
+  {
+   "nombre": "Colegios oficiales de Bogotá (directorio SED)",
+   "tipo": "Colegio oficial",
+   "localidad": null,
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://bogota.gov.co/mi-ciudad/educacion",
+   "fuente": "https://bogota.gov.co/mi-ciudad/educacion",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "SENA — formación técnica, tecnológica y complementaria",
+   "tipo": "Instituto técnico / tecnológico",
+   "localidad": null,
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://www.sena.edu.co/",
+   "fuente": "https://www.sena.edu.co/",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "Universidad Nacional de Colombia — Admisiones",
+   "tipo": "Universidad pública",
+   "localidad": null,
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://admisiones.unal.edu.co/",
+   "fuente": "https://admisiones.unal.edu.co/",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "Universidad Distrital Francisco José de Caldas — Admisiones pregrado",
+   "tipo": "Universidad pública",
+   "localidad": "Bogotá (admisiones de pregrado Bogotá; la sede depende del programa, ver la oferta)",
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://www.udistrital.edu.co/admisiones/index.php/instructivo/primer-semestre/proceso",
+   "fuente": "https://www.udistrital.edu.co/admisiones/index.php/instructivo/primer-semestre/proceso",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "Universidad Pedagógica Nacional",
+   "tipo": "Universidad pública",
+   "localidad": null,
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://www.upn.edu.co/",
+   "fuente": "https://www.upn.edu.co/",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "Universidad de los Andes",
+   "tipo": "Universidad privada",
+   "localidad": null,
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://www.uniandes.edu.co/",
+   "fuente": "https://www.uniandes.edu.co/",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "Pontificia Universidad Javeriana",
+   "tipo": "Universidad privada",
+   "localidad": null,
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://www.javeriana.edu.co/",
+   "fuente": "https://www.javeriana.edu.co/",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "Universidad Externado de Colombia",
+   "tipo": "Universidad privada",
+   "localidad": null,
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://www.uexternado.edu.co/",
+   "fuente": "https://www.uexternado.edu.co/",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "SENA — Regional Distrito Capital",
+   "tipo": "Formación técnica y tecnológica",
+   "localidad": "Bogotá (regional)",
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://www.sena.edu.co/es-co/regiones/distrito-capital",
+   "fuente": "https://datosabiertos.bogota.gov.co/dataset/centro-de-formacion-y-dependencia-del-sena",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "Escuela Tecnológica Instituto Técnico Central (ETITC)",
+   "tipo": "Instituto técnico/tecnológico público",
+   "localidad": null,
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://www.etitc.edu.co/es/",
+   "fuente": "https://www.etitc.edu.co/es/",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "Universidad Militar Nueva Granada",
+   "tipo": "Universidad pública",
+   "localidad": null,
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://www.umng.edu.co/",
+   "fuente": "https://www.umng.edu.co/",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "nombre": "Colegio Mayor de Cundinamarca",
+   "tipo": "Universidad pública",
+   "localidad": null,
+   "jornada": null,
+   "modalidad": null,
+   "enlace": "https://www.unimayor.edu.co/",
+   "fuente": "https://www.unimayor.edu.co/",
+   "verifiedDate": "2026-12-12"
+  }
+ ]
+}

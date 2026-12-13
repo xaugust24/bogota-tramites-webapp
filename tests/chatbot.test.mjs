@@ -106,7 +106,7 @@ for (const pers of ["amigo", "terapeuta"]) {
   ok(!/fetch\s*\(|XMLHttpRequest|require\s*\(|\bimport\s*\(/.test(fuente), "el nucleo no importa ni llama red (sin fetch/XHR/require; las URL de accion solo se abren al tocarlas)");
   const fuenteUI = readFileSync(join(root, "js", "chat.js"), "utf8");
   const fetchesUI = fuenteUI.match(/\bfetch\s*\([^)]*\)/g) || [];
-  ok(fetchesUI.length > 0 && fetchesUI.every((f) => f.includes('fetch("data/transmilenio.json")')), "la UI del chat solo carga el dataset local cacheable (sin red externa; el nucleo no usa fetch)");
+  ok(fetchesUI.length > 0 && fetchesUI.every((f) => /fetch\("data\//.test(f)), "la UI del chat solo carga datasets locales cacheables data/* (sin red externa; el nucleo no usa fetch)");
 }
 
 // Terapeuta: con humor suave y sin insultos protegidos ni escalada
@@ -221,6 +221,47 @@ for (const pers of ["amigo", "terapeuta"]) {
   } else {
     ok(true, "sin nombres duplicados en el grafo (nada que aclarar)");
   }
+}
+
+// Memoria compartida (snapshot + memory.md parseable) y consultas de regresion nuevas
+{
+  const datosTM2 = JSON.parse(readFileSync(join(root, "data", "transmilenio.json"), "utf8"));
+  const memTxt = readFileSync(join(root, "data", "chat-memory.md"), "utf8");
+  const memoria = core.parsearMemory(memTxt);
+  ok(memoria.length >= 15, `memory.md parseable: ${memoria.length} temas con pasos`);
+  const fixture = core.parsearMemory("## tema: prueba\nclaves: hola mundo\nentidad: Entidad X\npasos:\n1. Paso uno.\n2. Paso dos.\ndocumentos: verificar-en-fuente\ncanal: Virtual\nenlace: https://example.gov.co/\nverificado: 2026-12-12\nfuente: Fuente X\n");
+  ok(fixture.length === 1 && fixture[0].pasos.length === 2 && fixture[0].claves[0] === "hola mundo", "parser de memory con fixture minimo");
+
+  const inst = JSON.parse(readFileSync(join(root, "data", "instituciones-educativas.json"), "utf8"));
+  ok(inst.conteos.totalLocal === inst.instituciones.length, `snapshot cuadra: totalLocal=${inst.conteos.totalLocal} = instituciones.length`);
+  const sumaTipos = Object.values(inst.conteos.porTipo).reduce((a, b) => a + b, 0);
+  ok(sumaTipos === inst.instituciones.length, "conteos por tipo cuadran con el snapshot");
+  const dominiosOk = inst.instituciones.every((e) => {
+    try { const u = new URL(e.enlace); return u.protocol === "https:" && (u.hostname.endsWith(".gov.co") || u.hostname.endsWith(".edu.co")); }
+    catch { return false; }
+  });
+  ok(dominiosOk, "toda institucion del snapshot tiene URL oficial .gov.co/.edu.co");
+  ok(inst.instituciones.every((e) => e.nombre && e.tipo && e.enlace && e.fuente && /^\d{4}-\d{2}-\d{2}$/.test(e.verifiedDate)),
+    "toda institucion trae nombre, tipo, enlace, fuente y verifiedDate");
+
+  const rColegios = responder("cuantos colegios hay en bogota?", estadoBase("amigo"), [], datosTM2, memoria, inst);
+  ok(rColegios.intencion === "conteo-colegios" && rColegios.texto.includes(String(inst.conteos.totalLocal)) && /censo/.test(rColegios.texto),
+    "«cuantos colegios hay en bogota» responde con conteo honesto (sin cifra inventada, no es censo)");
+
+  const rCert = responder("que necesito para certificado de estudios?", estadoBase("amigo"), [], datosTM2, memoria, inst);
+  ok(rCert.intencion === "proceso" && /Formulario/.test(rCert.texto), "certificado de estudios: pasos numerados desde memory con cita");
+
+  const rRit = responder("como hago el RIT?", estadoBase("amigo"), [], datosTM2, memoria, inst);
+  ok(rRit.intencion === "proceso" && /Documento de identidad/.test(rRit.texto), "RIT: pasos y documentos solo desde la ficha verificada");
+
+  const rSeg = responder("es seguro si me piden plata por whatsapp para un tramite?", estadoBase("amigo"), [], datosTM2, memoria, inst);
+  ok(rSeg.intencion === "proceso" && /WhatsApp/.test(rSeg.texto) && /195|CAI|Policia|Policía/.test(rSeg.texto),
+    "seguridad: guia paso a paso ante pedidos de plata por WhatsApp, sin auditar enlaces");
+
+  const estBosa = estadoBase("amigo");
+  const rBosa = responder("vivo en bosa estudio enfermeria", estBosa, [], datosTM2, memoria, inst);
+  ok(estBosa.localidad === "Bosa" && rBosa.intencion === "estudio-trabajo",
+    "«vivo en bosa estudio enfermeria»: localidad solo en memoria de sesion y derivacion a estudio");
 }
 
 // HTML: seccion visible, etiqueta honesta y controles en el DOM
