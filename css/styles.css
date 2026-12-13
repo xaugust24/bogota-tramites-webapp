@@ -400,12 +400,14 @@ section[data-modulo], [data-modulo] h2, [data-modulo] h3 { scroll-margin-top: 16
 .instalar-fila .btn-instalar { flex: 0 0 auto; }
 .instalar-texto { margin: 0; flex: 1 1 170px; font-size: .88rem; color: var(--muted); }
 .chat-log { max-height: 34vh; }
+.aviso.chat-desc { font-size: .87rem; line-height: 1.38; padding: .5rem .7rem; margin: .4rem 0; }
 @media (max-width: 899px) {
   .top { padding-top: .5rem; }
   .brand img { width: 40px; height: 40px; }
   h1 { font-size: 1.42rem; }
   .lede { font-size: .92rem; }
-  .chat-log { max-height: 30vh; }
+  .chat-log { max-height: 26vh; }
+  #chat { padding: .7rem; }
 }
 @keyframes pulso-halo { 0% { opacity: .45; } 50% { opacity: .12; } 100% { opacity: .45; } }
 #halo-ubicacion { animation: pulso-halo 2s ease-in-out infinite; }
