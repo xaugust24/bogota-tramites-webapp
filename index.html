@@ -211,6 +211,12 @@
     <strong>Importante:</strong> esta webapp <strong>orienta y te lleva al portal oficial</strong>.
     Nunca te va a pedir documentos, claves ni datos personales. El trámite lo haces tú, directamente en la entidad.
   </p>
+  <nav class="acceso-rapido" aria-label="Accesos rápidos a las secciones">
+    <a href="#buscador">Buscar un trámite</a>
+    <a href="#datos-abiertos">Datos abiertos</a>
+    <a href="#estudiantes">Área estudiantil</a>
+    <a href="#fuentes-oficiales">Fuentes oficiales</a>
+  </nav>
 </header>
 
 <main id="vista-lista">
@@ -235,7 +241,7 @@
     </noscript>
   </section>
 
-  <section class="panel" aria-labelledby="titulo-datos">
+  <section class="panel" id="datos-abiertos" aria-labelledby="titulo-datos">
     <h2 id="titulo-datos">Datos abiertos de Bogotá, en vivo</h2>
     <p>Consulta la API oficial de <strong>Datos Abiertos Bogotá</strong> (CKAN) desde tu navegador: escribe un tema y mira qué conjuntos de datos hay, de qué entidad son y cómo abrirlos.</p>
     <form id="form-datos" role="search">
@@ -332,7 +338,7 @@
     <p><button type="button" id="btn-exportar-resenas" class="secundario-btn">Exportar mis borradores (JSON)</button></p>
   </section>
 
-  <section class="panel" aria-labelledby="titulo-fuentes">
+  <section class="panel" id="fuentes-oficiales" aria-labelledby="titulo-fuentes">
     <h2 id="titulo-fuentes">Empieza por la fuente madre oficial</h2>
     <p>Si tu trámite no aparece aquí, estas son las puertas oficiales que agregan todo:</p>
     <p><a class="btn-oficial" href="https://bogota.gov.co/servicios" target="_blank" rel="noopener">Portal Bogotá — Servicios (distrito)</a>

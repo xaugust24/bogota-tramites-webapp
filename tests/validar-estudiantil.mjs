@@ -133,6 +133,16 @@ const fuenteUI = readFileSync(join(root, "js", "estudiantes.js"), "utf8");
 ok(fuenteUI.includes("bogota-webapp:resenas-borradores"), "UI guarda resenas en localStorage");
 ok(/Notification\.requestPermission/.test(fuenteUI) && fuenteUI.includes("recordatorio-beca"), "becas: recordatorio local + Notification API con permiso (sin push)");
 
+// --- Patron replicado fuera de educacion: aviso y resena local tambien en fichas de tramites ---
+const fuenteApp = readFileSync(join(root, "js", "app.js"), "utf8");
+ok(/Notification\.requestPermission/.test(fuenteApp) && fuenteApp.includes(":aviso"), "fichas de tramites: recordatorio con aviso Notification API (sin push)");
+ok(fuenteApp.includes("bogota-webapp:resenas-borradores") && fuenteApp.includes("ResenasCore.crearBorrador"), "fichas de tramites: resena local solo en el navegador (misma clave compartida)");
+ok(fuenteApp.includes("institucionId: ficha.id"), "resena de tramite se guarda asociada a la entidad de su ficha");
+const htmlNav = readFileSync(join(root, "index.html"), "utf8");
+for (const destino of ["buscador", "datos-abiertos", "estudiantes", "fuentes-oficiales"]) {
+  ok(htmlNav.includes(`href="#${destino}"`) && htmlNav.includes(`id="${destino}"`), `acceso rapido visible a #${destino} con destino existente`);
+}
+
 // --- Diseno Frutiger Aero: sprite propio completo, sin recursos externos en CSS ---
 const sprite = readFileSync(join(root, "icons", "categorias.svg"), "utf8");
 const idsSprite = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]);

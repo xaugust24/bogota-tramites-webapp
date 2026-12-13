@@ -473,8 +473,11 @@
       : "Todavía no tienes borradores. Lo que escribas queda solo en este navegador, pendiente de moderación humana.";
     borradores.forEach(function (b, idx) {
       var inst = docEstudiantes.instituciones.filter(function (i) { return i.id === b.institucionId; })[0];
+      var fichaTramite = !inst && window.__tramitesFichas
+        ? window.__tramitesFichas.filter(function (f) { return f.id === b.institucionId; })[0]
+        : null;
       var li = el("li", "card");
-      li.appendChild(el("h3", null, (inst ? inst.nombre : b.institucionId) + " — " + b.seudonimo));
+      li.appendChild(el("h3", null, (inst ? inst.nombre : (fichaTramite ? fichaTramite.title : b.institucionId)) + " — " + b.seudonimo));
       li.appendChild(el("p", null, b.texto));
       li.appendChild(el("span", "badge pendiente", "Borrador local · no publicado · pendiente de moderación"));
       var btn = el("button", "secundario-btn", "Borrar este borrador");

@@ -200,10 +200,13 @@
     wrap.appendChild(fecha);
     var btn = el("button", null, "Guardar recordatorio");
     btn.type = "button";
+    var btnAviso = el("button", "secundario-btn", "Activar aviso en este navegador");
+    btnAviso.type = "button";
     fila.appendChild(wrap);
     fila.appendChild(btn);
-    var msg = el("p", "ayuda", "");
-    if (fecha.value) msg.textContent = "Guardado: " + fecha.value + ". Lo verás cuando vuelvas a esta ficha en este navegador.";
+    fila.appendChild(btnAviso);
+    var msg = el("p", "ayuda", "Sin servidor de push: el aviso solo puede mostrarse con este navegador activo. El recordatorio queda guardado solo en este dispositivo.");
+    if (fecha.value) msg.textContent = "Guardado: " + fecha.value + ". Lo verás cuando vuelvas a esta ficha en este navegador. " + msg.textContent;
     btn.addEventListener("click", function () {
       try {
         if (fecha.value) localStorage.setItem(claveRec(ficha.id), fecha.value);
@@ -213,8 +216,136 @@
         ? "Guardado: " + fecha.value + ". Este recordatorio vive solo en tu navegador; no enviamos correos ni mensajes."
         : "Recordatorio borrado.";
     });
+    /* Mismo aviso local que en becas: Notification API con permiso, sin push ni servidor. */
+    btnAviso.addEventListener("click", function () {
+      if (!("Notification" in window)) {
+        msg.textContent = "Este navegador no soporta notificaciones. Tu recordatorio sigue guardado en la fecha que elegiste.";
+        return;
+      }
+      var manejarPermiso = function (permiso) {
+        try { localStorage.setItem(claveRec(ficha.id) + ":aviso", JSON.stringify({ fecha: fecha.value || null, permiso: permiso })); } catch (e) {}
+        if (permiso !== "granted") {
+          msg.textContent = "Permiso de notificación: " + permiso + ". El recordatorio queda guardado; sin permiso no hay aviso.";
+          return;
+        }
+        var objetivo = fecha.value ? new Date(fecha.value + "T09:00:00") : null;
+        var ms = objetivo ? objetivo.getTime() - Date.now() : -1;
+        if (ms > 0 && ms < 2147483647) {
+          setTimeout(function () {
+            new window.Notification("Recordatorio: " + ficha.title, {
+              body: "Entra al portal oficial de esta entidad y confirma requisitos y fechas en la fuente."
+            });
+          }, ms);
+          msg.textContent = "Aviso activado para el " + fecha.value + ". Ojo: sin servidor de push, solo suena si este navegador sigue abierto.";
+        } else {
+          msg.textContent = "Aviso activado, pero la fecha elegida ya pasó o no elegiste ninguna: pon una fecha futura, guárdala y vuelve a activarlo.";
+        }
+      };
+      if (window.Notification.requestPermission.length > 0) {
+        window.Notification.requestPermission(manejarPermiso);
+      } else {
+        window.Notification.requestPermission().then(manejarPermiso);
+      }
+    });
     art.appendChild(fila);
     art.appendChild(msg);
+
+    /* Reseña local por entidad: mismo patrón honesto del área estudiantil, para todas las áreas.
+       Se guarda SOLO en este navegador (localStorage), nunca se publica ni se envía a un servidor. */
+    var CLAVE_RESENAS = "bogota-webapp:resenas-borradores";
+    function leerResenas() {
+      try { return JSON.parse(localStorage.getItem(CLAVE_RESENAS) || "[]"); } catch (e) { return []; }
+    }
+    function guardarResenas(arr) {
+      try { localStorage.setItem(CLAVE_RESENAS, JSON.stringify(arr)); } catch (e) {}
+    }
+    var h5 = el("h3", null, "Tu experiencia con esta entidad (solo en este navegador)");
+    art.appendChild(h5);
+    art.appendChild(el("p", "ayuda",
+      "Tu reseña se guarda SOLO en este navegador como borrador pendiente de moderación. No se publica ni se envía a ningún servidor: puedes exportarla en JSON para revisión humana."));
+    var formR = document.createElement("form");
+    var labS = el("label", null, "Seudónimo (sin datos personales reales)");
+    var inpS = document.createElement("input");
+    inpS.type = "text"; inpS.id = "resena-ficha-seudonimo"; inpS.maxLength = 40; inpS.autocomplete = "off";
+    labS.htmlFor = inpS.id;
+    var labT = el("label", null, "Tu reseña");
+    var txtT = document.createElement("textarea");
+    txtT.id = "resena-ficha-texto"; txtT.rows = 4; txtT.maxLength = 500;
+    labT.htmlFor = txtT.id;
+    var btnR = el("button", null, "Guardar borrador local");
+    btnR.type = "submit";
+    var pBtnR = el("p"); pBtnR.appendChild(btnR);
+    var msgR = el("p", "ayuda", "");
+    msgR.setAttribute("aria-live", "polite");
+    var listaR = el("ul", "cards compactas");
+    var btnExportR = el("button", "secundario-btn", "Exportar mis borradores (JSON)");
+    btnExportR.type = "button";
+    function pintarResenasFicha() {
+      listaR.innerHTML = "";
+      leerResenas()
+        .filter(function (b) { return b.institucionId === ficha.id; })
+        .forEach(function (b) {
+          var li = el("li", "card");
+          var h = el("h3", null, b.seudonimo);
+          li.appendChild(h);
+          li.appendChild(el("p", null, b.texto));
+          li.appendChild(el("span", "badge pendiente", "Borrador local · no publicado · pendiente de moderación"));
+          var btnBorrar = el("button", "secundario-btn", "Borrar este borrador");
+          btnBorrar.type = "button";
+          btnBorrar.addEventListener("click", function () {
+            var arr = leerResenas();
+            var pos = arr.indexOf(arr.filter(function (x) { return x.institucionId === ficha.id && x.texto === b.texto && x.creadaEn === b.creadaEn; })[0]);
+            if (pos !== -1) arr.splice(pos, 1);
+            guardarResenas(arr);
+            pintarResenasFicha();
+          });
+          li.appendChild(btnBorrar);
+          listaR.appendChild(li);
+        });
+    }
+    formR.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!window.ResenasCore) {
+        msgR.textContent = "El módulo de reseñas no cargó. Tu texto no se guardó en ningún lado.";
+        return;
+      }
+      try {
+        var borrador = window.ResenasCore.crearBorrador(
+          { seudonimo: inpS.value, institucionId: ficha.id, texto: txtT.value },
+          new Date().toISOString().slice(0, 10)
+        );
+        var arr = leerResenas();
+        arr.push(borrador);
+        guardarResenas(arr);
+        txtT.value = "";
+        msgR.textContent = "Guardada SOLO en este navegador como borrador pendiente de moderación. No se publicó ni se envió a ningún servidor.";
+        pintarResenasFicha();
+      } catch (err) {
+        msgR.textContent = err.message;
+      }
+    });
+    btnExportR.addEventListener("click", function () {
+      if (!window.ResenasCore) return;
+      var json = window.ResenasCore.exportarBorradores(leerResenas(), new Date().toISOString().slice(0, 10));
+      var blob = new Blob([json], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = el("a");
+      a.href = url;
+      a.download = "resenas-bogota-webapp-borradores.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+    formR.appendChild(labS); formR.appendChild(inpS);
+    formR.appendChild(labT); formR.appendChild(txtT);
+    formR.appendChild(pBtnR);
+    art.appendChild(formR);
+    art.appendChild(msgR);
+    pintarResenasFicha();
+    art.appendChild(listaR);
+    var pExp = el("p"); pExp.appendChild(btnExportR);
+    art.appendChild(pExp);
 
     if (ficha.verificationNote) {
       var nota = el("small", "nota", "Nota de verificación: " + ficha.verificationNote);
@@ -262,6 +393,7 @@
       })
       .then(function (doc) {
         estado.fichas = doc.fichas || [];
+        window.__tramitesFichas = estado.fichas;
         if (!estado.extra && window.__estudiantesFichas) estado.extra = window.__estudiantesFichas;
         aplicarExtra();
         pintarCategorias();
