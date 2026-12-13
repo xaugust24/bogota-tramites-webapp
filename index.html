@@ -251,8 +251,11 @@
   </div>
   <p class="aviso aviso-slim" role="note"><strong>Prototipo de hackatón.</strong> No es un canal oficial de la Alcaldía de Bogotá ni de ninguna entidad pública. Verifica la información en la fuente oficial.</p>
   <div class="instalar-fila">
-    <button id="btn-instalar" type="button" class="btn-instalar"><svg class="icono-cat icono-inline" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-descarga"/></svg> Descargar e instalar la app gratis</button>
-    <button id="btn-tema" type="button" class="secundario-btn" aria-pressed="false">Tema: claro (Aero)</button>
+    <button id="btn-instalar" type="button" class="btn-instalar"><svg class="icono-cat icono-inline" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-descarga"/></svg> Instala el APP</button>
+    <button id="btn-tema" type="button" class="secundario-btn tema-btn" aria-pressed="false" title="Cambiar de tema">
+      <svg class="icono-cat tema-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use id="tema-icono" href="#i-sol"/></svg>
+      <span class="sr">Tema</span>
+    </button>
     <p id="instalar-msg" class="instalar-texto" role="status">Sin conexión, con lo ya cargado.</p>
   </div>
   <nav class="acceso-rapido" aria-label="Accesos rápidos a las secciones">
@@ -272,13 +275,6 @@
         <p class="aviso chat-desc">Un asistente conversacional Offline, Preguntale y te respondera, cero esperas, cero consumo de datos y cero IA. Te acompaña al instante, incluso sin internet ni descargas pesadas, con la tranquilidad de que nadie te espía ni guarda lo que escribes.</p>
       </div>
     </header>
-    <div class="chat-pers">
-      <span class="control-label">Personalidad:</span>
-      <div class="categorias chat-pers-btns" role="group" aria-label="Personalidad del bot">
-        <button type="button" class="personalidad-btn" data-personalidad="amigo" aria-pressed="true">Amigo</button>
-        <button type="button" class="personalidad-btn" data-personalidad="terapeuta" aria-pressed="false">Terapeuta</button>
-      </div>
-    </div>
     <div class="chat-pers chat-online">
       <span class="control-label">Modo en línea:</span>
       <button type="button" id="btn-modo-online" class="secundario-btn" aria-pressed="false">Apagado (100% offline)</button>
@@ -294,12 +290,6 @@
       </div>
     </form>
     <p id="chat-estado" class="ayuda" role="status"></p>
-    <div class="card memoria-panel">
-      <h3>En esta conversación</h3>
-      <p class="ayuda">Tu nombre, localidad, estudio u ocupación cuando me los dices, solo mientras esta pestaña esté abierta: al recargar o cerrar se pierde todo, sin guardarse en ningún almacenamiento. Puedes borrar cada dato o todo con el botón de abajo; «Limpiar conversación» también olvida lo enseñado aquí.</p>
-      <ul id="memoria-lista" class="checklist"></ul>
-      <p><button type="button" id="btn-borrar-memoria" class="secundario-btn">Olvidar todo lo de esta conversación</button></p>
-    </div>
     <p class="categorias">
       <button type="button" id="btn-limpiar-chat" class="secundario-btn">Limpiar conversación</button>
       <button type="button" id="btn-borrar-ensenadas" class="secundario-btn">Borrar lo enseñado</button>

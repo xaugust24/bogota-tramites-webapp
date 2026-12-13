@@ -56,7 +56,7 @@
       .filter(function (f) { return f && f.id && f.title; });
   }
 
-  var SLOTS_MEMORIA = [["nombre", "Nombre"], ["localidad", "Localidad"], ["estudio", "Estudio"], ["ocupacion", "Ocupación"], ["edad", "Edad"]];  function esCopiaEstatica() {
+  function esCopiaEstatica() {
     return typeof location !== "undefined" && /(^|\.)github\.io$/i.test(location.hostname || "");
   }
 
@@ -92,49 +92,6 @@
       .then(function (d) { return d && d.modo === "online" && d.texto ? String(d.texto).slice(0, 900) : null; })
       .catch(function () { return null; })
       .then(function (v) { clearTimeout(temporizador); return v; });
-  }
-
-  function renderMemoria() {
-    var ul = $("memoria-lista");
-    if (!ul) return;
-    ul.innerHTML = "";
-    var per = sesion.estado.perfil || {};
-    var alguno = false;
-    SLOTS_MEMORIA.forEach(function (par) {
-      var v = per[par[0]];
-      if (v === null || v === undefined || v === "") return;
-      alguno = true;
-      var li = el("li");
-      li.appendChild(el("span", null, par[1] + ": " + v));
-      var btn = el("button", "secundario-btn", "Borrar");
-      btn.type = "button";
-      btn.addEventListener("click", function () {
-        var actual = sesion.estado.perfil || {};
-        delete actual[par[0]];
-        sesion.estado.perfil = actual;
-        if (par[0] === "nombre") sesion.estado.nombre = null;
-        if (par[0] === "localidad") sesion.estado.localidad = null;
-        limitarHistorial();
-        renderMemoria();
-        var msgE = $("chat-estado");
-        if (msgE) msgE.textContent = "Dato borrado de esta conversación.";
-      });
-      li.appendChild(btn);
-      ul.appendChild(li);
-    });
-    if (!alguno) {
-      var liVacio = el("li");
-      liVacio.appendChild(el("span", null, "Todavía no recuerdo ningún dato tuyo en esta conversación. Cuéntame tu nombre, tu localidad o qué estudias y lo recuerdo solo mientras esta pestaña esté abierta."));
-      ul.appendChild(liVacio);
-    }
-  }
-
-  function pintarPersonalidad() {
-    document.querySelectorAll(".personalidad-btn").forEach(function (btn) {
-      var activa = btn.getAttribute("data-personalidad") === sesion.estado.personalidad;
-      btn.setAttribute("aria-pressed", activa ? "true" : "false");
-      btn.classList.toggle("chip-activa", activa);
-    });
   }
 
   function burbuja(turno, esBot, preguntaDelUsuario) {
@@ -206,7 +163,6 @@
       }
     });
     log.scrollTop = log.scrollHeight;
-    renderMemoria();
   }
 
   function agregarTurno(rol, texto, extra) {
@@ -328,7 +284,6 @@
   function init() {
     var form = $("form-chat");
     if (!form || !window.ChatCore) return;
-    pintarPersonalidad();
     pintarHistorial();
     pintarModoOnline();
 
@@ -348,19 +303,6 @@
       });
     }
 
-    document.querySelectorAll(".personalidad-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        sesion.estado.personalidad = btn.getAttribute("data-personalidad");
-        limitarHistorial();
-        pintarPersonalidad();
-        var aviso = sesion.estado.personalidad === "terapeuta"
-          ? "Personalidad: Terapeuta: humor genérico sin insultos protegidos y sin chistes ante crisis."
-          : "Personalidad: Amigo, cercano y juguetón (estilo chatbot conversacional de los 2000).";
-        agregarTurno("bot", aviso, null);
-        pintarHistorial();
-      });
-    });
-
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var entrada = $("chat-texto");
@@ -373,31 +315,15 @@
     $("btn-limpiar-chat").addEventListener("click", function () {
       /* Limpiar = olvidar todo lo individual de esta conversacion: historial, perfil,
          contexto/pendientes y lo ensenado en ella. Nada queda en ningun almacenamiento. */
-      var persActual = sesion.estado.personalidad;
       sesion.historial = [];
-      sesion.estado = { nombre: null, personalidad: persActual, ultimos: {}, perfil: {} };
+      sesion.estado = { nombre: null, personalidad: "amigo", ultimos: {}, perfil: {} };
       ensenadas = [];
       ensenanzaPendiente = null;
       pintarHistorial();
-      var avisoLimpio = persActual === "terapeuta"
-        ? "Conversación limpia. Olvidé todo lo de esta conversación, también lo enseñado en ella."
-        : "¡Conversación limpia! Olvidé todo lo de esta conversación, también lo enseñado en ella.";
+      var avisoLimpio = "¡Conversación limpia! Olvidé todo lo de esta conversación, también lo enseñado en ella.";
       agregarTurno("bot", avisoLimpio, null);
       pintarHistorial();
       $("chat-estado").textContent = "";
-    });
-
-    $("btn-borrar-memoria").addEventListener("click", function () {
-      sesion.estado.perfil = {};
-      sesion.estado.nombre = null;
-      sesion.estado.localidad = null;
-      sesion.estado.ultimos = {};
-      sesion.estado.ultimaFicha = null;
-      sesion.estado.ultimaEstacionId = null;
-      sesion.estado.ultimoDestinoId = null;
-      sesion.estado.pendienteRuta = null;
-      renderMemoria();
-      $("chat-estado").textContent = "Todo lo que el bot recordaba de ti en esta conversación quedó olvidado.";
     });
 
     $("btn-borrar-ensenadas").addEventListener("click", function () {
@@ -410,9 +336,7 @@
       var extraOnline = esCopiaEstatica()
         ? ""
         : " Si tienes internet, puedes encender arriba el modo en línea (opcional, apagado por defecto: por defecto soy 100% offline).";
-      agregarTurno("bot", sesion.estado.personalidad === "terapeuta"
-        ? "Hola. Soy el Terapeuta, un bot de reglas offline (no psicólogo). Cuénteme qué necesita… o enséñeme algo con «aprende: … -> …»." + extraOnline
-        : "¡Hola! Soy un bot de reglas offline estilo chatbot conversacional de los 2000 (no IA generativa). Escríbeme, pregúntame por un trámite o por cómo llegar en TransMilenio, o enséñame con «aprende: hola -> que onda»." + extraOnline, null);
+      agregarTurno("bot", "¡Hola! Soy un bot de reglas offline estilo chatbot conversacional de los 2000 (no IA generativa). Escríbeme, pregúntame por un trámite o por cómo llegar en TransMilenio, o enséñame con «aprende: hola -> que onda»." + extraOnline, null);
       pintarHistorial();
     }
   }

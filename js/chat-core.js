@@ -758,7 +758,7 @@
       if (per.edad) partesPerfil.push("tienes " + per.edad + " años");
       if (partesPerfil.length) {
         return {
-          texto: "De ti recuerdo, en esta conversación: " + partesPerfil.join(", ") + ". Nada de esto se guarda fuera de esta pestaña: al recargar o cerrar se pierde; puedes borrarlo en el panel «En esta conversación» del chat.",
+          texto: "De ti recuerdo, en esta conversación: " + partesPerfil.join(", ") + ". Nada de esto se guarda fuera de esta pestaña: al recargar o cerrar se pierde; puedes borrarlo con «Limpiar conversación».",
           intencion: "autopregunta"
         };
       }

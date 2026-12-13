@@ -386,11 +386,10 @@ for (const pers of ["amigo", "terapeuta"]) {
   const html = readFileSync(join(root, "index.html"), "utf8");
   ok(html.includes('data-modulo="chat"') && html.includes('id="chat-texto"') && html.includes('id="btn-limpiar-chat"'), "seccion Chat con entrada, limpiar y navegador de modulos");
   ok(html.includes("Un asistente conversacional Offline") && html.includes("cero consumo de datos"), "etiqueta honesta visible en la UI");
-  ok(html.includes('data-personalidad="terapeuta"') && html.includes('data-personalidad="amigo"'), "dos personalidades seleccionables");
-  ok(html.includes('id="memoria-lista"') && html.includes('id="btn-borrar-memoria"') && html.includes("En esta conversación"), "panel visible «En esta conversación» (volatil) con olvido total");
+  ok(!html.includes('data-personalidad="') && !html.includes('id="memoria-lista"') && !html.includes('id="btn-borrar-memoria"') && !html.includes("En esta conversación"), "sin selector de personalidad ni panel de memoria: un solo chatbot");
   const fuenteChatJs = readFileSync(join(root, "js", "chat.js"), "utf8");
   const fuenteChatCore = readFileSync(join(root, "js", "chat-core.js"), "utf8");
-  ok(!/localStorage|sessionStorage|IndexedDB|chat-perfil|chat-sesion|chat-ensenadas/.test(fuenteChatJs) && !/localStorage|sessionStorage|IndexedDB/.test(fuenteChatCore),
+  ok(!/localStorage|sessionStorage|IndexedDB|chat-perfil|chat-sesion|chat-ensenadas|renderMemoria|personalidad-btn|memoria-lista/.test(fuenteChatJs) && !/localStorage|sessionStorage|IndexedDB/.test(fuenteChatCore),
     "cero persistencia individual del chat: sin claves de almacenamiento en chat.js ni chat-core.js");
   const orden = {
     instalar: html.indexOf('id="btn-instalar"'),
