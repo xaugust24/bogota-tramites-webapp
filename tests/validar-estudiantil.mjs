@@ -132,13 +132,13 @@ ok(exportado.borradores.length === 1 && /SOLO en el navegador/.test(exportado.no
 const fuenteResenas = readFileSync(join(root, "js", "resenas-core.js"), "utf8");
 ok(!/fetch\s*\(|XMLHttpRequest/.test(fuenteResenas), "resenas-core no tiene red (sin fetch/XHR)");
 const fuenteUI = readFileSync(join(root, "js", "estudiantes.js"), "utf8");
-ok(fuenteUI.includes("bogota-webapp:resenas-borradores"), "UI guarda resenas en localStorage");
+ok(fuenteUI.includes("sesion:resenas-borradores") && /AlmacenSesion/.test(fuenteUI), "UI guarda los borradores de resena solo en la sesion (sin localStorage)");
 ok(/Notification\.requestPermission/.test(fuenteUI) && fuenteUI.includes("recordatorio-beca"), "becas: recordatorio local + Notification API con permiso (sin push)");
 
 // --- Patron replicado fuera de educacion: aviso y resena local tambien en fichas de tramites ---
 const fuenteApp = readFileSync(join(root, "js", "app.js"), "utf8");
 ok(/Notification\.requestPermission/.test(fuenteApp) && fuenteApp.includes(":aviso"), "fichas de tramites: recordatorio con aviso Notification API (sin push)");
-ok(fuenteApp.includes("bogota-webapp:resenas-borradores") && fuenteApp.includes("ResenasCore.crearBorrador"), "fichas de tramites: resena local solo en el navegador (misma clave compartida)");
+ok(fuenteApp.includes("sesion:resenas-borradores") && fuenteApp.includes("ResenasCore.crearBorrador"), "fichas de tramites: resena de sesion (misma clave compartida, sin almacenamiento)");
 ok(fuenteApp.includes("institucionId: ficha.id"), "resena de tramite se guarda asociada a la entidad de su ficha");
 const htmlNav = readFileSync(join(root, "index.html"), "utf8");
 for (const destino of ["inicio", "datos", "directorio", "fuentes"]) {

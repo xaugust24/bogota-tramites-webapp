@@ -1,5 +1,7 @@
-/* Bogota en una webapp: lista buscable, detalle por tramite, checklist local y recordatorio local.
-   Ningun dato sale del navegador: solo se guarda en localStorage (tu celular). */
+/* Bogota en una webapp: lista buscable, detalle por tramite, checklist y recordatorio de sesion.
+   Regla de la webapp publica: CERO persistencia individual. El checklist, el recordatorio y los
+   borradores de resena viven solo en memoria de esta pestana (js/almacen-sesion.js): al recargar
+   o cerrar se pierden. Nada sale del navegador y ningun dato identifica a nadie. */
 (function () {
   "use strict";
 
@@ -26,16 +28,20 @@
     return n;
   }
 
-  function claveCheck(id) { return "bogota-webapp:checklist:" + id; }
-  function claveRec(id) { return "bogota-webapp:recordatorio:" + id; }
+  function claveCheck(id) { return "sesion:checklist:" + id; }
+  function claveRec(id) { return "sesion:recordatorio:" + id; }
 
+  /* Almacen de sesion (memoria de la pestana): sin localStorage, sin indexedDB, sin cookies. */
   function leerChecks(id) {
-    try { return JSON.parse(localStorage.getItem(claveCheck(id)) || "[]"); }
-    catch (e) { return []; }
+    var arr = AlmacenSesion.leer(claveCheck(id), []);
+    return Array.isArray(arr) ? arr : [];
   }
   function guardarChecks(id, arr) {
-    try { localStorage.setItem(claveCheck(id), JSON.stringify(arr)); } catch (e) { /* sin espacio: se ignora */ }
+    AlmacenSesion.guardar(claveCheck(id), arr);
   }
+  function leerRec(id, defecto) { return AlmacenSesion.leer(claveRec(id), defecto); }
+  function guardarRec(id, valor) { AlmacenSesion.guardar(claveRec(id), valor); }
+  function borrarRec(id) { AlmacenSesion.borrar(claveRec(id)); }
 
   function badge(ficha) {
     return ficha.checklistVerified
@@ -160,7 +166,7 @@
         ul.appendChild(li);
       });
       art.appendChild(ul);
-      art.appendChild(el("p", "ayuda", "Marca lo que ya tienes listo. Tus marcas se guardan solo en este navegador, en tu celular."));
+      art.appendChild(el("p", "ayuda", "Marca lo que ya tienes listo. Tus marcas valen solo mientras esta pestaña esté abierta: al recargar o cerrar se pierden, sin guardarse en ningún almacenamiento."));
     } else {
       var caja = el("div", "caja");
       caja.appendChild(el("p", null,
@@ -185,8 +191,8 @@
     art.appendChild(a);
     art.appendChild(el("p", "ayuda", "Se abre el sitio oficial verificado (" + ficha.url.replace("https://", "").split("/")[0] + "). Ahí sí inicias sesión o radicás, solo en ese portal."));
 
-    /* Recordatorio local */
-    var h4 = el("h3", null, "Recordatorio para ti (solo en este celular)");
+    /* Recordatorio de sesion */
+    var h4 = el("h3", null, "Recordatorio para ti (solo en esta pestaña)");
     art.appendChild(h4);
     var fila = el("div", "recordatorio");
     var wrap = el("div");
@@ -194,7 +200,7 @@
     var fecha = document.createElement("input");
     fecha.type = "date";
     fecha.id = "recordatorio-fecha";
-    try { fecha.value = localStorage.getItem(claveRec(ficha.id)) || ""; } catch (e) {}
+    try { fecha.value = leerRec(ficha.id, "") || ""; } catch (e) {}
     lab.htmlFor = fecha.id;
     wrap.appendChild(lab);
     wrap.appendChild(fecha);
@@ -205,15 +211,13 @@
     fila.appendChild(wrap);
     fila.appendChild(btn);
     fila.appendChild(btnAviso);
-    var msg = el("p", "ayuda", "Sin servidor de push: el aviso solo puede mostrarse con este navegador activo. El recordatorio queda guardado solo en este dispositivo.");
-    if (fecha.value) msg.textContent = "Guardado: " + fecha.value + ". Lo verás cuando vuelvas a esta ficha en este navegador. " + msg.textContent;
+    var msg = el("p", "ayuda", "Sin servidor de push: el aviso solo puede mostrarse con este navegador activo. El recordatorio vive solo mientras esta pestaña esté abierta.");
+    if (fecha.value) msg.textContent = "Guardado: " + fecha.value + ". Lo verás si vuelves a esta ficha en esta misma pestaña. " + msg.textContent;
     btn.addEventListener("click", function () {
-      try {
-        if (fecha.value) localStorage.setItem(claveRec(ficha.id), fecha.value);
-        else localStorage.removeItem(claveRec(ficha.id));
-      } catch (e) { /* se ignora */ }
+      if (fecha.value) guardarRec(ficha.id, fecha.value);
+      else borrarRec(ficha.id);
       msg.textContent = fecha.value
-        ? "Guardado: " + fecha.value + ". Este recordatorio vive solo en tu navegador; no enviamos correos ni mensajes."
+        ? "Guardado: " + fecha.value + ". Este recordatorio vive solo en esta pestaña abierta; al recargar o cerrar se pierde. No enviamos correos ni mensajes."
         : "Recordatorio borrado.";
     });
     /* Mismo aviso local que en becas: Notification API con permiso, sin push ni servidor. */
@@ -223,7 +227,7 @@
         return;
       }
       var manejarPermiso = function (permiso) {
-        try { localStorage.setItem(claveRec(ficha.id) + ":aviso", JSON.stringify({ fecha: fecha.value || null, permiso: permiso })); } catch (e) {}
+        guardarRec(ficha.id + ":aviso", { fecha: fecha.value || null, permiso: permiso });
         if (permiso !== "granted") {
           msg.textContent = "Permiso de notificación: " + permiso + ". El recordatorio queda guardado; sin permiso no hay aviso.";
           return;
@@ -250,19 +254,20 @@
     art.appendChild(fila);
     art.appendChild(msg);
 
-    /* Reseña local por entidad: mismo patrón honesto del área estudiantil, para todas las áreas.
-       Se guarda SOLO en este navegador (localStorage), nunca se publica ni se envía a un servidor. */
-    var CLAVE_RESENAS = "bogota-webapp:resenas-borradores";
+    /* Reseña de sesion por entidad: mismo patrón honesto del área estudiantil, para todas las áreas.
+       El borrador vive solo en esta pestaña abierta, nunca se publica ni se envía a un servidor. */
+    var CLAVE_RESENAS = "sesion:resenas-borradores";
     function leerResenas() {
-      try { return JSON.parse(localStorage.getItem(CLAVE_RESENAS) || "[]"); } catch (e) { return []; }
+      var arr = AlmacenSesion.leer(CLAVE_RESENAS, []);
+      return Array.isArray(arr) ? arr : [];
     }
     function guardarResenas(arr) {
-      try { localStorage.setItem(CLAVE_RESENAS, JSON.stringify(arr)); } catch (e) {}
+      AlmacenSesion.guardar(CLAVE_RESENAS, arr);
     }
-    var h5 = el("h3", null, "Tu experiencia con esta entidad (solo en este navegador)");
+    var h5 = el("h3", null, "Tu experiencia con esta entidad (solo en esta pestaña)");
     art.appendChild(h5);
     art.appendChild(el("p", "ayuda",
-      "Tu reseña se guarda SOLO en este navegador como borrador pendiente de moderación. No se publica ni se envía a ningún servidor: puedes exportarla en JSON para revisión humana."));
+      "Tu reseña vale SOLO mientras esta pestaña esté abierta, como borrador pendiente de moderación humana: al recargar o cerrar se pierde. No se publica ni se envía a ningún servidor; puedes exportarla en JSON para revisión humana."));
     var formR = document.createElement("form");
     var labS = el("label", null, "Seudónimo (sin datos personales reales)");
     var inpS = document.createElement("input");

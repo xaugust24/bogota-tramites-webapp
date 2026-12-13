@@ -464,7 +464,7 @@
 
   <section class="panel" data-modulo="becas" aria-label="Becas, financiación y apoyos" hidden>
     <h3>Becas, financiación y apoyos</h3>
-    <p class="ayuda">Radar de convocatorias con la fecha de cierre tal como la verificó la fuente. Puedes guardar un recordatorio en este navegador y activar un aviso local: sin servidor de push, el aviso solo suena con el navegador abierto.</p>
+    <p class="ayuda">Radar de convocatorias con la fecha de cierre tal como la verificó la fuente. Puedes guardar un recordatorio en esta pestaña y activar un aviso local: sin servidor de push, el aviso solo suena con el navegador abierto, y al recargar o cerrar se pierde.</p>
     <ul id="becas" class="cards"></ul>
     <h4>Apoyos para estudiar y permanecer</h4>
     <ul id="apoyos" class="cards"></ul>
@@ -500,8 +500,8 @@
   </section>
 
   <section class="panel" data-modulo="resenas" aria-label="Reseñas locales" hidden>
-    <h3>Reseñas de estudiantes (solo en tu navegador)</h3>
-    <p class="aviso"><strong>Honestidad ante todo:</strong> en una web estática no hay foro en vivo. Tu reseña se guarda <strong>solo en este navegador</strong>, como borrador pendiente de moderación humana, y <strong>no se publica ni se envía a ningún servidor</strong>. Puedes exportarla en JSON para entregarla a revisión si algún día existe un canal moderado.</p>
+    <h3>Reseñas de estudiantes (solo en esta pestaña)</h3>
+    <p class="aviso"><strong>Honestidad ante todo:</strong> en una web estática no hay foro en vivo. Tu reseña vive <strong>solo mientras esta pestaña esté abierta</strong>, como borrador pendiente de moderación humana, y <strong>no se publica ni se envía a ningún servidor</strong>. Al recargar o cerrar se pierde; puedes exportarla en JSON para entregarla a revisión si algún día existe un canal moderado.</p>
     <form id="form-resena">
       <label for="resena-seudonimo">Seudónimo (sin datos personales reales)</label>
       <input id="resena-seudonimo" type="text" autocomplete="off" maxlength="40" placeholder="Ej.: estudiante_bosa">
@@ -509,7 +509,7 @@
       <select id="resena-institucion"><option value="">Elige una institución…</option></select>
       <label for="resena-texto">Tu reseña</label>
       <textarea id="resena-texto" rows="4" maxlength="500" placeholder="Qué te ayudó, qué te costó, qué te hubiera gustado saber antes…"></textarea>
-      <p><button type="submit">Guardar borrador en este navegador</button></p>
+      <p><button type="submit">Guardar borrador en esta pestaña</button></p>
       <p id="resena-msg" class="ayuda" aria-live="polite"></p>
     </form>
     <p id="resenas-contador" class="contador" aria-live="polite"></p>
@@ -536,6 +536,7 @@
 </footer>
 
 <script src="js/search-core.js"></script>
+<script src="js/almacen-sesion.js"></script>
 <script src="js/iconos.js"></script>
 <script src="js/instalar.js"></script>
 <script src="js/datos.js"></script>

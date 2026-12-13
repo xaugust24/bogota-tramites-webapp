@@ -1,6 +1,8 @@
-/* Area estudiantil: directorio + comparador, programas, becas con recordatorio local,
-   calendario, espacios, empleo, FAQ y resenas SOLO locales (borradores, nunca publicadas).
-   Los datos vienen de data/estudiantes.json (fuentes oficiales verificadas, sin numeros inventados). */
+/* Area estudiantil: directorio + comparador, programas, becas con recordatorio de sesion,
+   calendario, espacios, empleo, FAQ y resenas SOLO de esta pestaña (borradores, nunca publicadas).
+   Los datos vienen de data/estudiantes.json (fuentes oficiales verificadas, sin numeros inventados).
+   Regla de la webapp publica: CERO persistencia individual. Marcas, recordatorios y borradores
+   viven en memoria de la pestana (js/almacen-sesion.js): al recargar o cerrar se pierden. */
 (function () {
   "use strict";
 
@@ -12,14 +14,12 @@
     return n;
   }
   function hoyISO() { return new Date().toISOString().slice(0, 10); }
+  /* Almacen de sesion: misma API que antes, pero en memoria de la pestana (sin almacenamiento). */
   function leerLocal(clave, defecto) {
-    try {
-      var v = localStorage.getItem(clave);
-      return v === null ? defecto : JSON.parse(v);
-    } catch (e) { return defecto; }
+    return AlmacenSesion.leer(clave, defecto);
   }
   function guardarLocal(clave, valor) {
-    try { localStorage.setItem(clave, JSON.stringify(valor)); } catch (e) { /* sin espacio */ }
+    AlmacenSesion.guardar(clave, valor);
   }
 
   var seleccionComparador = [];
@@ -74,7 +74,7 @@
     return dl;
   }
 
-  /* Checklist marcable guardado solo en este navegador (mismo patron que el detalle de tramites). */
+  /* Checklist marcable que vive solo en esta pestaña (mismo patron que el detalle de tramites). */
   function renderChecklist(contenedor, id, items, verificado) {
     if (!items || !items.length) {
       contenedor.appendChild(el("p", "ayuda",
@@ -109,7 +109,7 @@
     });
     contenedor.appendChild(ul);
     contenedor.appendChild(el("p", "ayuda", verificado
-      ? "Requisitos verificados en la fuente el " + FECHA_VERIF + ". Tus marcas se guardan solo en este navegador."
+      ? "Requisitos verificados en la fuente el " + FECHA_VERIF + ". Tus marcas valen solo mientras esta pestaña esté abierta."
       : "Pasos generales de orientación, no requisitos fijados: manda la convocatoria oficial enlazada."));
   }
   var FECHA_VERIF = "2026-12-12";
@@ -278,7 +278,7 @@
   /* ---------------- Becas + apoyos ---------------- */
   function bloqueRecordatorioBeca(beca) {
     var wrap = el("div", "recordatorio-beca");
-    var clave = "bogota-webapp:recordatorio-beca:" + beca.id;
+    var clave = "sesion:recordatorio-beca:" + beca.id;
     var guardado = leerLocal(clave, null);
     var lab = el("label", null, "Recordatorio (fecha de cierre o la tuya)");
     var fecha = document.createElement("input");
@@ -296,13 +296,13 @@
     filaBtns.appendChild(btnGuardar);
     filaBtns.appendChild(btnAviso);
     wrap.appendChild(filaBtns);
-    var msg = el("p", "ayuda", "Sin servidor de push: el aviso solo puede mostrarse con este navegador activo. El recordatorio queda guardado solo en este dispositivo.");
+    var msg = el("p", "ayuda", "Sin servidor de push: el aviso solo puede mostrarse con este navegador activo. El recordatorio vive solo mientras esta pestaña esté abierta.");
     if (guardado && guardado.fecha) msg.textContent = "Guardado: " + guardado.fecha + ". " + msg.textContent;
 
     btnGuardar.addEventListener("click", function () {
       guardarLocal(clave, { fecha: fecha.value || null });
       msg.textContent = fecha.value
-        ? "Guardado: " + fecha.value + ". Vive solo en este navegador; no enviamos correos ni mensajes."
+        ? "Guardado: " + fecha.value + ". Vive solo en esta pestaña abierta; al recargar o cerrar se pierde. No enviamos correos ni mensajes."
         : "Recordatorio borrado.";
     });
 
@@ -480,8 +480,8 @@
     }
   }
 
-  /* ---------------- Reseñas: SOLO borradores locales ---------------- */
-  var CLAVE_RESENAS = "bogota-webapp:resenas-borradores";
+  /* ---------------- Reseñas: SOLO borradores de esta pestaña ---------------- */
+  var CLAVE_RESENAS = "sesion:resenas-borradores";
 
   function leerResenas() { return leerLocal(CLAVE_RESENAS, []); }
 
@@ -491,8 +491,8 @@
     ul.innerHTML = "";
     var borradores = leerResenas();
     $("resenas-contador").textContent = borradores.length
-      ? borradores.length + " borrador(es) guardado(s) SOLO en este navegador. Nada está publicado."
-      : "Todavía no tienes borradores. Lo que escribas queda solo en este navegador, pendiente de moderación humana.";
+      ? borradores.length + " borrador(es) en esta pestaña. Nada está publicado."
+      : "Todavía no tienes borradores. Lo que escribas vive solo en esta pestaña, pendiente de moderación humana.";
     borradores.forEach(function (b, idx) {
       var inst = docEstudiantes.instituciones.filter(function (i) { return i.id === b.institucionId; })[0];
       var fichaTramite = !inst && window.__tramitesFichas
@@ -501,7 +501,7 @@
       var li = el("li", "card");
       li.appendChild(el("h3", null, (inst ? inst.nombre : (fichaTramite ? fichaTramite.title : b.institucionId)) + " — " + b.seudonimo));
       li.appendChild(el("p", null, b.texto));
-      li.appendChild(el("span", "badge pendiente", "Borrador local · no publicado · pendiente de moderación"));
+      li.appendChild(el("span", "badge pendiente", "Borrador de esta pestaña · no publicado · pendiente de moderación"));
       var btn = el("button", "secundario-btn", "Borrar este borrador");
       btn.type = "button";
       btn.addEventListener("click", function () {
@@ -538,7 +538,7 @@
         arr.push(borrador);
         guardarLocal(CLAVE_RESENAS, arr);
         $("resena-texto").value = "";
-        msg.textContent = "Guardada SOLO en este navegador como borrador pendiente de moderación. No se publicó ni se envió a ningún servidor.";
+        msg.textContent = "Guardada SOLO en esta pestaña abierta como borrador pendiente de moderación humana: al recargar o cerrar se pierde. No se publicó ni se envió a ningún servidor.";
         renderResenas();
       } catch (err) {
         msg.textContent = err.message;
