@@ -1,0 +1,778 @@
+{
+ "titulo": "Bogotá en una webapp — área estudiantil y patrón por áreas",
+ "generado": "2026-12-12",
+ "nota": "Todo campo numérico (costo, puntaje, duración, fecha) es null o un objeto {valor, fuenteUrl} leído en la fuente oficial enlazada y verificada el 2026-12-12. Si una ficha no muestra un dato, la UI dice «Sin dato en la fuente»: nunca se estima.",
+ "instituciones": [
+  {
+   "id": "sed-colegios-oficiales",
+   "nombre": "Colegios oficiales de Bogotá (directorio SED)",
+   "tipo": "Colegio oficial",
+   "resumen": "Instituciones Educativas Distritales de Bogotá. La solicitud de cupo y la sede/jornada concretas se confirman en el proceso oficial de matrículas de la SED; esta ficha no lista colegios uno por uno porque la disponibilidad cambia por periodo.",
+   "url": "https://bogota.gov.co/mi-ciudad/educacion",
+   "verifiedDate": "2026-12-12",
+   "modalidad": null,
+   "jornada": null,
+   "localidad": null,
+   "duracion": null,
+   "costoPublicado": null,
+   "valorInscripcion": null,
+   "enfoque": null,
+   "keywords": [
+    "colegio",
+    "colegios oficiales",
+    "sed",
+    "escuela publica",
+    "cupo",
+    "matricula"
+   ]
+  },
+  {
+   "id": "sena-formacion",
+   "nombre": "SENA — formación técnica, tecnológica y complementaria",
+   "tipo": "Instituto técnico / tecnológico",
+   "resumen": "Oferta nacional de formación del SENA, incluida la Regional Distrito Capital. Programas, duraciones y convocatorias se consultan vigentes en su portal: sin dato fijado aquí.",
+   "url": "https://www.sena.edu.co/",
+   "verifiedDate": "2026-12-12",
+   "modalidad": null,
+   "jornada": null,
+   "localidad": null,
+   "duracion": null,
+   "costoPublicado": null,
+   "valorInscripcion": null,
+   "enfoque": null,
+   "keywords": [
+    "sena",
+    "tecnico",
+    "tecnologo",
+    "curso",
+    "formacion complementaria",
+    "regional bogota"
+   ]
+  },
+  {
+   "id": "unal-admisiones",
+   "nombre": "Universidad Nacional de Colombia — Admisiones",
+   "tipo": "Universidad pública",
+   "resumen": "Portal oficial de admisiones de la UNAL para pregrado y posgrado. Calendario, requisitos y puntajes se publican por proceso en la fuente; aquí no se fija ninguno.",
+   "url": "https://admisiones.unal.edu.co/",
+   "verifiedDate": "2026-12-12",
+   "modalidad": null,
+   "jornada": null,
+   "localidad": null,
+   "duracion": null,
+   "costoPublicado": null,
+   "valorInscripcion": null,
+   "enfoque": null,
+   "keywords": [
+    "unal",
+    "nacional",
+    "admisiones",
+    "pregrado",
+    "posgrado",
+    "examen admision"
+   ],
+   "verificationNote": "La pagina principal unal.edu.co no respondio a curl en la verificacion del 2026-12-12 (000); se enlaza el portal de admisiones, verificado con HTTP 200."
+  },
+  {
+   "id": "udistrital-admisiones",
+   "nombre": "Universidad Distrital Francisco José de Caldas — Admisiones pregrado",
+   "tipo": "Universidad pública",
+   "resumen": "Admisiones de pregrado en Bogotá para el periodo 2027-1 según su instructivo oficial: pre-registro, pago de inscripción, inscripción en línea, resultados y matrícula de admitidos.",
+   "url": "https://www.udistrital.edu.co/admisiones/index.php/instructivo/primer-semestre/proceso",
+   "verifiedDate": "2026-12-12",
+   "modalidad": null,
+   "jornada": null,
+   "localidad": {
+    "valor": "Bogotá (admisiones de pregrado Bogotá; la sede depende del programa, ver la oferta)",
+    "fuenteUrl": "https://www.udistrital.edu.co/admisiones/index.php/oferta/pregrado"
+   },
+   "duracion": null,
+   "costoPublicado": {
+    "valor": "Sin tarifa única publicada: el valor de la matrícula del admitido se calcula con su información socioeconómica, según el instructivo",
+    "fuenteUrl": "https://www.udistrital.edu.co/admisiones/index.php/instructivo/primer-semestre/proceso"
+   },
+   "valorInscripcion": {
+    "valor": "$175.092 para el proceso 2027-1",
+    "fuenteUrl": "https://www.udistrital.edu.co/admisiones/index.php/instructivo/primer-semestre/proceso"
+   },
+   "enfoque": null,
+   "keywords": [
+    "udistrital",
+    "distrital",
+    "admisiones",
+    "pregrado",
+    "bogota",
+    "inscripcion"
+   ],
+   "verificationNote": "Verificacion: la pagina de admisiones de la Universidad Distrital se localizo en la busqueda oficial site:udistrital.edu.co y su contenido se leyo con lector web el 2026-12-12; curl directo no conecto en esa corrida (000). Abrela en tu navegador para confirmar el proceso vigente."
+  },
+  {
+   "id": "upn",
+   "nombre": "Universidad Pedagógica Nacional",
+   "tipo": "Universidad pública",
+   "resumen": "Universidad pública de Bogotá, con énfasis en educación y pedagogía. Admisiones, programas y costos solo en su portal oficial; nada fijado aquí sin fuente.",
+   "url": "https://www.upn.edu.co/",
+   "verifiedDate": "2026-12-12",
+   "modalidad": null,
+   "jornada": null,
+   "localidad": null,
+   "duracion": null,
+   "costoPublicado": null,
+   "valorInscripcion": null,
+   "enfoque": null,
+   "keywords": [
+    "upn",
+    "pedagogica",
+    "nacional",
+    "educacion",
+    "universidad publica",
+    "admisiones"
+   ]
+  },
+  {
+   "id": "uniandes",
+   "nombre": "Universidad de los Andes",
+   "tipo": "Universidad privada",
+   "resumen": "Universidad privada de Bogotá. Admisiones, programas, costos y becas institucionales se consultan en su portal oficial; esta webapp no publica tarifas.",
+   "url": "https://www.uniandes.edu.co/",
+   "verifiedDate": "2026-12-12",
+   "modalidad": null,
+   "jornada": null,
+   "localidad": null,
+   "duracion": null,
+   "costoPublicado": null,
+   "valorInscripcion": null,
+   "enfoque": null,
+   "keywords": [
+    "uniandes",
+    "andes",
+    "privada",
+    "admisiones",
+    "pregrado"
+   ]
+  },
+  {
+   "id": "javeriana",
+   "nombre": "Pontificia Universidad Javeriana",
+   "tipo": "Universidad privada",
+   "resumen": "Universidad privada de Bogotá. Admisiones, programas, costos y apoyos se consultan en su portal oficial; esta webapp no publica tarifas.",
+   "url": "https://www.javeriana.edu.co/",
+   "verifiedDate": "2026-12-12",
+   "modalidad": null,
+   "jornada": null,
+   "localidad": null,
+   "duracion": null,
+   "costoPublicado": null,
+   "valorInscripcion": null,
+   "enfoque": null,
+   "keywords": [
+    "javeriana",
+    "puente",
+    "saber",
+    "privada",
+    "admisiones",
+    "pregrado"
+   ]
+  },
+  {
+   "id": "uexternado",
+   "nombre": "Universidad Externado de Colombia",
+   "tipo": "Universidad privada",
+   "resumen": "Universidad privada de Bogotá. Admisiones, programas y costos se consultan en su portal oficial; esta webapp no publica tarifas.",
+   "url": "https://www.uexternado.edu.co/",
+   "verifiedDate": "2026-12-12",
+   "modalidad": null,
+   "jornada": null,
+   "localidad": null,
+   "duracion": null,
+   "costoPublicado": null,
+   "valorInscripcion": null,
+   "enfoque": null,
+   "keywords": [
+    "externado",
+    "privada",
+    "admisiones",
+    "pregrado",
+    "bogota"
+   ]
+  }
+ ],
+ "programas": [
+  {
+   "id": "udistrital-pregrado-oferta",
+   "titulo": "Programas de pregrado — oferta Universidad Distrital",
+   "institucion": "Universidad Distrital Francisco José de Caldas",
+   "resumen": "La página oficial de oferta informa 47 programas de pregrado distribuidos en 7 facultades y remite a la ficha de cada programa (titulación, facultad/sede y puntaje cuando aplica).",
+   "url": "https://www.udistrital.edu.co/admisiones/index.php/oferta/pregrado",
+   "verifiedDate": "2026-12-12",
+   "requisitosAdmision": "Consultar las consideraciones particulares de admisión de cada programa en la misma página de oferta (la fuente publica notas por programa).",
+   "examenPuntaje": null,
+   "fechasInscripcion": {
+    "valor": "Inscripción en línea 2027-1: del 17 de septiembre al 4 de noviembre de 2026",
+    "fuenteUrl": "https://www.udistrital.edu.co/admisiones/index.php/instructivo/primer-semestre/proceso"
+   },
+   "duracion": null,
+   "keywords": [
+    "programas",
+    "carreras",
+    "pregrado",
+    "udistrital",
+    "oferta",
+    "facultades"
+   ],
+   "verificationNote": "Verificacion: la pagina de admisiones de la Universidad Distrital se localizo en la busqueda oficial site:udistrital.edu.co y su contenido se leyo con lector web el 2026-12-12; curl directo no conecto en esa corrida (000). Abrela en tu navegador para confirmar el proceso vigente."
+  },
+  {
+   "id": "udistrital-arte-danzario",
+   "titulo": "Arte Danzario — Universidad Distrital (ejemplo con puntaje publicado)",
+   "institucion": "Universidad Distrital Francisco José de Caldas, Facultad de Artes ASAB",
+   "resumen": "Titulación: Maestro(a) en Arte Danzario. Es el ejemplo de programa cuyo puntaje mínimo sí publica la oferta oficial; para cualquier otro programa manda su ficha en la fuente.",
+   "url": "https://www.udistrital.edu.co/admisiones/index.php/oferta/pregrado",
+   "verifiedDate": "2026-12-12",
+   "requisitosAdmision": null,
+   "examenPuntaje": {
+    "valor": "250 puntos en el Puntaje Global Saber 11, con prueba presentada desde 2021",
+    "fuenteUrl": "https://www.udistrital.edu.co/admisiones/index.php/oferta/pregrado"
+   },
+   "fechasInscripcion": null,
+   "duracion": null,
+   "keywords": [
+    "arte danzario",
+    "carrera",
+    "programa",
+    "puntaje",
+    "saber 11",
+    "udistrital"
+   ],
+   "sede": "Palacio de la Merced, Carrera 13 # 14-69 (según la ficha de oferta consultada)",
+   "verificationNote": "Verificacion: la pagina de admisiones de la Universidad Distrital se localizo en la busqueda oficial site:udistrital.edu.co y su contenido se leyo con lector web el 2026-12-12; curl directo no conecto en esa corrida (000). Abrela en tu navegador para confirmar el proceso vigente."
+  },
+  {
+   "id": "unal-admisiones-programas",
+   "titulo": "Admisiones y programas — Universidad Nacional de Colombia",
+   "institucion": "Universidad Nacional de Colombia",
+   "resumen": "Consulta en el portal oficial de admisiones los programas, calendarios y requisitos por proceso. Los puntajes de corte y fechas se publican por convocatoria: ninguno se fija aquí sin leerlos en la fuente.",
+   "url": "https://admisiones.unal.edu.co/",
+   "verifiedDate": "2026-12-12",
+   "requisitosAdmision": "Consultar en la fuente",
+   "examenPuntaje": null,
+   "fechasInscripcion": null,
+   "duracion": null,
+   "keywords": [
+    "unal",
+    "programas",
+    "carreras",
+    "admisiones",
+    "puntaje",
+    "calendario"
+   ]
+  },
+  {
+   "id": "snies-consulta-programas",
+   "titulo": "Consulta oficial de programas e instituciones — SNIES (MinEducación)",
+   "institucion": "Ministerio de Educación Nacional — SNIES",
+   "resumen": "Herramienta oficial nacional para buscar instituciones y programas de educación superior (incluida Bogotá) y verificar su información registrada. Úsala para contrastar que un programa existe y está registrado.",
+   "url": "https://snies.mineducacion.gov.co/portal/",
+   "verifiedDate": "2026-12-12",
+   "requisitosAdmision": null,
+   "examenPuntaje": null,
+   "fechasInscripcion": null,
+   "duracion": null,
+   "keywords": [
+    "snies",
+    "mineducacion",
+    "programas",
+    "registro",
+    "carreras",
+    "instituciones"
+   ]
+  },
+  {
+   "id": "sed-colegios-cupos-directorio",
+   "titulo": "Colegios oficiales, cupos y matrículas — SED",
+   "institucion": "Secretaría de Educación del Distrito (SED)",
+   "resumen": "Para colegios oficiales de Bogotá, la ruta verificada es el proceso de matrículas de la SED en Portal Bogotá: búsqueda de cupo por disponibilidad y formalización en el colegio asignado.",
+   "url": "https://bogota.gov.co/mi-ciudad/educacion",
+   "verifiedDate": "2026-12-12",
+   "requisitosAdmision": null,
+   "examenPuntaje": null,
+   "fechasInscripcion": null,
+   "duracion": null,
+   "keywords": [
+    "colegios",
+    "cupo escolar",
+    "matricula",
+    "sed",
+    "directorio",
+    "grados"
+   ]
+  },
+  {
+   "id": "sena-oferta-programas",
+   "titulo": "Oferta de formación — SENA",
+   "institucion": "SENA",
+   "resumen": "Consulta la oferta vigente de programas técnicos, tecnológicos y de formación complementaria del SENA en su portal. Duraciones y convocatorias cambian por oferta: no se fija ninguna aquí sin su fuente del día.",
+   "url": "https://www.sena.edu.co/",
+   "verifiedDate": "2026-12-12",
+   "requisitosAdmision": null,
+   "examenPuntaje": null,
+   "fechasInscripcion": null,
+   "duracion": null,
+   "keywords": [
+    "sena",
+    "programas",
+    "tecnico",
+    "tecnologo",
+    "cursos",
+    "oferta"
+   ]
+  }
+ ],
+ "becas": [
+  {
+   "id": "jovenes-a-la-e-publicas",
+   "titulo": "Jóvenes a la E — instituciones públicas (Atenea)",
+   "entidad": "Agencia Distrital Atenea / Alcaldía de Bogotá",
+   "resumen": "Apoyos de permanencia para bachilleres admitidos en instituciones oficiales participantes (Universidad Nacional, Distrital, Pedagógica Nacional, Escuela Tecnológica Instituto Técnico Central y SENA Regional Bogotá), con inicio en 2027-1.",
+   "url": "https://agenciaatenea.gov.co/noticias/jovenes-la-e-abre-convocatoria-para-que-estudiantes-de-instituciones-publicas-reciban-apoyos-de",
+   "verifiedDate": "2026-12-12",
+   "fechaCierreISO": "2026-11-13",
+   "fechaCierreFuenteUrl": "https://agenciaatenea.gov.co/noticias/jovenes-la-e-abre-convocatoria-para-que-estudiantes-de-instituciones-publicas-reciban-apoyos-de",
+   "estadoAlVerificar": "Cerrada al 2026-12-12 (inscripciones del 7 al 13 de noviembre de 2026). Resultados: 29 de diciembre de 2026; formalización hasta el 15 de enero de 2027, según Atenea.",
+   "beneficios": {
+    "valor": "Apoyo de sostenimiento de hasta 1 SMMLV por periodo académico cursado, sujeto a disponibilidad presupuestal, más acciones de bienestar de cada institución (tutorías, alimentación, transporte, segunda lengua, acompañamiento psicosocial), según la noticia oficial",
+    "fuenteUrl": "https://agenciaatenea.gov.co/noticias/jovenes-la-e-abre-convocatoria-para-que-estudiantes-de-instituciones-publicas-reciban-apoyos-de"
+   },
+   "checklistVerified": true,
+   "checklist": [
+    "Ser estudiante de grado once de calendario A o bachiller egresado de un establecimiento educativo de Bogotá (o haber validado el bachillerato con la prueba ICFES presentada en Bogotá).",
+    "Tener hasta 28 años al cierre de la inscripción; para programas técnicos laborales del SENA, entre 14 y 28 años.",
+    "Haber presentado la prueba Saber 11 (o ICFES) en Bogotá; este requisito no aplica a los programas técnicos laborales del SENA.",
+    "Estar admitido o en trámite de admisión regular en una institución oficial participante para 2027-1 (SENA: primer trimestre de 2027), con el trámite iniciado antes de inscribirse a Jóvenes a la E.",
+    "Crear usuario en la plataforma SICORE, completar y validar la hoja de vida cargando los documentos que la plataforma indique, seleccionar institución y programa, y verificar el correo de confirmación de la postulación."
+   ],
+   "keywords": [
+    "jovenes a la e",
+    "jovenes a la u",
+    "atenea",
+    "beca",
+    "apoyo sostenimiento",
+    "universidad publica",
+    "sena",
+    "distrital",
+    "unal"
+   ]
+  },
+  {
+   "id": "jovenes-a-la-e-privadas",
+   "titulo": "Jóvenes a la E 6 — instituciones privadas (Atenea)",
+   "entidad": "Agencia Distrital Atenea / Alcaldía de Bogotá",
+   "resumen": "Convocatoria para estudiar programas universitarios, técnicos profesionales o tecnológicos en instituciones privadas participantes de Bogotá, con inicio de clases en enero de 2027 según la nota oficial.",
+   "url": "https://bogota.gov.co/servicios/oportunidades-y-apoyos/aplica-las-3000-becas-que-trae-jovenes-la-e",
+   "verifiedDate": "2026-12-12",
+   "fechaCierreISO": "2026-11-18",
+   "fechaCierreFuenteUrl": "https://bogota.gov.co/mi-ciudad/gobierno/2026-11/abiertas-las-inscripciones-jovenes-la-e-para-ayudar-estudiantes",
+   "estadoAlVerificar": "Cerrada al 2026-12-12 (inscripciones del 12 al 18 de noviembre de 2026). Resultados: 29 de diciembre de 2026, según Portal Bogotá.",
+   "beneficios": {
+    "valor": "Financiación del valor de la matrícula por Atenea ante la institución y apoyo económico semestral de hasta 1 SMMLV por periodo académico cursado, según la nota oficial",
+    "fuenteUrl": "https://bogota.gov.co/mi-ciudad/gobierno/2026-11/abiertas-las-inscripciones-jovenes-la-e-para-ayudar-estudiantes"
+   },
+   "checklistVerified": true,
+   "checklist": [
+    "Ser bachiller egresado de un colegio de Bogotá y tener hasta 28 años.",
+    "Haber presentado la prueba Saber 11.",
+    "Antes de inscribirte, revisar los lineamientos oficiales, verificar que cumples los requisitos y reunir los documentos de bachiller y de la prueba Saber 11.",
+    "Inscribirte en línea en la Agencia Atenea creando usuario e iniciando sesión en SICORE, solo durante las fechas de la convocatoria."
+   ],
+   "keywords": [
+    "jovenes a la e",
+    "jovenes a la u",
+    "atenea",
+    "beca",
+    "privada",
+    "matricula",
+    "3000 becas"
+   ]
+  },
+  {
+   "id": "icetex-becas-vigentes",
+   "titulo": "ICETEX — becas vigentes para estudios en el exterior (lista oficial)",
+   "entidad": "ICETEX (Comisión Nacional de Becas)",
+   "resumen": "Lista oficial de becas vigentes del ICETEX para estudios en el exterior. Cada beca tiene su propio cierre, perfil y requisitos: esta ficha no fija ninguno porque cambian beca por beca.",
+   "url": "https://web.icetex.gov.co/becas/becas-para-estudios-en-el-exterior/becas-vigentes",
+   "verifiedDate": "2026-12-12",
+   "fechaCierreISO": null,
+   "fechaCierreFuenteUrl": null,
+   "estadoAlVerificar": "Sin fecha única de cierre: la página se presentaba actualizada el 11 de diciembre de 2026 y cada beca lista su propio cierre. Consulta la tuya en la fuente antes de postularte.",
+   "beneficios": null,
+   "checklistVerified": false,
+   "checklist": [
+    "Abre la lista oficial de becas vigentes y entra a la beca que te interesa.",
+    "En su página confirma cierre, perfil, promedio mínimo y documentos exigidos por esa beca concreta antes de aplicar."
+   ],
+   "keywords": [
+    "icetex",
+    "becas",
+    "exterior",
+    "maestria",
+    "doctorado",
+    "curso corto",
+    "convocatorias"
+   ]
+  },
+  {
+   "id": "icetex-chile-agcid",
+   "titulo": "ICETEX — Becas Chile AGCID para maestrías (convocatoria 2026, cerrada)",
+   "entidad": "ICETEX / Agencia Chilena de Cooperación Internacional para el Desarrollo (AGCID)",
+   "resumen": "Becas para maestrías presenciales, híbridas o virtuales en universidades chilenas acreditadas, con estudios entre marzo y septiembre de 2027, según la convocatoria oficial. Ejemplo de radar con fecha ya vencida al verificar.",
+   "url": "https://web.icetex.gov.co/es/-/becas-maestria-chile-agcid-2027",
+   "verifiedDate": "2026-12-12",
+   "fechaCierreISO": "2026-10-15",
+   "fechaCierreFuenteUrl": "https://web.icetex.gov.co/es/-/becas-maestria-chile-agcid-2027",
+   "estadoAlVerificar": "Cerrada al 2026-12-12 (cierre ampliado al 15 de octubre de 2026, 5:00 p. m.), según la propia convocatoria del ICETEX.",
+   "beneficios": {
+    "valor": "Beca del 100 % para la maestría, con duración de hasta 24 meses, según la convocatoria",
+    "fuenteUrl": "https://web.icetex.gov.co/es/-/becas-maestria-chile-agcid-2027"
+   },
+   "checklistVerified": true,
+   "checklist": [
+    "Tener título profesional universitario de pregrado expedido por una institución reconocida.",
+    "Acreditar promedio mínimo de notas de 4.0/5.0 en el pregrado, certificado por la institución correspondiente (sin aproximaciones).",
+    "Presentar la carta de aceptación definitiva y incondicional de un programa de maestría acreditado incluido en el anexo de la convocatoria.",
+    "Acreditar la experiencia profesional que la convocatoria pide o prioriza (mínimo preferible de 12 meses después del título) y, si aplica, la carta de patrocinio de tu entidad empleadora.",
+    "No estar en mora con el ICETEX o fondos en administración, si eres beneficiario de alguna línea, según la convocatoria."
+   ],
+   "keywords": [
+    "icetex",
+    "chile",
+    "agcid",
+    "maestria",
+    "beca 100",
+    "promedio 4.0",
+    "convocatoria cerrada"
+   ]
+  }
+ ],
+ "apoyos": [
+  {
+   "id": "apoyos-permanencia-sed",
+   "titulo": "Apoyos de permanencia escolar SED (alimentación, movilidad, kits, póliza)",
+   "entidad": "Secretaría de Educación del Distrito (SED)",
+   "resumen": "La SED ofrece apoyos para el acceso y la permanencia en el sistema oficial: alimentación escolar, movilidad escolar, entrega de kits escolares y póliza de accidentes escolares, sujetos a criterios de asignación y disponibilidad de cupos por programa.",
+   "url": "https://bogota.gov.co/mi-ciudad/educacion",
+   "verifiedDate": "2026-12-12",
+   "checklistVerified": false,
+   "checklist": [],
+   "verificationNote": "Beneficios tomados de las preguntas frecuentes del Portal de Matrículas de la SED, localizada en búsqueda oficial el 2026-12-12; el portal propio no respondió por curl en esa corrida, por eso se enlaza la sección verificada de educación en Portal Bogotá. Verificar requisitos, fechas y condiciones directamente en la fuente oficial enlazada.",
+   "keywords": [
+    "alimentacion escolar",
+    "movilidad escolar",
+    "kits escolares",
+    "poliza",
+    "sed",
+    "apoyos",
+    "transporte escolar"
+   ]
+  },
+  {
+   "id": "apoyo-transporte-img-tullave",
+   "titulo": "Apoyo de transporte IMG: pasajes gratuitos en TuLlave personalizada",
+   "entidad": "TransMilenio / Alcaldía de Bogotá (Ingreso Mínimo Garantizado)",
+   "resumen": "La medida de pasajes gratuitos para población vulnerable se precarga en tarjetas TuLlave personalizadas, según el Abecé tarifario 2026 de TransMilenio. Confirma si tu población está incluida y cómo se activa en la fuente.",
+   "url": "https://www.transmilenio.gov.co/comunicaciones/noticias-de-transmilenio/comunicados-oficiales/abece-ajuste-tarifario-2026",
+   "verifiedDate": "2026-12-12",
+   "checklistVerified": true,
+   "checklist": [
+    "Necesitas una tarjeta TuLlave personalizada: con ella los trasbordos dentro del Sistema Integrado son a $0 en la ventana de 125 minutos, según el Abecé oficial.",
+    "El apoyo de pasajes gratuitos del Ingreso Mínimo Garantizado se precarga en tarjetas personalizadas de la población priorizada por el Distrito; confirma tu inclusión y la activación en la fuente antes de viajar."
+   ],
+   "keywords": [
+    "transporte",
+    "tullave",
+    "img",
+    "pasajes gratuitos",
+    "tarifa",
+    "transmilenio",
+    "apoyo transporte"
+   ]
+  }
+ ],
+ "calendario": [
+  {
+   "id": "icetex-chile-cierre",
+   "titulo": "Cierre de la convocatoria de becas Chile AGCID (ICETEX)",
+   "entidad": "ICETEX / AGCID",
+   "fechaISO": "2026-10-15",
+   "url": "https://web.icetex.gov.co/es/-/becas-maestria-chile-agcid-2027",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "id": "udistrital-inscripcion-cierre",
+   "titulo": "Cierre de inscripción en línea 2027-1 — Universidad Distrital",
+   "entidad": "Universidad Distrital",
+   "fechaISO": "2026-11-04",
+   "url": "https://www.udistrital.edu.co/admisiones/index.php/instructivo/primer-semestre/proceso",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "id": "jovenes-e-publicas-cierre",
+   "titulo": "Cierre de inscripciones Jóvenes a la E — instituciones públicas",
+   "entidad": "Agencia Atenea",
+   "fechaISO": "2026-11-13",
+   "url": "https://agenciaatenea.gov.co/noticias/jovenes-la-e-abre-convocatoria-para-que-estudiantes-de-instituciones-publicas-reciban-apoyos-de",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "id": "jovenes-e-privadas-cierre",
+   "titulo": "Cierre de inscripciones Jóvenes a la E 6 — instituciones privadas",
+   "entidad": "Agencia Atenea",
+   "fechaISO": "2026-11-18",
+   "url": "https://bogota.gov.co/servicios/oportunidades-y-apoyos/aplica-las-3000-becas-que-trae-jovenes-la-e",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "id": "sed-traslados-cierre",
+   "titulo": "Cierre de solicitud de traslado desde primero (colegios oficiales)",
+   "entidad": "Secretaría de Educación del Distrito",
+   "fechaISO": "2026-12-03",
+   "url": "https://bogota.gov.co/mi-ciudad/educacion/como-matricularse-en-los-colegios-oficiales-de-bogota-2027-paso-paso",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "id": "sed-segunda-fase-cierre",
+   "titulo": "Cierre de la segunda fase de matrículas 2027 — cupo nuevo (SED)",
+   "entidad": "Secretaría de Educación del Distrito",
+   "fechaISO": "2026-12-23",
+   "url": "https://bogota.gov.co/mi-ciudad/educacion/como-matricularse-en-los-colegios-oficiales-de-bogota-2027-paso-paso",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "id": "jovenes-e-resultados",
+   "titulo": "Publicación de resultados Jóvenes a la E (públicas y privadas)",
+   "entidad": "Agencia Atenea",
+   "fechaISO": "2026-12-29",
+   "url": "https://bogota.gov.co/mi-ciudad/gobierno/2026-11/abiertas-las-inscripciones-jovenes-la-e-para-ayudar-estudiantes",
+   "verifiedDate": "2026-12-12"
+  },
+  {
+   "id": "jovenes-e-formalizacion",
+   "titulo": "Formalización del beneficio Jóvenes a la E — instituciones públicas (hasta esta fecha)",
+   "entidad": "Agencia Atenea",
+   "fechaISO": "2027-01-15",
+   "url": "https://agenciaatenea.gov.co/noticias/jovenes-la-e-abre-convocatoria-para-que-estudiantes-de-instituciones-publicas-reciban-apoyos-de",
+   "verifiedDate": "2026-12-12"
+  }
+ ],
+ "eventos": [
+  {
+   "id": "biblored-agenda",
+   "titulo": "Agenda de la Red Distrital de Bibliotecas Públicas de Bogotá (consultar programación vigente)",
+   "entidad": "BibloRed",
+   "resumen": "Página oficial de la red de bibliotecas públicas de la ciudad para consultar su programación cultural y formativa vigente. En esta corrida no se fijó ningún evento puntual con fecha: la agenda manda y cambia.",
+   "url": "https://www.biblored.gov.co/",
+   "verifiedDate": "2026-12-12",
+   "fechaISO": null,
+   "lugar": null,
+   "keywords": [
+    "eventos",
+    "agenda",
+    "talleres",
+    "bibliotecas",
+    "charlas",
+    "cultura",
+    "gratis"
+   ]
+  }
+ ],
+ "espacios": [
+  {
+   "id": "biblored-bibliotecas",
+   "titulo": "BibloRed — bibliotecas públicas y salas de lectura de Bogotá",
+   "entidad": "Red Distrital de Bibliotecas Públicas (BibloRed)",
+   "resumen": "Red pública de bibliotecas de Bogotá con salas de lectura y espacios para estudiar. Horarios, servicios por sede (conectividad, salas) y programación se confirman en la ficha oficial de cada biblioteca antes de ir; ubícala con Mapas Bogotá.",
+   "url": "https://www.biblored.gov.co/",
+   "verifiedDate": "2026-12-12",
+   "horarios": null,
+   "servicios": null,
+   "keywords": [
+    "biblioteca",
+    "biblored",
+    "sala de lectura",
+    "estudiar",
+    "internet",
+    "wifi",
+    "espacios de estudio"
+   ]
+  },
+  {
+   "id": "mapas-ubicar-estudio",
+   "titulo": "Ubica bibliotecas, colegios y campus en Mapas Bogotá",
+   "entidad": "Alcaldía de Bogotá / IDECA",
+   "resumen": "Visor oficial de mapas de la ciudad para ubicar el punto exacto (biblioteca, colegio, sede universitaria) y preparar la ruta antes de salir, sin depender de aplicaciones pesadas.",
+   "url": "https://mapas.bogota.gov.co/",
+   "verifiedDate": "2026-12-12",
+   "horarios": null,
+   "servicios": null,
+   "keywords": [
+    "mapas",
+    "ubicacion",
+    "como llegar",
+    "direccion",
+    "biblioteca",
+    "sede",
+    "ruta"
+   ]
+  }
+ ],
+ "empleo": [
+  {
+   "id": "sseo-biblored",
+   "titulo": "Servicio social estudiantil obligatorio (SSEO) en espacios BibloRed",
+   "entidad": "BibloRed / Instituciones Educativas de Bogotá",
+   "resumen": "Programa que integra al estudiante con su comunidad prestando servicios en proyectos que la beneficien, articulado con bibliotecas de la Red. La duración depende de las horas que requiera la institución educativa y las fechas siguen su calendario escolar, según la ficha oficial.",
+   "url": "https://bogota.gov.co/servicios/servicios/servicio-social-estudiantil-obligatorio",
+   "verifiedDate": "2026-12-12",
+   "fechaISO": null,
+   "keywords": [
+    "servicio social",
+    "sseo",
+    "horas sociales",
+    "colegio",
+    "biblored",
+    "practica"
+   ]
+  },
+  {
+   "id": "bogota-trabaja",
+   "titulo": "Bogotá Trabaja — ofertas de empleo vigentes en Bogotá",
+   "entidad": "Alcaldía de Bogotá (Bogotá Trabaja)",
+   "resumen": "Plataforma distrital de empleo para consultar ofertas vigentes en la ciudad. Esta webapp no publica vacantes: cada oferta visible allí es la que manda, con sus fechas y requisitos propios.",
+   "url": "https://www.bogotatrabaja.gov.co/",
+   "verifiedDate": "2026-12-12",
+   "fechaISO": null,
+   "keywords": [
+    "empleo",
+    "trabajo",
+    "vacantes",
+    "bogota trabaja",
+    "ofertas",
+    "practicas"
+   ]
+  },
+  {
+   "id": "ape-sena",
+   "titulo": "Agencia Pública de Empleo SENA — ofertas y orientación laboral",
+   "entidad": "SENA",
+   "resumen": "Servicio público de empleo del SENA para consultar ofertas vigentes, formación y orientación laboral. Las convocatorias y vacantes se confirman en su portal el día que las consultes.",
+   "url": "https://ape.sena.edu.co/",
+   "verifiedDate": "2026-12-12",
+   "fechaISO": null,
+   "keywords": [
+    "sena",
+    "empleo",
+    "agencia publica",
+    "vacantes",
+    "practicas",
+    "laboral"
+   ]
+  },
+  {
+   "id": "empleo-salud-red-publica",
+   "titulo": "Empleo en la red pública de salud de Bogotá (patrón por área)",
+   "entidad": "Capital Salud / Subredes de Salud de Bogotá",
+   "resumen": "Patrón de empleo enlazado para otras áreas: las vacantes de la red pública de salud se publican en los portales de Capital Salud y de cada Subred. Aquí no se anuncia ninguna oferta: confirma convocatoria vigente y requisitos en la fuente.",
+   "url": "https://www.capitalsalud.gov.co/",
+   "verifiedDate": "2026-12-12",
+   "fechaISO": null,
+   "keywords": [
+    "empleo salud",
+    "capitalsalud",
+    "subredes",
+    "vacantes",
+    "convocatoria",
+    "trabajo"
+   ]
+  },
+  {
+   "id": "cursos-cortos-sena",
+   "titulo": "Cursos cortos y formación complementaria — SENA",
+   "entidad": "SENA",
+   "resumen": "Formación complementaria y cursos cortos del SENA (incluidos idiomas cuando hay oferta). Duración, modalidad y convocatoria se consultan en la oferta vigente del portal; ninguno se fija aquí sin su fuente.",
+   "url": "https://www.sena.edu.co/",
+   "verifiedDate": "2026-12-12",
+   "fechaISO": null,
+   "keywords": [
+    "cursos cortos",
+    "complementaria",
+    "idiomas",
+    "formacion",
+    "sena",
+    "certificacion"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "id": "faq-certificado-estudios",
+   "pregunta": "¿Cómo pido un certificado o constancia de estudios de un colegio distrital?",
+   "respuesta": "Según la guía oficial en Portal Bogotá: entra a la página de la Secretaría de Educación, sección «Servicio a la Ciudadanía», abre el «Formulario Único de Trámites», entra a «Estudiantes» y elige «Constancias y/o certificados de estudiantes activos»; luego diligencia el formulario verificando tus datos. Aplica a primaria, secundaria y media.",
+   "url": "https://bogota.gov.co/mi-ciudad/educacion/como-solicitar-certificado-de-estudios-de-colegio-en-bogota-2024",
+   "verifiedDate": "2026-12-12",
+   "keywords": [
+    "certificado de estudios",
+    "constancia",
+    "colegio",
+    "sed",
+    "historial"
+   ]
+  },
+  {
+   "id": "faq-traslado-colegio",
+   "pregunta": "¿Cómo pido un traslado entre colegios oficiales de Bogotá?",
+   "respuesta": "La nota oficial de matrículas 2027 indica que el traslado se solicita en el portal de matrículas de la SED según disponibilidad de cupo, para estudiantes antiguos que aprueban el grado que cursan: para primero en adelante, solicitud del 1 al 3 de diciembre de 2026 y formalización del 1 al 4 de diciembre en el nuevo colegio; sin formalizar, el traslado no es efectivo. Al verificar (2026-12-12) esa ventana ya cerró: confirma novedades y la próxima ventana en la fuente.",
+   "url": "https://bogota.gov.co/mi-ciudad/educacion/como-matricularse-en-los-colegios-oficiales-de-bogota-2027-paso-paso",
+   "verifiedDate": "2026-12-12",
+   "keywords": [
+    "traslado",
+    "cambio de colegio",
+    "cupo",
+    "ied",
+    "sed",
+    "matricula"
+   ]
+  },
+  {
+   "id": "faq-apoyos-permanencia",
+   "pregunta": "¿Qué apoyos da la SED para que mi hijo permanezca en el colegio oficial?",
+   "respuesta": "Según las preguntas frecuentes del Portal de Matrículas de la SED: alimentación escolar, movilidad escolar, entrega de kits escolares y póliza de accidentes escolares. Todos están sujetos a los criterios de asignación y a la disponibilidad de cupos de cada programa: confirma si tu hijo está priorizado en la fuente.",
+   "url": "https://bogota.gov.co/mi-ciudad/educacion",
+   "verifiedDate": "2026-12-12",
+   "verificationNote": "Respuesta tomada del Portal de Matrículas de la SED (matriculas.educacionbogota.edu.co), localizado en búsqueda oficial el 2026-12-12; se enlaza la sección verificada de educación en Portal Bogotá.",
+   "keywords": [
+    "apoyos",
+    "alimentacion",
+    "movilidad escolar",
+    "kits",
+    "poliza",
+    "sed",
+    "permanencia"
+   ]
+  },
+  {
+   "id": "faq-homologacion",
+   "pregunta": "¿Cómo homologo o valido materias si cambio de universidad o de programa?",
+   "respuesta": "No existe una regla única publicada en una sola página: cada institución define su proceso de homologación/validación, sus documentos y sus fechas. La ruta segura es consultar admisiones y bienestar de tu universidad (por ejemplo, el portal de admisiones enlazado) y verificar primero que el programa esté registrado en el SNIES. Esta webapp no promete que una homologación vaya a ser aceptada.",
+   "url": "https://admisiones.unal.edu.co/",
+   "fuenteSecundariaUrl": "https://snies.mineducacion.gov.co/portal/",
+   "verifiedDate": "2026-12-12",
+   "keywords": [
+    "homologacion",
+    "validacion",
+    "materias",
+    "creditos",
+    "traslado universidad",
+    "snies"
+   ]
+  }
+ ]
+}

@@ -3,7 +3,20 @@
 (function () {
   "use strict";
 
-  var estado = { fichas: [], categoria: "Todas", texto: "" };
+  var estado = { fichas: [], categoria: "Todas", texto: "", extra: null };
+
+  /* El area estudiantil (js/estudiantes.js) aporta sus fichas al mismo buscador unico. */
+  function aplicarExtra() {
+    if (!estado.extra || !estado.fichas.length) return;
+    var ids = {};
+    estado.fichas.forEach(function (f) { ids[f.id] = true; });
+    estado.extra.forEach(function (f) {
+      if (!ids[f.id]) estado.fichas.push(f);
+    });
+    pintarCategorias();
+    pintar();
+    ruta();
+  }
   var $ = function (id) { return document.getElementById(id); };
 
   function el(tag, cls, texto) {
@@ -223,6 +236,10 @@
       mostrarLista();
     });
     window.addEventListener("hashchange", ruta);
+    window.addEventListener("estudiantes-cargados", function (e) {
+      estado.extra = e.detail || null;
+      aplicarExtra();
+    });
 
     fetch("data/tramites.json")
       .then(function (r) {
@@ -231,6 +248,8 @@
       })
       .then(function (doc) {
         estado.fichas = doc.fichas || [];
+        if (!estado.extra && window.__estudiantesFichas) estado.extra = window.__estudiantesFichas;
+        aplicarExtra();
         pintarCategorias();
         pintar();
         ruta();

@@ -12,6 +12,9 @@ Webapp **estática** (HTML/CSS/JS vanilla, sin build ni dependencias externas) q
 - **Detalle por trámite** con checklist marcable y recordatorio de fecha guardados **solo en el navegador** (localStorage). Nada sale del celular.
 - **Panel de Datos Abiertos de Bogotá**: consulta la API CKAN oficial (`package_search`) desde el navegador y, si no responde, usa un snapshot estático incluido y rotulado con su fecha. La API hoy no emite cabecera CORS, así que en el navegador el panel mostrará el respaldo rotulado; ver `INFORME.md`.
 - **PWA instalable**: `manifest.webmanifest`, service worker de shell (offline básico tras la primera visita) e iconos SVG/PNG 192/512 generados localmente.
+- **Área estudiantil completa** (mismo patrón verificado): directorio de instituciones filtrable (SED, SENA, UNAL, Distrital, UPN, Uniandes, Javeriana, Externado) con **comparador de 2 a 4** que muestra «Sin dato en la fuente» en vez de estimar; buscador de programas/admisiones (incl. SNIES); **radar de becas** (Jóvenes a la E de Atenea e ICETEX) con fecha de cierre verificada, checklist marcable y recordatorio/aviso locales; **calendario académico** ordenado con vigencia visible; agenda de eventos gratuitos solo desde la fuente (BibloRed); espacios de estudio y rutas (TuLlave/IMG); empleo, prácticas, servicio social y cursos cortos solo enlazados; FAQ citadas; y **reseñas honestas**: borrador guardado solo en tu navegador, pendiente de moderación, exportable en JSON — nunca publicadas ni enviadas a un servidor.
+
+> Regla del área estudiantil: costo, puntaje, duración y fechas aparecen **solo** si la fuente oficial los publica (modelo `{valor, fuenteUrl}` o `null`). Lo que no consta se muestra como «Sin dato en la fuente».
 
 ## Correr en local
 
@@ -30,8 +33,12 @@ Abrir `index.html` como archivo local también funciona casi todo, pero el servi
 node --check js/search-core.js
 node --check js/app.js
 node --check js/datos.js
+node --check js/estudiantes-core.js
+node --check js/resenas-core.js
+node --check js/estudiantes.js
 node --check sw.js
 node tests/validar.mjs
+node tests/validar-estudiantil.mjs
 ```
 
 `tests/validar.mjs` valida el registro completo: toda ficha con URL HTTPS en dominio oficial permitido (`*.gov.co`, más la excepción documentada `www.sena.edu.co`), `verifiedDate` presente, checklist vacío donde no fue verificado, y que el buscador encuentre las verticales esperadas por palabra clave.
@@ -45,9 +52,14 @@ js/search-core.js          buscador sin tildes (sin dependencias)
 js/app.js                  lista + detalle + checklist/recordatorio locales
 js/datos.js                CKAN en vivo con respaldo a snapshot
 data/tramites.json         30 fichas curadas (fuentes oficiales verificadas)
+data/estudiantes.json      área estudiantil: instituciones, programas, becas, calendario, espacios, empleo, FAQ
 data/datos-abiertos-snapshot.json  respaldo CKAN del 2026-12-12
+js/estudiantes-core.js     comparador honesto + conversión a fichas buscables (puro, sin red)
+js/resenas-core.js         reseñas: solo borradores locales, sin red
+js/estudiantes.js          UI del área estudiantil (directorio, becas, calendario, reseñas locales)
 manifest.webmanifest  sw.js  icons/
-tests/validar.mjs
+tests/validar.mjs          registro base: dominios, fechas, checklists, buscador
+tests/validar-estudiantil.mjs  ningún número sin fuente; comparador con vacíos; reseña no remota
 INFORME.md                 problema, mapa de fuentes, límites y pendientes
 ```
 

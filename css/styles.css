@@ -102,3 +102,27 @@ button:hover { filter: brightness(1.08); }
 .recordatorio label { margin-bottom: .2rem; }
 small.nota { color: var(--muted); display: block; margin-top: .8rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+select, textarea {
+  width: 100%; min-height: 52px; font-size: 1.05rem; padding: .6rem .8rem; margin-bottom: .8rem;
+  border-radius: 12px; border: 2px solid var(--line); background: #0a1712; color: var(--text);
+}
+textarea { min-height: 7rem; }
+.filtros { display: grid; gap: .4rem 1rem; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .filtros { grid-template-columns: repeat(4, 1fr); } }
+.ficha-datos { margin: .4rem 0; display: grid; gap: .35rem; }
+.dato-fila { display: grid; grid-template-columns: 11rem 1fr; gap: .6rem; }
+.dato-fila dt { color: var(--muted); font-weight: 700; }
+.dato-fila dd { margin: 0; }
+.sin-dato { color: var(--muted); font-style: italic; }
+.comparar-label { display: flex; gap: .6rem; align-items: center; font-weight: 700; min-height: 48px; }
+.comparar-label input { width: 26px; height: 26px; accent-color: var(--accent); flex: none; }
+.tabla-wrap { overflow-x: auto; }
+.comparador-tabla { border-collapse: collapse; width: 100%; min-width: 34rem; }
+.comparador-tabla th, .comparador-tabla td {
+  border: 1px solid var(--line); padding: .6rem .7rem; text-align: left; vertical-align: top;
+}
+.comparador-tabla thead th { background: var(--panel-2); }
+details { margin: .6rem 0; }
+details summary { cursor: pointer; font-weight: 700; min-height: 48px; padding-top: .5rem; color: var(--accent); }
+.secundario-btn { background: transparent; color: var(--accent); }
+.recordatorio-beca { margin-top: .6rem; }

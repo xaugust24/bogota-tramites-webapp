@@ -67,6 +67,87 @@
       <a href="https://mapas.bogota.gov.co/" target="_blank" rel="noopener">Mapas Bogotá</a>.</p>
   </section>
 
+  <section class="panel" id="estudiantes" aria-labelledby="titulo-estudiantes">
+    <h2 id="titulo-estudiantes">Área estudiantil</h2>
+    <p>Directorio, programas, becas, calendario y espacios para estudiar en Bogotá, con el mismo patrón verificado: cada dato numérico (costo, puntaje, fecha) solo aparece si la fuente oficial lo publica; si no, verás «Sin dato en la fuente». Esta webapp orienta y deriva al canal oficial: nunca pide documentos ni claves.</p>
+    <p id="estudiantes-error" role="alert"></p>
+
+    <h3>Directorio de instituciones y comparador</h3>
+    <p class="ayuda">Filtra por tipo, modalidad, localidad o jornada. Ojo: un filtro solo muestra instituciones cuyo dato sí consta en la fuente; «sin dato» nunca se inventa.</p>
+    <div class="filtros">
+      <div>
+        <label for="f-tipo">Tipo</label>
+        <select id="f-tipo"><option value="Todas">Todas</option></select>
+      </div>
+      <div>
+        <label for="f-modalidad">Modalidad</label>
+        <select id="f-modalidad"><option value="Todas">Todas</option></select>
+      </div>
+      <div>
+        <label for="f-localidad">Localidad</label>
+        <select id="f-localidad"><option value="Todas">Todas</option></select>
+      </div>
+      <div>
+        <label for="f-jornada">Jornada</label>
+        <select id="f-jornada"><option value="Todas">Todas</option></select>
+      </div>
+    </div>
+    <p id="directorio-contador" class="contador" aria-live="polite"></p>
+    <ul id="directorio" class="cards"></ul>
+    <h3>Comparar instituciones (2 a 4)</h3>
+    <p id="comparador-aviso" class="ayuda">Marca «Comparar» en las fichas de arriba. Lo que no conste en la fuente oficial se mostrará como «Sin dato en la fuente», nunca estimado.</p>
+    <div id="comparador"></div>
+
+    <h3>Buscador de programas y carreras</h3>
+    <form id="form-programas" role="search">
+      <label for="q-programas">Programa, institución o palabra clave</label>
+      <div class="fila-buscar">
+        <input id="q-programas" type="search" autocomplete="off" autocapitalize="none" spellcheck="false"
+               placeholder="Ej.: udistrital, snies, admisiones, sena">
+      </div>
+    </form>
+    <p id="programas-contador" class="contador" aria-live="polite"></p>
+    <ul id="programas" class="cards"></ul>
+
+    <h3>Becas, financiación y apoyos</h3>
+    <p class="ayuda">Radar de convocatorias con la fecha de cierre tal como la verificó la fuente. Puedes guardar un recordatorio en este navegador y activar un aviso local: sin servidor de push, el aviso solo suena con el navegador abierto.</p>
+    <ul id="becas" class="cards"></ul>
+    <h4>Apoyos para estudiar y permanecer</h4>
+    <ul id="apoyos" class="cards"></ul>
+
+    <h3>Calendario académico y eventos</h3>
+    <p class="ayuda">Fechas construidas solo desde fuentes verificadas, ordenadas por fecha. La fecha puede cambiar: confirma siempre en la fuente enlazada.</p>
+    <ul id="calendario" class="cards"></ul>
+    <h4>Eventos formativos gratuitos (agenda oficial)</h4>
+    <ul id="eventos" class="cards"></ul>
+
+    <h3>Espacios para estudiar y rutas</h3>
+    <ul id="espacios" class="cards"></ul>
+
+    <h3>Empleo, prácticas y cursos cortos</h3>
+    <p class="ayuda">Solo enlaces a convocatorias y servicios oficiales vigentes: aquí no hay bolsa de trabajo propia ni ofertas inventadas.</p>
+    <ul id="empleo" class="cards"></ul>
+
+    <h3>Preguntas frecuentes verificadas</h3>
+    <ul id="faq" class="cards"></ul>
+
+    <h3>Reseñas de estudiantes (solo en tu navegador)</h3>
+    <p class="aviso"><strong>Honestidad ante todo:</strong> en una web estática no hay foro en vivo. Tu reseña se guarda <strong>solo en este navegador</strong>, como borrador pendiente de moderación humana, y <strong>no se publica ni se envía a ningún servidor</strong>. Puedes exportarla en JSON para entregarla a revisión si algún día existe un canal moderado.</p>
+    <form id="form-resena">
+      <label for="resena-seudonimo">Seudónimo (sin datos personales reales)</label>
+      <input id="resena-seudonimo" type="text" autocomplete="off" maxlength="40" placeholder="Ej.: estudiante_bosa">
+      <label for="resena-institucion">Institución</label>
+      <select id="resena-institucion"><option value="">Elige una institución…</option></select>
+      <label for="resena-texto">Tu reseña</label>
+      <textarea id="resena-texto" rows="4" maxlength="500" placeholder="Qué te ayudó, qué te costó, qué te hubiera gustado saber antes…"></textarea>
+      <p><button type="submit">Guardar borrador en este navegador</button></p>
+      <p id="resena-msg" class="ayuda" aria-live="polite"></p>
+    </form>
+    <p id="resenas-contador" class="contador" aria-live="polite"></p>
+    <ul id="resenas-lista" class="cards"></ul>
+    <p><button type="button" id="btn-exportar-resenas" class="secundario-btn">Exportar mis borradores (JSON)</button></p>
+  </section>
+
   <section class="panel" aria-labelledby="titulo-fuentes">
     <h2 id="titulo-fuentes">Empieza por la fuente madre oficial</h2>
     <p>Si tu trámite no aparece aquí, estas son las puertas oficiales que agregan todo:</p>
@@ -87,6 +168,9 @@
 
 <script src="js/search-core.js"></script>
 <script src="js/datos.js"></script>
+<script src="js/estudiantes-core.js"></script>
+<script src="js/resenas-core.js"></script>
+<script src="js/estudiantes.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
