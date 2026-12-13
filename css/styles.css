@@ -541,6 +541,7 @@ section[data-modulo], [data-modulo] h2, [data-modulo] h3 { scroll-margin-top: 16
 #capa-etiquetas.lejos .mapa-etiqueta:not(.etiqueta-portal) { display: none; }
 #capa-etiquetas.cerca .mapa-etiqueta { font-size: 12px; }
 #capa-etiquetas.cerca .etiqueta-portal { font-size: 15px; }
+#capa-etiquetas .mapa-etiqueta.etiqueta-oculta { display: none; }
 /* El punto visual no recibe el clic: lo recibe el area tactil transparente, mas grande */
 .estacion { pointer-events: none; }
 .estacion-toque { cursor: pointer; }

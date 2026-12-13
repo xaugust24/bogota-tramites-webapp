@@ -98,12 +98,54 @@
     return corte.replace(/[\s,.\-]+$/, "") + "…";
   }
 
-  /* Al alejar solo se nombran los portales; al acercar se ven todas las estaciones. */
+  /* Nombres en el mapa. Por defecto, al alejar solo se nombran los portales y al acercar
+     se ven todas; el boton "Nombres" fuerza ver todas sin acercar. Con 172 estaciones,
+     mostrarlas todas a la vez seria ilegible: se toma una etiqueta por zona (la de la
+     estacion con mas rutas de esa zona) y las demas se ocultan hasta acercar. */
+  var nombresTodos = false;
+
   function actualizarEtiquetas() {
     var capa = $("capa-etiquetas");
     if (!capa || !vista) return;
-    var cerca = vista.w <= 320;
-    capa.setAttribute("class", cerca ? "cerca" : "lejos");
+    var todas = nombresTodos || vista.w <= 320;
+    capa.setAttribute("class", todas ? "cerca" : "lejos");
+    var etiquetas = capa.querySelectorAll(".mapa-etiqueta");
+    for (var i = 0; i < etiquetas.length; i++) etiquetas[i].classList.remove("etiqueta-oculta");
+    if (!todas) return;
+
+    /* Al acercar a mano se ven todas (la persona esta mirando esa zona);
+       con el boton en mapa abierto se filtra para que ninguna letra pise otra. */
+    if (vista.w > 320 && nombresTodos) {
+      var minimo = Math.max(26, vista.w * 0.035);
+      var elegidas = [];
+      var portal = [], resto = [];
+      for (var j = 0; j < etiquetas.length; j++) {
+        var t = etiquetas[j];
+        var est = porId[t.getAttribute("data-id")];
+        var dato = {
+          el: t,
+          x: parseFloat(t.getAttribute("data-x")),
+          y: parseFloat(t.getAttribute("data-y")),
+          rutas: est && est.rutas ? est.rutas.length : 0
+        };
+        (t.classList.contains("etiqueta-portal") ? portal : resto).push(dato);
+      }
+      portal.forEach(function (d) { elegidas.push(d); });
+      resto.sort(function (a, b) { return b.rutas - a.rutas; });
+      resto.forEach(function (d) {
+        var muyCerca = elegidas.some(function (e) {
+          var dx = Math.abs(d.x - e.x), dy = Math.abs(d.y - e.y);
+          return dx < minimo && dy < minimo * 0.7;
+        });
+        if (!muyCerca) elegidas.push(d);
+      });
+      var visibles = {};
+      elegidas.forEach(function (d) { visibles[d.el.getAttribute("data-id")] = true; });
+      for (var k = 0; k < etiquetas.length; k++) {
+        var el = etiquetas[k];
+        if (!visibles[el.getAttribute("data-id")]) el.classList.add("etiqueta-oculta");
+      }
+    }
   }
 
   /* Indicador honesto de operacion: compara la hora actual con el horario publicado en la fuente
@@ -468,6 +510,9 @@
         x: p[0], y: p[1] - 13, "text-anchor": ancla,
         "class": "mapa-etiqueta" + (esPortal ? " etiqueta-portal" : "")
       });
+      t.setAttribute("data-id", e.id);
+      t.setAttribute("data-x", p[0]);
+      t.setAttribute("data-y", p[1]);
       t.textContent = esPortal ? e.nombre.replace(/^Portal\s*/i, "") : abreviar(e.nombre);
       capaEtiquetas.appendChild(t);
     });
@@ -502,6 +547,16 @@
           vista = { x: 0, y: 0, w: 1000, h: proy.alto };
           aplicarVista();
         });
+        /* Interruptor de nombres: ver todas las abreviaturas sin acercar (solo en esta pestaña). */
+        var btnNombres = $("btn-nombres");
+        if (btnNombres) {
+          btnNombres.addEventListener("click", function () {
+            nombresTodos = !nombresTodos;
+            btnNombres.setAttribute("aria-pressed", nombresTodos ? "true" : "false");
+            btnNombres.textContent = nombresTodos ? "Nombres: sí" : "Nombres: no";
+            actualizarEtiquetas();
+          });
+        }
         $("btn-calcular-ruta").addEventListener("click", function () {
           buscarRuta($("ruta-origen").value, $("ruta-destino").value);
         });
