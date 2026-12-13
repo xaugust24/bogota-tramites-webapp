@@ -83,4 +83,10 @@ El repo sirve tal cual en GitHub Pages desde la raíz de la rama `main` (sin bui
 
 **GitHub Pages activo:** https://xaugust24.github.io/bogota-tramites-webapp/ (verificado con HTTP 200 el 2026-12-12, incluido manifiesto, service worker y datos).
 
+## Uso responsable de la IA
+
+Este es el texto que defiende el criterio ante el jurado (detalle en `INFORME.md` §13):
+
+> La IA que construyó esta webapp **no genera respuestas libres sobre trámites críticos**: en tiempo de ejecución no corre ningún modelo generativo — las respuestas son fichas curadas y verificadas contra la fuente oficial (con fecha en cada una), un buscador determinista y datos públicos oficiales. Donde un requisito, costo, puntaje o fecha no consta, no se inventa: se declara el límite y se deriva al portal oficial. Opera bajo **transparencia algorítmica**: aviso explícito de prototipo en la pantalla de inicio y redirección sistemática al portal oficial sin suplantar al Estado. **Privacidad por diseño:** cero captura de datos personales reales — ningún formulario envía nada; checklist, recordatorios, reseñas locales y geolocalización viven solo en el dispositivo, sin telemetría ni cuentas. **Equidad de acceso:** optimizada para celulares básicos sin brecha tecnológica (vanilla sin librerías externas, letra y botones grandes, ~413 KB de shell, usable sin conexión y actualizable sola al reconectar).
+
 Lee `INFORME.md` antes de reutilizar: incluye el mapa entidad → fuente verificada, los bloqueos exactos encontrados y los pendientes honestos.
