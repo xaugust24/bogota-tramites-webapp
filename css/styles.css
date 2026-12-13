@@ -111,6 +111,7 @@
 [data-tema="oscuro"] .chip-online { color: #a9d6ff; }
 [data-tema="oscuro"] .chip-consulta { color: #f4dfa0; }
 [data-tema="oscuro"] .skip { color: #06283d; }
+[data-tema="oscuro"] .aviso { color: #5a3d05; }
 
 * { box-sizing: border-box; }
 html { font-size: 19px; }

@@ -335,7 +335,7 @@
     if (!sesion.historial.length) {
       var extraOnline = esCopiaEstatica()
         ? ""
-        : " Si tienes internet, puedes encender arriba el modo en línea (opcional, apagado por defecto: por defecto soy 100% offline).";
+        : " Si tienes internet, puedes encender abajo el modo en línea (opcional, apagado por defecto: por defecto soy 100% offline).";
       agregarTurno("bot", "¡Hola! Soy un bot de reglas offline estilo chatbot conversacional de los 2000 (no IA generativa). Escríbeme, pregúntame por un trámite o por cómo llegar en TransMilenio, o enséñame con «aprende: hola -> que onda»." + extraOnline, null);
       pintarHistorial();
     }
