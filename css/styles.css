@@ -520,3 +520,29 @@ section[data-modulo], [data-modulo] h2, [data-modulo] h3 { scroll-margin-top: 16
 }
 @keyframes pulso-halo { 0% { opacity: .45; } 50% { opacity: .12; } 100% { opacity: .45; } }
 #halo-ubicacion { animation: pulso-halo 2s ease-in-out infinite; }
+
+/* Interruptor de tema: boton de icono (sol claro / luna oscuro) */
+.tema-btn {
+  min-height: 48px; min-width: 48px; padding: var(--s-2);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.tema-btn .tema-icono { width: 30px; height: 30px; flex: none; }
+
+/* Texto solo para lectores de pantalla (no ocupa espacio visual) */
+.sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Mapa: nombres de estaciones. Todas se etiquetan; al alejar se ven solo los portales
+   (el mapa tiene 172 estaciones: mostrarlas todas de golpe seria ilegible). */
+#capa-etiquetas.lejos .mapa-etiqueta:not(.etiqueta-portal) { display: none; }
+#capa-etiquetas.cerca .mapa-etiqueta { font-size: 12px; }
+#capa-etiquetas.cerca .etiqueta-portal { font-size: 15px; }
+/* El punto visual no recibe el clic: lo recibe el area tactil transparente, mas grande */
+.estacion { pointer-events: none; }
+.estacion-toque { cursor: pointer; }
+.estacion-toque:focus { outline: none; }
+.estacion-toque:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}

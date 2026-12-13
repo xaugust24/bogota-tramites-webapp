@@ -22,10 +22,12 @@
     if (!btn) return;
     var oscuro = document.documentElement.getAttribute("data-tema") === "oscuro";
     btn.setAttribute("aria-pressed", oscuro ? "true" : "false");
-    btn.textContent = oscuro ? "Tema: oscuro (Vista Dark)" : "Tema: claro (Aero)";
-    btn.title = oscuro
-      ? "Volver al tema claro. Tu elección vale solo en esta pestaña."
-      : "Pasar al tema oscuro. Tu elección vale solo en esta pestaña.";
+    /* Boton de sol (claro) y luna (oscuro): el icono dice en que tema estas. */
+    var icono = document.getElementById("tema-icono");
+    if (icono) icono.setAttribute("href", oscuro ? "#i-luna" : "#i-sol");
+    var texto = oscuro ? "Tema oscuro activado" : "Tema claro activado";
+    btn.setAttribute("aria-label", texto + ". Cambiar a tema " + (oscuro ? "claro" : "oscuro") + " (vale solo en esta pestaña)");
+    btn.title = texto + ". Cambiar a tema " + (oscuro ? "claro" : "oscuro") + " (vale solo en esta pestaña).";
   }
 
   function aplicar(tema) {

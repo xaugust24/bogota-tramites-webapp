@@ -52,6 +52,7 @@
     if (svg && vista) {
       svg.setAttribute("viewBox", vista.x + " " + vista.y + " " + vista.w + " " + vista.h);
     }
+    actualizarEtiquetas();
   }
 
   function limitarVista() {
@@ -83,6 +84,26 @@
   function formatearDistancia(m) {
     if (m < 1000) return Math.round(m) + " m";
     return (m / 1000).toFixed(1).replace(".", ",") + " km";
+  }
+
+  /* Nombre corto para la etiqueta del mapa: 172 estaciones no caben con su nombre completo.
+     Se recorta en el ultimo espacio posible y se marca con puntos suspensivos; si el nombre
+     ya es corto, se muestra tal cual. Los portales conservan su etiqueta completa. */
+  function abreviar(nombre) {
+    var n = String(nombre || "").replace(/^Estaci[oó]n\s+/i, "").trim();
+    if (n.length <= 14) return n;
+    var corte = n.slice(0, 14);
+    var espacio = corte.lastIndexOf(" ");
+    if (espacio >= 8) corte = corte.slice(0, espacio);
+    return corte.replace(/[\s,.\-]+$/, "") + "…";
+  }
+
+  /* Al alejar solo se nombran los portales; al acercar se ven todas las estaciones. */
+  function actualizarEtiquetas() {
+    var capa = $("capa-etiquetas");
+    if (!capa || !vista) return;
+    var cerca = vista.w <= 320;
+    capa.setAttribute("class", cerca ? "cerca" : "lejos");
   }
 
   /* Indicador honesto de operacion: compara la hora actual con el horario publicado en la fuente
@@ -147,6 +168,13 @@
     });
     mostrarEstacion(est);
     if (centrar) recentrarEn(est.lon, est.lat);
+    /* La ficha queda bajo el mapa: se trae a la vista para que la informacion se lea
+       sin tener que buscarla (salta si la persona pidio menos movimiento). */
+    var ficha = $("estacion-detalle");
+    if (ficha && !centrar) {
+      var suave = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      try { ficha.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "nearest" }); } catch (e) { ficha.scrollIntoView(); }
+    }
   }
 
   function resaltarRuta(codigo, desdeEstacion) {
@@ -413,25 +441,37 @@
       var p = proyectar(e.lon, e.lat);
       var c = svgEl("circle", {
         cx: p[0], cy: p[1], r: "7", fill: "#ffffff", stroke: "#23455e", "stroke-width": "2.5",
-        "class": "estacion", tabindex: "0", role: "button"
+        "class": "estacion"
       });
       c.setAttribute("data-id", e.id);
-      c.setAttribute("aria-label", "Estación " + e.nombre + ", troncal " + e.troncal + ", rutas " + (e.rutas.join(", ") || "sin ruta asociada en la fuente"));
-      c.addEventListener("click", function () {
+      /* Area tactil transparente y grande: el punto de 7 unidades es imposible de tocar
+         en un celular. Lleva el foco, el rol de boton y la etiqueta accesible completa. */
+      var toque = svgEl("circle", {
+        cx: p[0], cy: p[1], r: "18", fill: "transparent", "class": "estacion-toque",
+        tabindex: "0", role: "button"
+      });
+      toque.setAttribute("data-id", e.id);
+      toque.setAttribute("aria-label", "Estación " + e.nombre + ", troncal " + e.troncal + ", rutas " + (e.rutas.join(", ") || "sin ruta asociada en la fuente"));
+      toque.addEventListener("click", function () {
         if (!arrastre || !arrastre.movido) seleccionarEstacion(e.id, false);
       });
-      c.addEventListener("keydown", function (ev) {
+      toque.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); seleccionarEstacion(e.id, false); }
       });
       capaEst.appendChild(c);
+      capaEst.appendChild(toque);
       rutasCirc[e.id] = c;
-      if (/^portal/i.test(e.nombre)) {
-        var ancla = p[0] > 760 ? "end" : (p[0] < 240 ? "start" : "middle");
-        var t = svgEl("text", { x: p[0], y: p[1] - 13, "text-anchor": ancla, "class": "mapa-etiqueta" });
-        t.textContent = e.nombre.replace(/^Portal\s*/i, "");
-        capaEtiquetas.appendChild(t);
-      }
+      /* Etiqueta para todas las estaciones: completa en los portales, abreviada en el resto. */
+      var esPortal = /^portal/i.test(e.nombre);
+      var ancla = p[0] > 760 ? "end" : (p[0] < 240 ? "start" : "middle");
+      var t = svgEl("text", {
+        x: p[0], y: p[1] - 13, "text-anchor": ancla,
+        "class": "mapa-etiqueta" + (esPortal ? " etiqueta-portal" : "")
+      });
+      t.textContent = esPortal ? e.nombre.replace(/^Portal\s*/i, "") : abreviar(e.nombre);
+      capaEtiquetas.appendChild(t);
     });
+    actualizarEtiquetas();
     aplicarVista();
   }
 
