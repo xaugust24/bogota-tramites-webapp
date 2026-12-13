@@ -280,6 +280,9 @@ details summary {
 /* Modulos con sidebar: un panel visible a la vez (sin scroll infinito).
    Celular: barra superior fija con modulos deslizables. Escritorio: sidebar fijo a la izquierda. */
 section[data-modulo][hidden] { display: none !important; }
+[hidden] { display: none !important; }
+section[data-modulo] { scroll-margin-top: 16px; }
+@media (max-width: 899px) { section[data-modulo] { scroll-margin-top: 150px; } }
 [data-modulo] h2:focus, [data-modulo] h3:focus { outline: none; }
 .sidebar {
   position: sticky; top: 0; z-index: 40;

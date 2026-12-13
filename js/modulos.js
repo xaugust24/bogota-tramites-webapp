@@ -11,7 +11,7 @@
     return document.querySelector('section[data-modulo="' + modulo + '"]');
   }
 
-  function activar(modulo, darFoco) {
+  function activar(modulo, darFoco, desplazar) {
     if (MODULOS.indexOf(modulo) === -1) modulo = "inicio";
     actual = modulo;
     MODULOS.forEach(function (m) {
@@ -25,14 +25,14 @@
         btn.removeAttribute("aria-current");
       }
     });
-    if (darFoco) {
-      var destino = seccion(modulo);
-      var titulo = destino ? destino.querySelector("h2, h3") : null;
-      if (titulo) {
-        titulo.tabIndex = -1;
-        titulo.focus({ preventScroll: true });
-      }
-      window.scrollTo(0, 0);
+    var destino = seccion(modulo);
+    var titulo = destino ? destino.querySelector("h2, h3") : null;
+    if (darFoco && titulo) {
+      titulo.tabIndex = -1;
+      titulo.focus({ preventScroll: true });
+      titulo.scrollIntoView({ block: "start" });
+    } else if (desplazar && titulo) {
+      titulo.scrollIntoView({ block: "start" });
     }
   }
 
@@ -56,7 +56,8 @@
       var m = moduloDesdeHash();
       if (m) activar(m, true);
     });
-    activar(moduloDesdeHash() || "inicio", false);
+    var moduloInicial = moduloDesdeHash();
+    activar(moduloInicial || "inicio", false, !!moduloInicial);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
