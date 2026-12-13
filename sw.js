@@ -8,6 +8,7 @@ var SHELL = [
   "js/search-core.js",
   "js/almacen-sesion.js",
   "js/limpiar-residuos.js",
+  "js/tema.js",
   "js/iconos.js",
   "js/instalar.js",
   "js/datos.js",

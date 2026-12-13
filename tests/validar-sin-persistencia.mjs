@@ -61,6 +61,21 @@ ok(culpables.length === 0, "ningun modulo de la app usa almacenamiento persisten
   ok(/AlmacenSesion\.leer|AlmacenSesion\.guardar/.test(est), "js/estudiantes.js guarda sus marcas, recordatorios y borradores en el almacen de sesion");
 }
 
+// El interruptor de tema tampoco persiste: solo sesion (misma regla que el resto).
+{
+  const src = readFileSync(join(root, "js", "tema.js"), "utf8");
+  ok(!PROHIBIDO.test(sinComentarios(src)), "js/tema.js no usa almacenamiento persistente (el tema elegido es solo de sesion)");
+  ok(/AlmacenSesion\.leer/.test(src) && /prefers-color-scheme/.test(src),
+    "el tema se elige por sesion y por defecto sigue la preferencia del sistema");
+}
+
+// El CSS define los dos temas con las mismas variables de superficie.
+{
+  const src = readFileSync(join(root, "css", "styles.css"), "utf8");
+  ok(/\[data-tema="oscuro"\]/.test(src), "existe el tema oscuro [data-tema=oscuro]");
+  ok(/\[data-tema="oscuro"\][\s\S]{0,4000}--aurora/.test(src), "el tema oscuro reemplaza el aurora de fondo");
+}
+
 // El service worker solo cachea el shell (GET) y nunca una peticion con metodo distinto.
 {
   const src = readFileSync(join(root, "sw.js"), "utf8");

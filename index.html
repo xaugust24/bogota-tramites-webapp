@@ -252,6 +252,7 @@
   <p class="aviso aviso-slim" role="note"><strong>Prototipo de hackatón.</strong> No es un canal oficial de la Alcaldía de Bogotá ni de ninguna entidad pública. Verifica la información en la fuente oficial.</p>
   <div class="instalar-fila">
     <button id="btn-instalar" type="button" class="btn-instalar"><svg class="icono-cat icono-inline" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-descarga"/></svg> Descargar e instalar la app gratis</button>
+    <button id="btn-tema" type="button" class="secundario-btn" aria-pressed="false">Tema: claro (Aero)</button>
     <p id="instalar-msg" class="instalar-texto" role="status">Sin conexión, con lo ya cargado.</p>
   </div>
   <nav class="acceso-rapido" aria-label="Accesos rápidos a las secciones">
@@ -264,8 +265,13 @@
 
 <main id="vista-lista">
   <section class="panel" id="chat" data-modulo="chat" aria-labelledby="titulo-chat" hidden>
-    <h2 id="titulo-chat">Chat sin internet</h2>
-    <p class="aviso chat-desc">Un asistente conversacional Offline, Preguntale y te respondera, cero esperas, cero consumo de datos y cero IA. Te acompaña al instante, incluso sin internet ni descargas pesadas, con la tranquilidad de que nadie te espía ni guarda lo que escribes.</p>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-bocadillo"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-chat" class="mod-titulo">Chat sin internet</h2>
+        <p class="aviso chat-desc">Un asistente conversacional Offline, Preguntale y te respondera, cero esperas, cero consumo de datos y cero IA. Te acompaña al instante, incluso sin internet ni descargas pesadas, con la tranquilidad de que nadie te espía ni guarda lo que escribes.</p>
+      </div>
+    </header>
     <div class="chat-pers">
       <span class="control-label">Personalidad:</span>
       <div class="categorias chat-pers-btns" role="group" aria-label="Personalidad del bot">
@@ -302,8 +308,13 @@
   </section>
 
   <section class="buscador" id="buscador" data-modulo="inicio" aria-labelledby="titulo-buscador">
-    <h2 id="titulo-buscador">¿Qué necesitas hacer?</h2>
-    <p class="ayuda">Escribe con tus palabras, sin preocuparte por las tildes: <em>sisben</em>, <em>cupo escolar</em>, <em>comparendo</em>, <em>TuLlave</em>, <em>RIT</em>, <em>cedula</em>…</p>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-buscar"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-buscador" class="mod-titulo">¿Qué necesitas hacer?</h2>
+        <p class="ayuda mod-lede">Escribe con tus palabras, sin preocuparte por las tildes: <em>sisben</em>, <em>cupo escolar</em>, <em>comparendo</em>, <em>TuLlave</em>, <em>RIT</em>, <em>cedula</em>…</p>
+      </div>
+    </header>
     <form id="form-buscar" role="search">
       <label for="q">Tu necesidad</label>
       <div class="fila-buscar">
@@ -323,8 +334,13 @@
   </section>
 
   <section class="panel" id="datos-abiertos" data-modulo="datos" aria-labelledby="titulo-datos" hidden>
-    <h2 id="titulo-datos">Datos abiertos de Bogotá, en vivo</h2>
-    <p>Consulta la API oficial de <strong>Datos Abiertos Bogotá</strong> (CKAN) desde tu navegador: escribe un tema y mira qué conjuntos de datos hay, de qué entidad son y cómo abrirlos.</p>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-info"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-datos" class="mod-titulo">Datos abiertos de Bogotá, en vivo</h2>
+        <p class="mod-lede">Consulta la API oficial de <strong>Datos Abiertos Bogotá</strong> (CKAN) desde tu navegador: escribe un tema y mira qué conjuntos de datos hay, de qué entidad son y cómo abrirlos.</p>
+      </div>
+    </header>
     <form id="form-datos" role="search">
       <label for="q-datos">Tema a buscar en Datos Abiertos</label>
       <div class="fila-buscar">
@@ -339,26 +355,46 @@
   </section>
 
   <section class="panel" data-modulo="barrio" aria-labelledby="titulo-barrio" hidden>
-    <h2 id="titulo-barrio">Mi barrio al día</h2>
-    <p>Servicios de tu hogar en un solo lugar: cortes y mantenimientos de agua y energía, recolección de basuras y revisión de gas. Los estados cambian a diario — aquí llegas al canal oficial de cada servicio, sin vueltas.</p>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-casa"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-barrio" class="mod-titulo">Mi barrio al día</h2>
+        <p class="mod-lede">Servicios de tu hogar en un solo lugar: cortes y mantenimientos de agua y energía, recolección de basuras y revisión de gas. Los estados cambian a diario — aquí llegas al canal oficial de cada servicio, sin vueltas.</p>
+      </div>
+    </header>
     <ul id="servicios-barrio" class="cards"></ul>
   </section>
 
   <section class="panel" data-modulo="emergencias" aria-labelledby="titulo-emergencias" hidden>
-    <h2 id="titulo-emergencias">Movilidad y emergencias</h2>
-    <p>Alertas y estado de la ciudad antes de salir: tráfico y cierres viales, alertas por clima y riesgo, y los canales de emergencia. En una emergencia real, llama primero a la línea 123.</p>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-escudo"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-emergencias" class="mod-titulo">Movilidad y emergencias</h2>
+        <p class="mod-lede">Alertas y estado de la ciudad antes de salir: tráfico y cierres viales, alertas por clima y riesgo, y los canales de emergencia. En una emergencia real, llama primero a la línea 123.</p>
+      </div>
+    </header>
     <ul id="servicios-emergencias" class="cards"></ul>
   </section>
 
   <section class="panel" data-modulo="cerca" aria-labelledby="titulo-cerca" hidden>
-    <h2 id="titulo-cerca">Salud y servicios cercanos</h2>
-    <p>Puntos de atención cerca de ti según tu necesidad: salud y vacunación por subred, parques y deporte, y orientación jurídica gratuita. Confirma dirección y horarios en la fuente enlazada antes de desplazarte.</p>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-salud"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-cerca" class="mod-titulo">Salud y servicios cercanos</h2>
+        <p class="mod-lede">Puntos de atención cerca de ti según tu necesidad: salud y vacunación por subred, parques y deporte, y orientación jurídica gratuita. Confirma dirección y horarios en la fuente enlazada antes de desplazarte.</p>
+      </div>
+    </header>
     <ul id="servicios-cerca" class="cards"></ul>
   </section>
 
   <section class="panel" id="rutas-tm" data-modulo="rutas" aria-labelledby="titulo-rutas" hidden>
-    <h2 id="titulo-rutas">Rutas TransMilenio: mapa, estaciones y cómo llegar</h2>
-    <p>Mapa interactivo de la red troncal: toca una estación para ver qué rutas le llegan, busca tu ruta entre dos estaciones y usa tu ubicación para saber en qué parte del mapa estás. <strong>Sin tiempos reales</strong>: son las rutas y estaciones oficiales vigentes al verificar; confirma frecuencias en TransMilenio. Sin conexión puedes seguir consultando el mapa y las estaciones ya cargadas en tu dispositivo.</p>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-autobus"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-rutas" class="mod-titulo">Rutas TransMilenio: mapa, estaciones y cómo llegar</h2>
+        <p class="mod-lede">Mapa interactivo de la red troncal: toca una estación para ver qué rutas le llegan, busca tu ruta entre dos estaciones y usa tu ubicación para saber en qué parte del mapa estás. <strong>Sin tiempos reales</strong>: son las rutas y estaciones oficiales vigentes al verificar; confirma frecuencias en TransMilenio. Sin conexión puedes seguir consultando el mapa y las estaciones ya cargadas en tu dispositivo.</p>
+      </div>
+    </header>
     <p id="rutas-estado" class="contador" aria-live="polite">Cargando el mapa de rutas…</p>
     <div class="rutas-controles">
       <div class="ruta-control">
@@ -416,8 +452,13 @@
   </section>
 
   <section class="panel" id="estudiantes" data-modulo="directorio" aria-labelledby="titulo-estudiantes" hidden>
-    <h2 id="titulo-estudiantes">Área estudiantil</h2>
-    <p>Directorio, programas, becas, calendario y espacios para estudiar en Bogotá, con el mismo patrón verificado: cada dato numérico (costo, puntaje, fecha) solo aparece si la fuente oficial lo publica; si no, verás «Sin dato en la fuente». Esta webapp orienta y deriva al canal oficial: nunca pide documentos ni claves.</p>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-libro"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-estudiantes" class="mod-titulo">Área estudiantil</h2>
+        <p class="mod-lede">Directorio, programas, becas, calendario y espacios para estudiar en Bogotá, con el mismo patrón verificado: cada dato numérico (costo, puntaje, fecha) solo aparece si la fuente oficial lo publica; si no, verás «Sin dato en la fuente». Esta webapp orienta y deriva al canal oficial: nunca pide documentos ni claves.</p>
+      </div>
+    </header>
     <p id="estudiantes-error" role="alert"></p>
 
     <h3>Directorio de instituciones y comparador</h3>
@@ -448,8 +489,14 @@
 
   </section>
 
-  <section class="panel" data-modulo="programas" aria-label="Buscador de programas y carreras" hidden>
-    <h3>Buscador de programas y carreras</h3>
+  <section class="panel" data-modulo="programas" aria-labelledby="titulo-programas" hidden>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-gorro"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-programas" class="mod-titulo">Buscador de programas y carreras</h2>
+        <p class="ayuda mod-lede">Todos los programas registrados. Puntajes y fechas solo aparecen si la fuente oficial los publica.</p>
+      </div>
+    </header>
     <form id="form-programas" role="search">
       <label for="q-programas">Programa, institución o palabra clave</label>
       <div class="fila-buscar">
@@ -462,45 +509,77 @@
 
   </section>
 
-  <section class="panel" data-modulo="becas" aria-label="Becas, financiación y apoyos" hidden>
-    <h3>Becas, financiación y apoyos</h3>
-    <p class="ayuda">Radar de convocatorias con la fecha de cierre tal como la verificó la fuente. Puedes guardar un recordatorio en esta pestaña y activar un aviso local: sin servidor de push, el aviso solo suena con el navegador abierto, y al recargar o cerrar se pierde.</p>
+  <section class="panel" data-modulo="becas" aria-labelledby="titulo-becas" hidden>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-medalla"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-becas" class="mod-titulo">Becas, financiación y apoyos</h2>
+        <p class="ayuda mod-lede">Radar de convocatorias con la fecha de cierre tal como la verificó la fuente. Puedes guardar un recordatorio en esta pestaña y activar un aviso local: sin servidor de push, el aviso solo suena con el navegador abierto, y al recargar o cerrar se pierde.</p>
+      </div>
+    </header>
     <ul id="becas" class="cards"></ul>
     <h4>Apoyos para estudiar y permanecer</h4>
     <ul id="apoyos" class="cards"></ul>
 
   </section>
 
-  <section class="panel" data-modulo="calendario" aria-label="Calendario académico y eventos" hidden>
-    <h3>Calendario académico y eventos</h3>
-    <p class="ayuda">Fechas construidas solo desde fuentes verificadas, ordenadas por fecha. La fecha puede cambiar: confirma siempre en la fuente enlazada.</p>
+  <section class="panel" data-modulo="calendario" aria-labelledby="titulo-calendario" hidden>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-calendario"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-calendario" class="mod-titulo">Calendario académico y eventos</h2>
+        <p class="ayuda mod-lede">Fechas construidas solo desde fuentes verificadas, ordenadas por fecha. La fecha puede cambiar: confirma siempre en la fuente enlazada.</p>
+      </div>
+    </header>
     <ul id="calendario" class="cards"></ul>
     <h4>Eventos formativos gratuitos (agenda oficial)</h4>
     <ul id="eventos" class="cards"></ul>
 
   </section>
 
-  <section class="panel" data-modulo="espacios" aria-label="Espacios para estudiar y rutas" hidden>
-    <h3>Espacios para estudiar y rutas</h3>
+  <section class="panel" data-modulo="espacios" aria-labelledby="titulo-espacios" hidden>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-pin"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-espacios" class="mod-titulo">Espacios para estudiar y rutas</h2>
+        <p class="ayuda mod-lede">Lugares y bibliotecas para estudiar cerca, y cómo llegar sin perder tiempo.</p>
+      </div>
+    </header>
     <ul id="espacios" class="cards"></ul>
 
   </section>
 
-  <section class="panel" data-modulo="empleo" aria-label="Empleo, prácticas y cursos cortos" hidden>
-    <h3>Empleo, prácticas y cursos cortos</h3>
-    <p class="ayuda">Solo enlaces a convocatorias y servicios oficiales vigentes: aquí no hay bolsa de trabajo propia ni ofertas inventadas.</p>
+  <section class="panel" data-modulo="empleo" aria-labelledby="titulo-empleo" hidden>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-maletin"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-empleo" class="mod-titulo">Empleo, prácticas y cursos cortos</h2>
+        <p class="ayuda mod-lede">Solo enlaces a convocatorias y servicios oficiales vigentes: aquí no hay bolsa de trabajo propia ni ofertas inventadas.</p>
+      </div>
+    </header>
     <ul id="empleo" class="cards"></ul>
 
   </section>
 
-  <section class="panel" data-modulo="faq" aria-label="Preguntas frecuentes verificadas" hidden>
-    <h3>Preguntas frecuentes verificadas</h3>
+  <section class="panel" data-modulo="faq" aria-labelledby="titulo-faq" hidden>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-bocadillo"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-faq" class="mod-titulo">Preguntas frecuentes verificadas</h2>
+        <p class="ayuda mod-lede">Respuestas cortas con la fuente oficial al lado, para que confirmes antes de actuar.</p>
+      </div>
+    </header>
     <ul id="faq" class="cards"></ul>
 
   </section>
 
-  <section class="panel" data-modulo="resenas" aria-label="Reseñas locales" hidden>
-    <h3>Reseñas de estudiantes (solo en esta pestaña)</h3>
+  <section class="panel" data-modulo="resenas" aria-labelledby="titulo-resenas" hidden>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-integracion"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-resenas" class="mod-titulo">Reseñas de estudiantes (solo en esta pestaña)</h2>
+      </div>
+    </header>
     <p class="aviso"><strong>Honestidad ante todo:</strong> en una web estática no hay foro en vivo. Tu reseña vive <strong>solo mientras esta pestaña esté abierta</strong>, como borrador pendiente de moderación humana, y <strong>no se publica ni se envía a ningún servidor</strong>. Al recargar o cerrar se pierde; puedes exportarla en JSON para entregarla a revisión si algún día existe un canal moderado.</p>
     <form id="form-resena">
       <label for="resena-seudonimo">Seudónimo (sin datos personales reales)</label>
@@ -518,8 +597,13 @@
   </section>
 
   <section class="panel" id="fuentes-oficiales" data-modulo="fuentes" aria-labelledby="titulo-fuentes" hidden>
-    <h2 id="titulo-fuentes">Empieza por la fuente madre oficial</h2>
-    <p>Si tu trámite no aparece aquí, estas son las puertas oficiales que agregan todo:</p>
+    <header class="mod-cabecera">
+      <svg class="icono-cat mod-cabecera-icono" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-portal"/></svg>
+      <div class="mod-cabecera-texto">
+        <h2 id="titulo-fuentes" class="mod-titulo">Empieza por la fuente madre oficial</h2>
+        <p class="mod-lede">Si tu trámite no aparece aquí, estas son las puertas oficiales que agregan todo:</p>
+      </div>
+    </header>
     <p><a class="btn-oficial" href="https://bogota.gov.co/servicios" target="_blank" rel="noopener">Portal Bogotá — Servicios (distrito)</a>
        <a class="btn-oficial secundario" href="https://www.gov.co/inicio" target="_blank" rel="noopener">Gov.co (nacional)</a></p>
   </section>
@@ -536,7 +620,11 @@
 </footer>
 
 <script src="js/search-core.js"></script>
+<script>/* Marca el tema antes de pintar: sin destello de tema claro en modo oscuro (prefers-color-scheme). */
+  try { document.documentElement.setAttribute("data-tema", window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro"); } catch (e) {}
+</script>
 <script src="js/almacen-sesion.js"></script>
+<script src="js/tema.js"></script>
 <script src="js/limpiar-residuos.js"></script>
 <script src="js/iconos.js"></script>
 <script src="js/instalar.js"></script>
