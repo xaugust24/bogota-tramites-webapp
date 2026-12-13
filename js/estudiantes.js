@@ -308,13 +308,13 @@
 
     btnAviso.addEventListener("click", function () {
       if (!("Notification" in window)) {
-        msg.textContent = "Este navegador no soporta notificaciones. Tu recordatorio sigue guardado en la fecha que elegiste.";
+        msg.textContent = "Este navegador no soporta notificaciones. Tu recordatorio sigue en la fecha que elegiste, solo mientras esta pestaña esté abierta.";
         return;
       }
       var manejarPermiso = function (permiso) {
         guardarLocal(clave, { fecha: fecha.value || null, aviso: permiso });
         if (permiso !== "granted") {
-          msg.textContent = "Permiso de notificación: " + permiso + ". El recordatorio queda guardado; sin permiso no hay aviso.";
+          msg.textContent = "Permiso de notificación: " + permiso + ". El recordatorio queda en esta pestaña; sin permiso no hay aviso.";
           return;
         }
         var objetivo = fecha.value ? new Date(fecha.value + "T09:00:00") : null;

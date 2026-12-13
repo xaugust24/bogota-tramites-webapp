@@ -1,5 +1,5 @@
-/* Resenas honestas para una web estatica: SOLO borradores locales pendientes de moderacion.
-   Este modulo no tiene red (sin fetch): la UI guarda en localStorage y permite exportar JSON.
+/* Resenas honestas para una web estatica: SOLO borradores de esta pestaña, pendientes de moderacion.
+   Este modulo no tiene red (sin fetch): la UI guarda en memoria de sesion y permite exportar JSON.
    Nada se publica remotamente y nada simula un foro en vivo. */
 (function (global) {
   "use strict";
@@ -34,7 +34,7 @@
 
   function exportarBorradores(borradores, fechaISO) {
     return JSON.stringify({
-      nota: "Reseñas guardadas SOLO en el navegador de cada persona. Ninguna fue publicada ni enviada a un servidor. Revisión humana pendiente antes de cualquier uso.",
+      nota: "Reseñas guardadas SOLO en esta pestaña abierta (al recargar o cerrar se pierden). Ninguna fue publicada ni enviada a un servidor. Revisión humana pendiente antes de cualquier uso.",
       exportadoEn: fechaISO || "",
       borradores: borradores || []
     }, null, 1);

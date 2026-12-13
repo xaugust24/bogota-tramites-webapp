@@ -128,7 +128,7 @@ const borrador = crearBorrador(
 ok(borrador.publicada === false && borrador.remoto === false, "borrador: publicada=false y remoto=false");
 ok(borrador.estado === "borrador-pendiente-moderacion", "borrador: estado pendiente de moderacion");
 const exportado = JSON.parse(exportarBorradores([borrador], "2026-12-12"));
-ok(exportado.borradores.length === 1 && /SOLO en el navegador/.test(exportado.nota), "exportacion JSON rotula que nada fue publicado");
+ok(exportado.borradores.length === 1 && /SOLO en esta pestaña abierta/.test(exportado.nota), "exportacion JSON rotula que nada fue publicado");
 const fuenteResenas = readFileSync(join(root, "js", "resenas-core.js"), "utf8");
 ok(!/fetch\s*\(|XMLHttpRequest/.test(fuenteResenas), "resenas-core no tiene red (sin fetch/XHR)");
 const fuenteUI = readFileSync(join(root, "js", "estudiantes.js"), "utf8");

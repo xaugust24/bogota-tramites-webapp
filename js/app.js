@@ -323,7 +323,7 @@
         arr.push(borrador);
         guardarResenas(arr);
         txtT.value = "";
-        msgR.textContent = "Guardada SOLO en este navegador como borrador pendiente de moderación. No se publicó ni se envió a ningún servidor.";
+        msgR.textContent = "Guardada SOLO en esta pestaña abierta como borrador pendiente de moderación humana: al recargar o cerrar se pierde. No se publicó ni se envió a ningún servidor.";
         pintarResenasFicha();
       } catch (err) {
         msgR.textContent = err.message;
