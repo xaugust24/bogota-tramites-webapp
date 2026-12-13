@@ -493,6 +493,44 @@
     "transmilenio",
     "apoyo transporte"
    ]
+  },
+  {
+   "id": "pae-alimentacion-escolar",
+   "titulo": "Programa de Alimentación Escolar (PAE) en colegios oficiales",
+   "entidad": "Secretaría de Educación del Distrito (SED)",
+   "resumen": "El PAE es uno de los apoyos de permanencia que la SED ofrece en el sistema educativo oficial, junto con movilidad escolar, kits y póliza de accidentes. La cobertura y asignación dependen de los criterios y la disponibilidad de cada programa: confirma si tu hijo está priorizado en la fuente oficial.",
+   "url": "https://bogota.gov.co/mi-ciudad/educacion",
+   "verifiedDate": "2026-12-12",
+   "checklistVerified": false,
+   "checklist": [],
+   "verificationNote": "Tomado de las preguntas frecuentes del Portal de Matrículas de la SED localizadas en búsqueda oficial el 2026-12-12; se enlaza la sección verificada de educación en Portal Bogotá.",
+   "keywords": [
+    "pae",
+    "alimentacion escolar",
+    "comedor escolar",
+    "sed",
+    "colegio oficial",
+    "permanencia"
+   ]
+  },
+  {
+   "id": "icetex-atencion-creditos",
+   "titulo": "ICETEX en Bogotá — Créditos, fondos en alianza y atención",
+   "entidad": "ICETEX",
+   "resumen": "Consulta en el portal oficial del ICETEX las convocatorias de crédito educativo y de fondos en administración en alianza con entidades del Distrito, sus requisitos y fechas, y los puntos de atención presencial en Bogotá. Cada convocatoria tiene su propio cierre y condiciones: ninguno se fija en esta ficha.",
+   "url": "https://web.icetex.gov.co/portal",
+   "verifiedDate": "2026-12-12",
+   "checklistVerified": false,
+   "checklist": [],
+   "keywords": [
+    "icetex",
+    "credito educativo",
+    "fondos",
+    "atencion presencial",
+    "bogota",
+    "convocatoria",
+    "financiacion"
+   ]
   }
  ],
  "calendario": [

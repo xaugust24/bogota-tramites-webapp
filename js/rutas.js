@@ -85,6 +85,32 @@
     return (m / 1000).toFixed(1).replace(".", ",") + " km";
   }
 
+  /* Indicador honesto de operacion: compara la hora actual con el horario publicado en la fuente
+     para el tipo de dia (lun-vie / sabado / domingo-festivo). Si no hay horario legible, no afirma nada. */
+  function horarioSegunDia(ruta) {
+    var d = new Date().getDay();
+    if (d === 6) return ruta.horarioSabado;
+    if (d === 0) return ruta.horarioDomingoFestivo;
+    return ruta.horarioLunesViernes;
+  }
+
+  function operaAhora(ruta) {
+    var m = /(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/.exec(horarioSegunDia(ruta) || "");
+    if (!m) return null;
+    var ahora = new Date();
+    var cur = ahora.getHours() * 60 + ahora.getMinutes();
+    var ini = (+m[1]) * 60 + (+m[2]);
+    var fin = (+m[3]) * 60 + (+m[4]);
+    return cur >= ini && cur <= fin;
+  }
+
+  function marcaHorario(ruta) {
+    if (!ruta) return "";
+    var op = operaAhora(ruta);
+    if (op === null) return "";
+    return op ? " · opera ahora según el horario publicado" : " · fuera del horario publicado ahora";
+  }
+
   function mostrarEstacion(est) {
     var caja = $("estacion-detalle");
     caja.innerHTML = "";
@@ -99,7 +125,7 @@
       caja.appendChild(el("p", null, "Rutas que llegan a esta estación:"));
       var fila = el("div", "categorias");
       est.rutas.forEach(function (codigo) {
-        var b = el("button", null, codigo + (porCodigo[codigo] ? " · " + porCodigo[codigo].origen + " → " + porCodigo[codigo].destino : ""));
+        var b = el("button", null, codigo + (porCodigo[codigo] ? " · " + porCodigo[codigo].origen + " → " + porCodigo[codigo].destino + marcaHorario(porCodigo[codigo]) : ""));
         b.type = "button";
         b.addEventListener("click", function () { resaltarRuta(codigo, true); });
         fila.appendChild(b);
@@ -148,10 +174,14 @@
       info.innerHTML = "";
       if (rutaActiva && porCodigo[rutaActiva]) {
         var r = porCodigo[rutaActiva];
+        var horarios = [];
+        if (r.horarioLunesViernes) horarios.push("lun–vie " + r.horarioLunesViernes);
+        if (r.horarioSabado) horarios.push("sáb " + r.horarioSabado);
+        if (r.horarioDomingoFestivo) horarios.push("dom/fest " + r.horarioDomingoFestivo);
         info.appendChild(el("p", null,
           "Ruta " + r.codigo + ": " + r.origen + " → " + r.destino + " (" + r.estaciones.length + " estaciones)" +
-          (r.horarioLunesViernes ? ". Horario lunes a viernes publicado en la fuente: " + r.horarioLunesViernes : "") +
-          ". Toca una estación del mapa para ver sus rutas."));
+          (horarios.length ? ". Horarios publicados en la fuente: " + horarios.join("; ") : "") +
+          marcaHorario(r) + ". Toca una estación del mapa para ver sus rutas."));
       } else if (!desdeEstacion) {
         info.appendChild(el("p", "ayuda", "Ninguna ruta resaltada. Toca un código de ruta o una estación del mapa."));
       }
@@ -208,45 +238,93 @@
     }
   }
 
+  var watchId = null;
+  var cercanaId = null;
+
+  function mostrarPosicion(pos, centrar) {
+    var msg = $("ubicacion-msg");
+    var lat = pos.coords.latitude, lon = pos.coords.longitude;
+    var capa = $("capa-ubicacion");
+    capa.innerHTML = "";
+    var p = proyectar(lon, lat);
+    var halo = svgEl("circle", { id: "halo-ubicacion", cx: p[0], cy: p[1], r: 26, fill: "#2b93d6", opacity: "0.25" });
+    var punto = svgEl("circle", { cx: p[0], cy: p[1], r: 10, fill: "#2b93d6", stroke: "#ffffff", "stroke-width": "4" });
+    var etiqueta = svgEl("text", { x: p[0], y: p[1] - 30, "text-anchor": "middle", "class": "mapa-etiqueta-fuerte" });
+    etiqueta.textContent = "Usted está aquí";
+    if (pos.coords.accuracy) {
+      var radioM = pos.coords.accuracy / ((proy.rangoLat / proy.alto) * 110540);
+      halo.setAttribute("r", Math.max(26, Math.min(radioM, 160)));
+    }
+    capa.appendChild(halo);
+    capa.appendChild(punto);
+    capa.appendChild(etiqueta);
+    capa.hidden = false;
+    var cercana = null, mejorD = Infinity;
+    datos.estaciones.forEach(function (e) {
+      var d = haversineM(lat, lon, e.lat, e.lon);
+      if (d < mejorD) { mejorD = d; cercana = e; }
+    });
+    /* Tarjeta superior de cercania + origen autocompletado (solo cuando cambia la mas cercana). */
+    var tarjeta = $("estacion-cercana");
+    if (tarjeta) {
+      tarjeta.hidden = false;
+      $("cercana-titulo").textContent = "Estás a " + formatearDistancia(mejorD) + " de la Estación " + cercana.nombre;
+      $("cercana-texto").textContent = "Troncal " + cercana.troncal +
+        (cercana.rutas.length
+          ? ". Rutas desde aquí: " + cercana.rutas.slice(0, 8).join(", ") + (cercana.rutas.length > 8 ? " y más abajo en su ficha." : ".")
+          : ". Sin ruta asociada en la capa oficial consultada (ver su ficha).");
+    }
+    if (cercanaId !== cercana.id) {
+      cercanaId = cercana.id;
+      var selOrigen = $("ruta-origen");
+      if (selOrigen) selOrigen.value = cercana.id;
+      seleccionarEstacion(cercana.id, false);
+    }
+    if (centrar) recentrarEn(lon, lat);
+    msg.textContent = "Usted está aquí. La estación más cercana es " + cercana.nombre +
+      " (aprox. " + formatearDistancia(mejorD) + ")" +
+      (cercana.rutas.length ? ", con rutas " + cercana.rutas.slice(0, 6).join(", ") + (cercana.rutas.length > 6 ? "…" : "") + "." : ".");
+  }
+
+  /* GPS continuo con watchPosition: el marcador y la estacion cercana se actualizan al moverte.
+     Solo vive en el dispositivo; al volver a tocar el boton se detiene el seguimiento. */
   function ubicarPersona() {
     var msg = $("ubicacion-msg");
+    var textoBtn = $("btn-ubicacion-texto");
+    if (watchId !== null && navigator.geolocation && navigator.geolocation.clearWatch) {
+      navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+      if (textoBtn) textoBtn.textContent = "Mi ubicación";
+      msg.textContent = "Seguimiento detenido. Tu posición no se guardó ni se envió a ningún servidor.";
+      return;
+    }
     if (!navigator.geolocation) {
       msg.textContent = "Este navegador no puede ubicarte. Elige tu estación en el mapa o en la lista.";
       return;
     }
-    msg.textContent = "Buscando tu ubicación en este dispositivo…";
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      var lat = pos.coords.latitude, lon = pos.coords.longitude;
-      var capa = $("capa-ubicacion");
-      capa.innerHTML = "";
-      var p = proyectar(lon, lat);
-      var halo = svgEl("circle", { id: "halo-ubicacion", cx: p[0], cy: p[1], r: 26, fill: "#2b93d6", opacity: "0.25" });
-      var punto = svgEl("circle", { cx: p[0], cy: p[1], r: 10, fill: "#2b93d6", stroke: "#ffffff", "stroke-width": "4" });
-      var etiqueta = svgEl("text", { x: p[0], y: p[1] - 30, "text-anchor": "middle", "class": "mapa-etiqueta-fuerte" });
-      etiqueta.textContent = "Usted está aquí";
-      if (pos.coords.accuracy) {
-        var radioM = pos.coords.accuracy / ((proy.rangoLat / proy.alto) * 110540);
-        halo.setAttribute("r", Math.max(26, Math.min(radioM, 160)));
-      }
-      capa.appendChild(halo);
-      capa.appendChild(punto);
-      capa.appendChild(etiqueta);
-      capa.hidden = false;
-      var cercana = null, mejorD = Infinity;
-      datos.estaciones.forEach(function (e) {
-        var d = haversineM(lat, lon, e.lat, e.lon);
-        if (d < mejorD) { mejorD = d; cercana = e; }
-      });
-      recentrarEn(lon, lat);
-      seleccionarEstacion(cercana.id, false);
-      msg.textContent = "Usted está aquí. La estación más cercana es " + cercana.nombre +
-        " (aprox. " + formatearDistancia(mejorD) + ")" +
-        (cercana.rutas.length ? ", con rutas " + cercana.rutas.slice(0, 6).join(", ") + (cercana.rutas.length > 6 ? "…" : "") + "." : ".");
-    }, function (err) {
+    msg.textContent = "Buscando tu ubicación… se actualiza mientras te mueves. Tu posición nunca sale de tu dispositivo.";
+    var primero = true;
+    function alPos(pos) {
+      mostrarPosicion(pos, primero);
+      primero = false;
+    }
+    function alError(err) {
       msg.textContent = err.code === 1
         ? "Permiso de ubicación denegado. Puedes elegir tu estación en el mapa o en la lista; tu posición nunca sale de tu dispositivo."
         : "No pudimos obtener tu ubicación. Elige tu estación en el mapa o en la lista.";
-    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+      if (watchId !== null && navigator.geolocation.clearWatch) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+        if (textoBtn) textoBtn.textContent = "Mi ubicación";
+      }
+    }
+    var opciones = { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 };
+    if (navigator.geolocation.watchPosition) {
+      watchId = navigator.geolocation.watchPosition(alPos, alError, opciones);
+      if (textoBtn) textoBtn.textContent = "Detener seguimiento";
+    } else {
+      navigator.geolocation.getCurrentPosition(alPos, alError, opciones);
+    }
   }
 
   function poblarListas() {
@@ -375,6 +453,9 @@
         dibujarMapa();
         poblarListas();
         $("btn-ubicacion").addEventListener("click", ubicarPersona);
+        $("btn-ver-cercana").addEventListener("click", function () {
+          if (cercanaId) seleccionarEstacion(cercanaId, true);
+        });
         $("btn-zoom-mas").addEventListener("click", function () { zoom(0.75); });
         $("btn-zoom-menos").addEventListener("click", function () { zoom(1.35); });
         $("btn-zoom-reset").addEventListener("click", function () {

@@ -382,7 +382,8 @@
     });
     window.addEventListener("hashchange", ruta);
     window.addEventListener("estudiantes-cargados", function (e) {
-      estado.extra = e.detail || null;
+      /* Acumula grupos (estudiantes + servicios): aplicarExtra deduplica por id. */
+      estado.extra = (estado.extra || []).concat(e.detail || []);
       aplicarExtra();
     });
 

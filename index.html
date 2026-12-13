@@ -219,6 +219,11 @@
     <button type="button" class="modulo-link" data-modulo="datos"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-info"/></svg> Datos abiertos</button>
     <p class="sidebar-grupo">Moverse</p>
     <button type="button" class="modulo-link" data-modulo="rutas"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-autobus"/></svg> Rutas TransMilenio</button>
+    <button type="button" class="modulo-link" data-modulo="emergencias"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-escudo"/></svg> Emergencias y vías</button>
+    <p class="sidebar-grupo">Mi barrio</p>
+    <button type="button" class="modulo-link" data-modulo="barrio"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-casa"/></svg> Mi barrio al día</button>
+    <p class="sidebar-grupo">Cerca de mí</p>
+    <button type="button" class="modulo-link" data-modulo="cerca"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-salud"/></svg> Salud y servicios cercanos</button>
     <p class="sidebar-grupo">Área estudiantil</p>
     <button type="button" class="modulo-link" data-modulo="directorio"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-libro"/></svg> Directorio y comparador</button>
     <button type="button" class="modulo-link" data-modulo="programas"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-gorro"/></svg> Programas y carreras</button>
@@ -296,9 +301,27 @@
       <a href="https://mapas.bogota.gov.co/" target="_blank" rel="noopener">Mapas Bogotá</a>.</p>
   </section>
 
+  <section class="panel" data-modulo="barrio" aria-labelledby="titulo-barrio" hidden>
+    <h2 id="titulo-barrio">Mi barrio al día</h2>
+    <p>Servicios de tu hogar en un solo lugar: cortes y mantenimientos de agua y energía, recolección de basuras y revisión de gas. Los estados cambian a diario — aquí llegas al canal oficial de cada servicio, sin vueltas.</p>
+    <ul id="servicios-barrio" class="cards"></ul>
+  </section>
+
+  <section class="panel" data-modulo="emergencias" aria-labelledby="titulo-emergencias" hidden>
+    <h2 id="titulo-emergencias">Movilidad y emergencias</h2>
+    <p>Alertas y estado de la ciudad antes de salir: tráfico y cierres viales, alertas por clima y riesgo, y los canales de emergencia. En una emergencia real, llama primero a la línea 123.</p>
+    <ul id="servicios-emergencias" class="cards"></ul>
+  </section>
+
+  <section class="panel" data-modulo="cerca" aria-labelledby="titulo-cerca" hidden>
+    <h2 id="titulo-cerca">Salud y servicios cercanos</h2>
+    <p>Puntos de atención cerca de ti según tu necesidad: salud y vacunación por subred, parques y deporte, y orientación jurídica gratuita. Confirma dirección y horarios en la fuente enlazada antes de desplazarte.</p>
+    <ul id="servicios-cerca" class="cards"></ul>
+  </section>
+
   <section class="panel" id="rutas-tm" data-modulo="rutas" aria-labelledby="titulo-rutas" hidden>
     <h2 id="titulo-rutas">Rutas TransMilenio: mapa, estaciones y cómo llegar</h2>
-    <p>Mapa interactivo de la red troncal: toca una estación para ver qué rutas le llegan, busca tu ruta entre dos estaciones y usa tu ubicación para saber en qué parte del mapa estás. <strong>Sin tiempos reales</strong>: son las rutas y estaciones oficiales vigentes al verificar; confirma frecuencias en TransMilenio.</p>
+    <p>Mapa interactivo de la red troncal: toca una estación para ver qué rutas le llegan, busca tu ruta entre dos estaciones y usa tu ubicación para saber en qué parte del mapa estás. <strong>Sin tiempos reales</strong>: son las rutas y estaciones oficiales vigentes al verificar; confirma frecuencias en TransMilenio. Sin conexión puedes seguir consultando el mapa y las estaciones ya cargadas en tu dispositivo.</p>
     <p id="rutas-estado" class="contador" aria-live="polite">Cargando el mapa de rutas…</p>
     <div class="rutas-controles">
       <div class="ruta-control">
@@ -308,13 +331,18 @@
       <div class="ruta-control">
         <span class="control-label">Mapa</span>
         <div class="mapa-botones">
-          <button type="button" id="btn-ubicacion"><svg class="icono-cat icono-inline" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-pin"/></svg> Mi ubicación</button>
+          <button type="button" id="btn-ubicacion"><svg class="icono-cat icono-inline" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-pin"/></svg> <span id="btn-ubicacion-texto">Mi ubicación</span></button>
           <button type="button" id="btn-zoom-mas" aria-label="Acercar el mapa">+</button>
           <button type="button" id="btn-zoom-menos" aria-label="Alejar el mapa">−</button>
           <button type="button" id="btn-zoom-reset">Ver todo</button>
         </div>
       </div>
     </div>
+    <article id="estacion-cercana" class="card tarjeta-cercana" hidden>
+      <h3 id="cercana-titulo">Tu estación más cercana</h3>
+      <p id="cercana-texto"></p>
+      <p><button type="button" id="btn-ver-cercana">Ver rutas de esta estación</button></p>
+    </article>
     <div class="mapa-wrap">
       <svg id="mapa-tm" role="application" aria-label="Mapa interactivo de estaciones de TransMilenio. Usa la lista de estaciones si prefieres no usar el mapa." preserveAspectRatio="xMidYMid meet">
         <g id="capa-rutas"></g>
@@ -478,6 +506,7 @@
 <script src="js/resenas-core.js"></script>
 <script src="js/estudiantes.js"></script>
 <script src="js/rutas.js"></script>
+<script src="js/servicios.js"></script>
 <script src="js/modulos.js"></script>
 <script src="js/app.js"></script>
 </body>

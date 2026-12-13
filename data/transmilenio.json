@@ -5055,7 +5055,9 @@
     "modelia",
     "portal-el-dorado-c-c-nuestro-bogota"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "1-2",
@@ -5082,7 +5084,9 @@
     "las-aguas-centro-colombo-americano",
     "universidades-cityu"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "2-1",
@@ -5103,7 +5107,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "2-2",
@@ -5124,7 +5130,9 @@
     "san-diego",
     "museo-nacional"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "3-1",
@@ -5155,7 +5163,9 @@
     "parque",
     "portal-tunal"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "3-2",
@@ -5186,7 +5196,9 @@
     "ciudad-universitaria-loteria-de-bogota",
     "corferias"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "4-1",
@@ -5222,7 +5234,9 @@
     "perdomo",
     "portal-sur-jfk-coop-financiera"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "4-2",
@@ -5258,7 +5272,9 @@
     "polo-fincomercio",
     "heroes-colmena-seguros"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "5-1",
@@ -5287,7 +5303,9 @@
     "patio-bonito",
     "portal-americas"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "5-2",
@@ -5315,7 +5333,9 @@
     "de-la-sabana",
     "temporal-av-jimenez-inter-electricas"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "6-1",
@@ -5339,7 +5359,9 @@
     "quirigua",
     "portal-80"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "6-2",
@@ -5363,7 +5385,9 @@
     "polo-fincomercio",
     "calle-76"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "7-1",
@@ -5391,7 +5415,9 @@
     "la-campina",
     "portal-suba"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "7-2",
@@ -5418,7 +5444,9 @@
     "escuela-militar",
     "polo-fincomercio"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "8-1",
@@ -5460,7 +5488,9 @@
     "calle-187",
     "terminal"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "8-2",
@@ -5502,7 +5532,9 @@
     "tygua-san-jose",
     "guatoque-veraguas"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "A52",
@@ -5540,7 +5572,9 @@
     "calle-72",
     "temporal-flores-areandina"
    ],
-   "horarioLunesViernes": "05:00 - 08:30"
+   "horarioLunesViernes": "05:00 - 08:30",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "A60",
@@ -5581,7 +5615,9 @@
     "polo-fincomercio",
     "escuela-militar"
    ],
-   "horarioLunesViernes": "04:30 - 21:30"
+   "horarioLunesViernes": "04:30 - 21:30",
+   "horarioSabado": "04:30 - 21:30",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "A61",
@@ -5623,7 +5659,9 @@
     "calle-76",
     "polo-fincomercio"
    ],
-   "horarioLunesViernes": "04:30 - 09:00"
+   "horarioLunesViernes": "04:30 - 09:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B10",
@@ -5661,7 +5699,9 @@
     "toberin-foundever",
     "portal-norte-unicervantes"
    ],
-   "horarioLunesViernes": "04:30 - 21:30"
+   "horarioLunesViernes": "04:30 - 21:30",
+   "horarioSabado": "05:30 - 21:30",
+   "horarioDomingoFestivo": "06:30 - 20:00"
   },
   {
    "codigo": "B11",
@@ -5713,7 +5753,9 @@
     "calle-187",
     "terminal"
    ],
-   "horarioLunesViernes": "05:00 - 21:00"
+   "horarioLunesViernes": "05:00 - 21:00",
+   "horarioSabado": "06:00 - 21:30",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B12",
@@ -5759,7 +5801,9 @@
     "toberin-foundever",
     "portal-norte-unicervantes"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "B12GS",
@@ -5799,7 +5843,9 @@
     "toberin-foundever",
     "portal-norte-unicervantes"
    ],
-   "horarioLunesViernes": "05:30 - 08:00"
+   "horarioLunesViernes": "05:30 - 08:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B13",
@@ -5849,7 +5895,9 @@
     "toberin-foundever",
     "portal-norte-unicervantes"
    ],
-   "horarioLunesViernes": "05:00 - 22:00"
+   "horarioLunesViernes": "05:00 - 22:00",
+   "horarioSabado": "05:30 - 21:30",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B16",
@@ -5893,7 +5941,9 @@
     "calle-187",
     "terminal"
    ],
-   "horarioLunesViernes": "05:30 - 22:30"
+   "horarioLunesViernes": "05:30 - 22:30",
+   "horarioSabado": "05:30 - 22:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B18",
@@ -5941,7 +5991,9 @@
     "calle-187",
     "terminal"
    ],
-   "horarioLunesViernes": "04:00 - 22:00"
+   "horarioLunesViernes": "04:00 - 22:00",
+   "horarioSabado": "04:00 - 21:30",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "B23",
@@ -5982,7 +6034,9 @@
     "prado",
     "alcala-colegio-s-tomas-dominicos"
    ],
-   "horarioLunesViernes": "05:00 - 22:00"
+   "horarioLunesViernes": "05:00 - 22:00",
+   "horarioSabado": "05:30 - 22:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B26",
@@ -6029,7 +6083,9 @@
     "prado",
     "alcala-colegio-s-tomas-dominicos"
    ],
-   "horarioLunesViernes": "04:30 - 09:00"
+   "horarioLunesViernes": "04:30 - 09:00",
+   "horarioSabado": "4:30 - 9:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B27",
@@ -6079,7 +6135,9 @@
     "toberin-foundever",
     "portal-norte-unicervantes"
    ],
-   "horarioLunesViernes": "5:00-9:00/16:00-20:0"
+   "horarioLunesViernes": "5:00-9:00/16:00-20:0",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B28",
@@ -6128,7 +6186,9 @@
     "toberin-foundever",
     "portal-norte-unicervantes"
    ],
-   "horarioLunesViernes": "04:00 - 20:00"
+   "horarioLunesViernes": "04:00 - 20:00",
+   "horarioSabado": "04:00 - 20:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B46",
@@ -6179,7 +6239,9 @@
     "toberin-foundever",
     "portal-norte-unicervantes"
    ],
-   "horarioLunesViernes": "4:00-9:00/15:00-20:0"
+   "horarioLunesViernes": "4:00-9:00/15:00-20:0",
+   "horarioSabado": "4:00-9:00/15:00-20:0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B50",
@@ -6220,7 +6282,9 @@
     "calle-161",
     "toberin-foundever"
    ],
-   "horarioLunesViernes": "05:30 - 08:30"
+   "horarioLunesViernes": "05:30 - 08:30",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B55",
@@ -6260,7 +6324,9 @@
     "calle-187",
     "terminal"
    ],
-   "horarioLunesViernes": "05:00 - 08:30"
+   "horarioLunesViernes": "05:00 - 08:30",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B70",
@@ -6298,7 +6364,9 @@
     "museo-del-oro",
     "las-aguas-centro-colombo-americano"
    ],
-   "horarioLunesViernes": "15:00 - 20:00"
+   "horarioLunesViernes": "15:00 - 20:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B72",
@@ -6348,7 +6416,9 @@
     "calle-161",
     "toberin-foundever"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "05:00 - 22:00"
   },
   {
    "codigo": "B74",
@@ -6384,7 +6454,9 @@
     "toberin-foundever",
     "portal-norte-unicervantes"
    ],
-   "horarioLunesViernes": "06:00 - 22:30"
+   "horarioLunesViernes": "06:00 - 22:30",
+   "horarioSabado": "07:00 - 20:30",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "B75",
@@ -6436,7 +6508,9 @@
     "toberin-foundever",
     "portal-norte-unicervantes"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "C15",
@@ -6488,7 +6562,9 @@
     "la-campina",
     "portal-suba"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "C17",
@@ -6542,7 +6618,9 @@
     "la-campina",
     "portal-suba"
    ],
-   "horarioLunesViernes": "04:00 - 20:00"
+   "horarioLunesViernes": "04:00 - 20:00",
+   "horarioSabado": "04:00 - 15:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "C19",
@@ -6598,7 +6676,9 @@
     "la-campina",
     "portal-suba"
    ],
-   "horarioLunesViernes": "04:30 - 22:00"
+   "horarioLunesViernes": "04:30 - 22:00",
+   "horarioSabado": "05:00 - 22:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "C25",
@@ -6645,7 +6725,9 @@
     "la-campina",
     "portal-suba"
    ],
-   "horarioLunesViernes": "04:30 - 22:00"
+   "horarioLunesViernes": "04:30 - 22:00",
+   "horarioSabado": "05:00 - 20:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "C30",
@@ -6694,7 +6776,9 @@
     "la-campina",
     "portal-suba"
    ],
-   "horarioLunesViernes": "5:00-9:00/15:00-20:0"
+   "horarioLunesViernes": "5:00-9:00/15:00-20:0",
+   "horarioSabado": "05:00 - 15:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "C50",
@@ -6734,7 +6818,9 @@
     "la-campina",
     "portal-suba"
    ],
-   "horarioLunesViernes": "16:30 - 20:00"
+   "horarioLunesViernes": "16:30 - 20:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "C73",
@@ -6774,7 +6860,9 @@
     "la-campina",
     "portal-suba"
    ],
-   "horarioLunesViernes": "16:00 - 22:30"
+   "horarioLunesViernes": "16:00 - 22:30",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "C84",
@@ -6802,7 +6890,9 @@
     "la-campina",
     "portal-suba"
    ],
-   "horarioLunesViernes": "05:00 - 23:00"
+   "horarioLunesViernes": "05:00 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "14:00 - 22:00"
   },
   {
    "codigo": "D10",
@@ -6840,7 +6930,9 @@
     "quirigua",
     "portal-80"
    ],
-   "horarioLunesViernes": "05:00 - 22:00"
+   "horarioLunesViernes": "05:00 - 22:00",
+   "horarioSabado": "06:00 - 22:00",
+   "horarioDomingoFestivo": "06:30 - 20:00"
   },
   {
    "codigo": "D20",
@@ -6890,7 +6982,9 @@
     "quirigua",
     "portal-80"
    ],
-   "horarioLunesViernes": "05:00 - 22:00"
+   "horarioLunesViernes": "05:00 - 22:00",
+   "horarioSabado": "06:00 - 20:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "D21",
@@ -6938,7 +7032,9 @@
     "quirigua",
     "portal-80"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "D22",
@@ -6983,7 +7079,9 @@
     "quirigua",
     "portal-80"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "05:30 - 22:00"
   },
   {
    "codigo": "D24",
@@ -7017,7 +7115,9 @@
     "quirigua",
     "portal-80"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "D55",
@@ -7057,7 +7157,9 @@
     "quirigua",
     "portal-80"
    ],
-   "horarioLunesViernes": "15:00 - 20:00"
+   "horarioLunesViernes": "15:00 - 20:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "D81",
@@ -7092,7 +7194,9 @@
     "quirigua",
     "portal-80"
    ],
-   "horarioLunesViernes": "05:00 - 23:00"
+   "horarioLunesViernes": "05:00 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "05:00 - 22:00"
   },
   {
    "codigo": "D81CV",
@@ -7131,7 +7235,9 @@
     "quirigua",
     "portal-80"
    ],
-   "horarioLunesViernes": "0"
+   "horarioLunesViernes": "0",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "06:00 - 14:00"
   },
   {
    "codigo": "E32",
@@ -7168,7 +7274,9 @@
     "calle-75",
     "escuela-militar"
    ],
-   "horarioLunesViernes": "04:00 - 21:00"
+   "horarioLunesViernes": "04:00 - 21:00",
+   "horarioSabado": "04:00 - 20:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "E42",
@@ -7204,7 +7312,9 @@
     "movistar-arena",
     "7-de-agosto"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "F19",
@@ -7260,7 +7370,9 @@
     "patio-bonito",
     "portal-americas"
    ],
-   "horarioLunesViernes": "04:30 - 22:00"
+   "horarioLunesViernes": "04:30 - 22:00",
+   "horarioSabado": "04:30 - 22:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "F23",
@@ -7291,7 +7403,9 @@
     "patio-bonito",
     "portal-americas"
    ],
-   "horarioLunesViernes": "05:00 - 23:00"
+   "horarioLunesViernes": "05:00 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "05:30 - 22:00"
   },
   {
    "codigo": "F23B",
@@ -7318,7 +7432,9 @@
     "mandalay",
     "banderas"
    ],
-   "horarioLunesViernes": "6:15 - 08:00"
+   "horarioLunesViernes": "6:15 - 08:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "F26",
@@ -7364,7 +7480,9 @@
     "patio-bonito",
     "portal-americas"
    ],
-   "horarioLunesViernes": "15:00 - 20:00"
+   "horarioLunesViernes": "15:00 - 20:00",
+   "horarioSabado": "12:00 - 18:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "F28",
@@ -7412,7 +7530,9 @@
     "patio-bonito",
     "portal-americas"
    ],
-   "horarioLunesViernes": "05:00 - 20:00"
+   "horarioLunesViernes": "05:00 - 20:00",
+   "horarioSabado": "05:00 - 20:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "F32",
@@ -7447,7 +7567,9 @@
     "patio-bonito",
     "portal-americas"
    ],
-   "horarioLunesViernes": "05:00 - 22:00"
+   "horarioLunesViernes": "05:00 - 22:00",
+   "horarioSabado": "05:00 - 20:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "F51",
@@ -7479,7 +7601,9 @@
     "patio-bonito",
     "portal-americas"
    ],
-   "horarioLunesViernes": "05:00 - 23:00"
+   "horarioLunesViernes": "05:00 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "F60",
@@ -7518,7 +7642,9 @@
     "patio-bonito",
     "portal-americas"
    ],
-   "horarioLunesViernes": "05:00 - 22:30"
+   "horarioLunesViernes": "05:00 - 22:30",
+   "horarioSabado": "05:00 - 22:00",
+   "horarioDomingoFestivo": "05:00 - 22:00"
   },
   {
    "codigo": "F63",
@@ -7539,7 +7665,9 @@
     "marsella",
     "pradera"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "G11",
@@ -7591,7 +7719,9 @@
     "perdomo",
     "portal-sur-jfk-coop-financiera"
    ],
-   "horarioLunesViernes": "06:00 - 22:00"
+   "horarioLunesViernes": "06:00 - 22:00",
+   "horarioSabado": "06:30 - 22:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "G12",
@@ -7637,7 +7767,9 @@
     "perdomo",
     "portal-sur-jfk-coop-financiera"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "G12GS",
@@ -7677,7 +7809,9 @@
     "nqs-calle-38a-s",
     "general-santander"
    ],
-   "horarioLunesViernes": "05:00 - 07:00"
+   "horarioLunesViernes": "05:00 - 07:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "G22",
@@ -7722,7 +7856,9 @@
     "perdomo",
     "portal-sur-jfk-coop-financiera"
    ],
-   "horarioLunesViernes": "05:00 - 23:00"
+   "horarioLunesViernes": "05:00 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "05:30 - 22:00"
   },
   {
    "codigo": "G30",
@@ -7771,7 +7907,9 @@
     "perdomo",
     "portal-sur-jfk-coop-financiera"
    ],
-   "horarioLunesViernes": "4:30-9:00/15:00-20:0"
+   "horarioLunesViernes": "4:30-9:00/15:00-20:0",
+   "horarioSabado": "05:00 - 15:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "G41",
@@ -7802,7 +7940,9 @@
     "terreros-hospital-cardio-vascular",
     "san-mateo-cc-unisur"
    ],
-   "horarioLunesViernes": "05:00 - 21:00"
+   "horarioLunesViernes": "05:00 - 21:00",
+   "horarioSabado": "05:00 - 21:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "G42",
@@ -7838,7 +7978,9 @@
     "terreros-hospital-cardio-vascular",
     "san-mateo-cc-unisur"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "05:00 - 22:00"
   },
   {
    "codigo": "G43",
@@ -7881,7 +8023,9 @@
     "terreros-hospital-cardio-vascular",
     "san-mateo-cc-unisur"
    ],
-   "horarioLunesViernes": "05:00 - 23:00"
+   "horarioLunesViernes": "05:00 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "G43C",
@@ -7911,7 +8055,9 @@
     "terreros-hospital-cardio-vascular",
     "san-mateo-cc-unisur"
    ],
-   "horarioLunesViernes": "16:15 - 22:00"
+   "horarioLunesViernes": "16:15 - 22:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "G45",
@@ -7927,7 +8073,9 @@
     "bosa",
     "portal-sur-jfk-coop-financiera"
    ],
-   "horarioLunesViernes": "5:00-8:00/16:30-21:3"
+   "horarioLunesViernes": "5:00-8:00/16:30-21:3",
+   "horarioSabado": "05:00 - 08:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "G46",
@@ -7978,7 +8126,9 @@
     "terreros-hospital-cardio-vascular",
     "san-mateo-cc-unisur"
    ],
-   "horarioLunesViernes": "5:00-9:00/15:00-20:0"
+   "horarioLunesViernes": "5:00-9:00/15:00-20:0",
+   "horarioSabado": "5:00-9:00/15:00-20:0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "G47",
@@ -8008,7 +8158,9 @@
     "perdomo",
     "portal-sur-jfk-coop-financiera"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "G52",
@@ -8046,7 +8198,9 @@
     "perdomo",
     "portal-sur-jfk-coop-financiera"
    ],
-   "horarioLunesViernes": "16:00 - 20:00"
+   "horarioLunesViernes": "16:00 - 20:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "H13",
@@ -8095,7 +8249,9 @@
     "biblioteca",
     "parque"
    ],
-   "horarioLunesViernes": "05:30 - 22:00"
+   "horarioLunesViernes": "05:30 - 22:00",
+   "horarioSabado": "06:30 - 22:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "H15",
@@ -8147,7 +8303,9 @@
     "parque",
     "portal-tunal"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "05:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "H17",
@@ -8201,7 +8359,9 @@
     "la-campina",
     "portal-suba"
    ],
-   "horarioLunesViernes": "04:30 - 20:00"
+   "horarioLunesViernes": "04:30 - 20:00",
+   "horarioSabado": "05:00 - 15:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "H20",
@@ -8251,7 +8411,9 @@
     "danubio",
     "portal-usme"
    ],
-   "horarioLunesViernes": "04:30 - 22:00"
+   "horarioLunesViernes": "04:30 - 22:00",
+   "horarioSabado": "05:00 - 20:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "H21",
@@ -8298,7 +8460,9 @@
     "parque",
     "portal-tunal"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "H27",
@@ -8348,7 +8512,9 @@
     "parque",
     "portal-tunal"
    ],
-   "horarioLunesViernes": "6:00-9:00/15:00-20:0"
+   "horarioLunesViernes": "6:00-9:00/15:00-20:0",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "H54",
@@ -8390,7 +8556,9 @@
     "danubio",
     "portal-usme"
    ],
-   "horarioLunesViernes": "05:30 - 22:30"
+   "horarioLunesViernes": "05:30 - 22:30",
+   "horarioSabado": "05:30 - 22:30",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "H72",
@@ -8439,7 +8607,9 @@
     "danubio",
     "portal-usme"
    ],
-   "horarioLunesViernes": "05:30 - 23:00"
+   "horarioLunesViernes": "05:30 - 23:00",
+   "horarioSabado": "05:30 - 23:00",
+   "horarioDomingoFestivo": "06:00 - 21:00"
   },
   {
    "codigo": "H75",
@@ -8491,7 +8661,9 @@
     "danubio",
     "portal-usme"
    ],
-   "horarioLunesViernes": "05:00 - 23:00"
+   "horarioLunesViernes": "05:00 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "H76",
@@ -8522,7 +8694,9 @@
     "danubio",
     "portal-usme"
    ],
-   "horarioLunesViernes": "16:00 - 22:30"
+   "horarioLunesViernes": "16:00 - 22:30",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "H83",
@@ -8551,7 +8725,9 @@
     "danubio",
     "portal-usme"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 22:30",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "J23",
@@ -8582,7 +8758,9 @@
     "museo-del-oro",
     "las-aguas-centro-colombo-americano"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "05:00 - 22:00"
   },
   {
    "codigo": "J23A",
@@ -8609,7 +8787,9 @@
     "museo-del-oro",
     "las-aguas-centro-colombo-americano"
    ],
-   "horarioLunesViernes": "05:30 - 07:45"
+   "horarioLunesViernes": "05:30 - 07:45",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "J24",
@@ -8644,7 +8824,9 @@
     "las-aguas-centro-colombo-americano",
     "universidades-cityu"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "J70",
@@ -8686,7 +8868,9 @@
     "museo-del-oro",
     "las-aguas-centro-colombo-americano"
    ],
-   "horarioLunesViernes": "05:30 - 09:00"
+   "horarioLunesViernes": "05:30 - 09:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "J73",
@@ -8727,7 +8911,9 @@
     "las-aguas-centro-colombo-americano",
     "universidades-cityu"
    ],
-   "horarioLunesViernes": "05:30 - 09:00"
+   "horarioLunesViernes": "05:30 - 09:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "J74",
@@ -8763,7 +8949,9 @@
     "san-diego",
     "universidades-cityu"
    ],
-   "horarioLunesViernes": "05:30 - 21:30"
+   "horarioLunesViernes": "05:30 - 21:30",
+   "horarioSabado": "06:30 - 20:30",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "J76",
@@ -8793,7 +8981,9 @@
     "san-diego",
     "universidades-cityu"
    ],
-   "horarioLunesViernes": "05:00 - 08:30"
+   "horarioLunesViernes": "05:00 - 08:30",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "K10",
@@ -8828,7 +9018,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "K16",
@@ -8872,7 +9064,9 @@
     "modelia",
     "portal-el-dorado-c-c-nuestro-bogota"
    ],
-   "horarioLunesViernes": "05:00 - 22:30"
+   "horarioLunesViernes": "05:00 - 22:30",
+   "horarioSabado": "05:30 - 22:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "K23",
@@ -8912,7 +9106,9 @@
     "normandia",
     "modelia",
     "portal-el-dorado-c-c-nuestro-bogota"
-   ]
+   ],
+   "horarioSabado": "05:30 - 22:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "K43",
@@ -8955,7 +9151,9 @@
     "modelia",
     "portal-el-dorado-c-c-nuestro-bogota"
    ],
-   "horarioLunesViernes": "04:00 - 23:00"
+   "horarioLunesViernes": "04:00 - 23:00",
+   "horarioSabado": "04:00 - 23:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "K43C",
@@ -8985,7 +9183,9 @@
     "paloquemao",
     "cad"
    ],
-   "horarioLunesViernes": "04:00 - 09:00"
+   "horarioLunesViernes": "04:00 - 09:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "K54",
@@ -9027,7 +9227,9 @@
     "modelia",
     "portal-el-dorado-c-c-nuestro-bogota"
    ],
-   "horarioLunesViernes": "04:30 - 22:30"
+   "horarioLunesViernes": "04:30 - 22:30",
+   "horarioSabado": "04:30 - 22:30",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "K86",
@@ -9053,7 +9255,9 @@
     "modelia",
     "portal-el-dorado-c-c-nuestro-bogota"
    ],
-   "horarioLunesViernes": "04:30 - 22:00"
+   "horarioLunesViernes": "04:30 - 22:00",
+   "horarioSabado": "04:30 - 22:00",
+   "horarioDomingoFestivo": "04:30 - 21:00"
   },
   {
    "codigo": "K86CV",
@@ -9085,7 +9289,9 @@
     "modelia",
     "portal-el-dorado-c-c-nuestro-bogota"
    ],
-   "horarioLunesViernes": "0"
+   "horarioLunesViernes": "0",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "05:30 - 14:00"
   },
   {
    "codigo": "L10",
@@ -9119,7 +9325,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "05:00 - 23:00"
+   "horarioLunesViernes": "05:00 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "L18",
@@ -9167,7 +9375,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "05:00 - 22:00"
+   "horarioLunesViernes": "05:00 - 22:00",
+   "horarioSabado": "05:30 - 21:30",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "L25",
@@ -9214,7 +9424,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "05:00 - 22:00"
+   "horarioLunesViernes": "05:00 - 22:00",
+   "horarioSabado": "05:00 - 20:00",
+   "horarioDomingoFestivo": "05:00 - 22:00"
   },
   {
    "codigo": "L41",
@@ -9245,7 +9457,9 @@
     "tercer-milenio",
     "bicentenario"
    ],
-   "horarioLunesViernes": "04:30 - 21:00"
+   "horarioLunesViernes": "04:30 - 21:00",
+   "horarioSabado": "04:30 - 21:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "L81",
@@ -9281,7 +9495,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "05:00 - 23:00"
+   "horarioLunesViernes": "05:00 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "05:00 - 22:00"
   },
   {
    "codigo": "L81 Ref CL72",
@@ -9302,7 +9518,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "16:00 - 20:00"
+   "horarioLunesViernes": "16:00 - 20:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "L81CV",
@@ -9343,7 +9561,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "0"
+   "horarioLunesViernes": "0",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "06:00 - 14:00"
   },
   {
    "codigo": "L82",
@@ -9365,7 +9585,9 @@
     "museo-nacional",
     "carrera-7"
    ],
-   "horarioLunesViernes": "04:00 - 22:00"
+   "horarioLunesViernes": "04:00 - 22:00",
+   "horarioSabado": "04:00 - 22:00",
+   "horarioDomingoFestivo": "04:30 - 21:00"
   },
   {
    "codigo": "L82CV",
@@ -9390,7 +9612,9 @@
     "calle-39",
     "carrera-7"
    ],
-   "horarioLunesViernes": "0"
+   "horarioLunesViernes": "0",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "06:00 - 14:00"
   },
   {
    "codigo": "L82R",
@@ -9411,7 +9635,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "15:00 - 20:00"
+   "horarioLunesViernes": "15:00 - 20:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "M47",
@@ -9441,7 +9667,9 @@
     "san-diego",
     "museo-nacional"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   },
   {
    "codigo": "M51",
@@ -9473,7 +9701,9 @@
     "san-diego",
     "museo-nacional"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 23:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "M82",
@@ -9495,7 +9725,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "04:00 - 22:00"
+   "horarioLunesViernes": "04:00 - 22:00",
+   "horarioSabado": "04:00 - 22:00",
+   "horarioDomingoFestivo": "04:30 - 21:00"
   },
   {
    "codigo": "M82CV",
@@ -9523,7 +9755,9 @@
     "country-sur",
     "portal-20-de-julio"
    ],
-   "horarioLunesViernes": "0"
+   "horarioLunesViernes": "0",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "06:00 - 14:00"
   },
   {
    "codigo": "M82R",
@@ -9545,7 +9779,9 @@
     "museo-nacional",
     "carrera-7"
    ],
-   "horarioLunesViernes": "22:30 - 23:00"
+   "horarioLunesViernes": "22:30 - 23:00",
+   "horarioSabado": "22:30 - 23:00",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "M83",
@@ -9574,7 +9810,9 @@
     "san-diego",
     "museo-nacional"
    ],
-   "horarioLunesViernes": "04:30 - 23:00"
+   "horarioLunesViernes": "04:30 - 23:00",
+   "horarioSabado": "04:30 - 22:30",
+   "horarioDomingoFestivo": "04:30 - 22:00"
   },
   {
    "codigo": "M84",
@@ -9603,7 +9841,9 @@
     "heroes-colmena-seguros",
     "calle-85-gato-dumas"
    ],
-   "horarioLunesViernes": "05:00 - 23:00"
+   "horarioLunesViernes": "05:00 - 23:00",
+   "horarioSabado": "05:00 - 23:00",
+   "horarioDomingoFestivo": "14:00 - 22:00"
   },
   {
    "codigo": "M86",
@@ -9630,7 +9870,9 @@
     "museo-nacional",
     "carrera-7"
    ],
-   "horarioLunesViernes": "04:30 - 22:00"
+   "horarioLunesViernes": "04:30 - 22:00",
+   "horarioSabado": "04:30 - 22:00",
+   "horarioDomingoFestivo": "04:30 - 21:00"
   },
   {
    "codigo": "M86CV",
@@ -9657,7 +9899,9 @@
     "calle-39",
     "carrera-7"
    ],
-   "horarioLunesViernes": "0"
+   "horarioLunesViernes": "0",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "05:30 - 14:00"
   },
   {
    "codigo": "MP85",
@@ -9682,7 +9926,9 @@
     "av-esperanza",
     "san-diego"
    ],
-   "horarioLunesViernes": "5:00 - 21:00"
+   "horarioLunesViernes": "5:00 - 21:00",
+   "horarioSabado": "5:00 - 21:00",
+   "horarioDomingoFestivo": "5:00 - 21:00"
   },
   {
    "codigo": "MP85CV",
@@ -9708,7 +9954,9 @@
     "temporal-calle-22",
     "san-diego"
    ],
-   "horarioLunesViernes": "0"
+   "horarioLunesViernes": "0",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "07:00 - 14:00"
   },
   {
    "codigo": "Z61",
@@ -9750,7 +9998,9 @@
     "los-laureles",
     "tibanica-primavera"
    ],
-   "horarioLunesViernes": "15:00 - 20:00"
+   "horarioLunesViernes": "15:00 - 20:00",
+   "horarioSabado": "0",
+   "horarioDomingoFestivo": "0"
   },
   {
    "codigo": "Z63",
@@ -9771,7 +10021,9 @@
     "los-laureles",
     "tibanica-primavera"
    ],
-   "horarioLunesViernes": "04:00 - 22:00"
+   "horarioLunesViernes": "04:00 - 22:00",
+   "horarioSabado": "04:00 - 22:00",
+   "horarioDomingoFestivo": "04:00 - 22:00"
   }
  ]
 }

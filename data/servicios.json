@@ -1,0 +1,104 @@
+{
+  "titulo": "Mi Barrio al Día (servicios domiciliarios), Movilidad y Emergencias, y Salud y Servicios Cercanos",
+  "generado": "2026-12-12",
+  "nota": "Fichas de orientacion hacia el canal oficial de cada servicio. Los cortes, horarios, alertas y puntos cambian a diario: esta webapp no los duplica ni los garantiza; consulta el estado vigente en la fuente enlazada el dia que lo necesites.",
+  "barrio": [
+    {
+      "id": "eaab-acueducto",
+      "titulo": "EAAB — Acueducto: cortes, calidad del agua y puntos de suministro",
+      "entidad": "Empresa de Acueducto y Alcantarillado de Bogotá (EAAB)",
+      "resumen": "Consulta en el portal oficial los cortes de agua programados por mantenimiento, la calidad del agua y los puntos de suministro o carrotanques cuando hay interrupciones. Antes de reportar una falla, revisa si tu zona tiene un corte programado publicado.",
+      "url": "https://www.eaab.gov.co/",
+      "verifiedDate": "2026-12-12",
+      "verificationNote": "El portal principal no respondió a las herramientas de verificación automática el 2026-12-12 (error de transporte); se localizó en búsqueda oficial y sus subdominios oficiales (mia.eaab.gov.co, sso.eaab.gov.co) sí aparecen en los resultados. Ábrelo en tu navegador para consultar cortes vigentes.",
+      "keywords": ["eaab", "acueducto", "cortes de agua", "calidad del agua", "irca", "carrotanque", "suministro"]
+    },
+    {
+      "id": "enel-energia",
+      "titulo": "Enel Colombia — Cortes programados y reporte de fallas de energía",
+      "entidad": "Enel Colombia",
+      "resumen": "Consulta el mapa de trabajos programados (Enel indica que la información se actualiza cada 30 minutos) por barrio/localidad o por número de cliente, y reporta fallas de energía o alumbrado desde sus canales oficiales, incluida su zona privada y la línea 115 en Bogotá.",
+      "url": "https://www.enel.com.co/es/personas/mantenimientos-programados.html",
+      "verifiedDate": "2026-12-12",
+      "verificationNote": "Enel responde 403 (muro anti-bot) a la verificación automática el 2026-12-12; la página se localizó en la búsqueda oficial site:enel.com.co y su contenido se leyó en el resultado. Ábrela en tu navegador para ver el mapa vigente.",
+      "keywords": ["enel", "energia", "cortes de luz", "mantenimientos programados", "reportar falla", "115", "alumbrado"]
+    },
+    {
+      "id": "uaesp-aseo",
+      "titulo": "UAESP — Aseo: horarios de recolección, Puntos Limpios y reciclaje",
+      "entidad": "Unidad Administrativa Especial de Servicios Públicos (UAESP)",
+      "resumen": "Consulta los horarios y frecuencias de recolección de residuos de tu dirección, ubica los Puntos Limpios de la ciudad y conoce las rutas y programas de reciclaje y aprovechamiento a cargo de los operadores zonales de aseo.",
+      "url": "https://www.uaesp.gov.co/",
+      "verifiedDate": "2026-12-12",
+      "keywords": ["uaesp", "aseo", "basura", "recoleccion", "puntos limpios", "reciclaje", "horarios recoleccion"]
+    },
+    {
+      "id": "vanti-gas-rpo",
+      "titulo": "Vanti — Gas natural: Revisión Periódica Obligatoria y suspensiones",
+      "entidad": "Vanti S.A. ESP (Grupo Vanti)",
+      "resumen": "La Revisión Periódica Obligatoria (RPO) de tu instalación interna de gas vence entre los 55 y 60 meses desde la última revisión; la fecha límite viene en tu factura. Hazla con un organismo acreditado para evitar la suspensión preventiva del servicio si hay defectos críticos. Emergencias de gas: 164, según el portal oficial.",
+      "url": "https://www.grupovanti.com/rpo",
+      "verifiedDate": "2026-12-12",
+      "keywords": ["vanti", "gas", "revision periodica", "rpo", "suspension", "164", "instalacion interna"]
+    }
+  ],
+  "emergencias": [
+    {
+      "id": "sdm-trafico-cierres",
+      "titulo": "Secretaría de Movilidad — Tráfico, cierres viales y pico y placa",
+      "entidad": "Secretaría Distrital de Movilidad (SDM)",
+      "resumen": "En el portal oficial de la SDM consultas el estado del tráfico, los cierres viales por obras o eventos, el pico y placa vigente y las obras que afectan tu ruta. Úsalo junto al módulo Rutas TransMilenio antes de salir si vas en carro; si vas en TransMilenio, la operación troncal se consulta en TransMilenio.",
+      "url": "https://www.movilidadbogota.gov.co/",
+      "verifiedDate": "2026-12-12",
+      "keywords": ["movilidad", "trafico", "cierres viales", "obras", "pico y placa", "sdm", "transito"]
+    },
+    {
+      "id": "idiger-alertas",
+      "titulo": "IDIGER — Alertas tempranas, lluvias y zonas de riesgo",
+      "entidad": "Instituto Distrital de Gestión de Riesgos y Cambio Climático (IDIGER)",
+      "resumen": "El IDIGER coordina el Sistema de Alerta de Bogotá: consultas el clima y las alertas por zona, los escenarios de riesgo (inundación, movimientos en masa, sismos, avenidas torrenciales) y las recomendaciones antes y durante una emergencia por lluvias u otros eventos.",
+      "url": "https://www.idiger.gov.co/",
+      "verifiedDate": "2026-12-12",
+      "verificationNote": "El portal responde 403 a curl automatizado el 2026-12-12; su contenido se leyó completo con lector web en esa misma corrida (incluido el acceso al Sistema de Alerta de Bogotá).",
+      "keywords": ["idiger", "alertas", "lluvias", "riesgo", "inundacion", "sismo", "emergencia", "clima"]
+    },
+    {
+      "id": "bomberos-uaecob",
+      "titulo": "Bomberos de Bogotá (UAECOB) — Emergencias, incendios y rescates",
+      "entidad": "Unidad Administrativa Especial Cuerpo Oficial de Bomberos de Bogotá",
+      "resumen": "Canal oficial del Cuerpo Oficial de Bomberos de la ciudad para emergencias de incendio, rescate y materiales peligrosos. En una emergencia real llama primero a la línea 123 y luego sigue las indicaciones del personal en el sitio.",
+      "url": "https://www.bomberosbogota.gov.co/",
+      "verifiedDate": "2026-12-12",
+      "keywords": ["bomberos", "uaecob", "incendio", "rescate", "emergencia", "123"]
+    }
+  ],
+  "cerca": [
+    {
+      "id": "salud-caps-vacunacion-mapas",
+      "titulo": "Salud en Bogotá — Mapas de CAPS y puntos de vacunación",
+      "entidad": "Secretaría Distrital de Salud / Subredes de Salud",
+      "resumen": "La Secretaría de Salud publica mapas interactivos para consultar el punto de vacunación más cercano y los Centros de Atención Prioritaria en Salud (CAPS) de cada subred. Confirma dirección, horarios y agendamiento en la fuente antes de desplazarte.",
+      "url": "https://ventanillavirtualtramites.saludcapital.gov.co/Home/OnlineServices/Mapas",
+      "verifiedDate": "2026-12-12",
+      "keywords": ["salud", "caps", "vacunacion", "subred", "hospital", "punto de vacunacion", "cita medica"]
+    },
+    {
+      "id": "idrd-parques-ciclovia",
+      "titulo": "IDRD — Parques, escenarios deportivos y Ciclovía",
+      "entidad": "Instituto Distrital de Recreación y Deporte (IDRD)",
+      "resumen": "Consulta los parques y escenarios deportivos distritales, la programación de actividades gratuitas y la información oficial de la Ciclovía dominical y festiva. Horarios y cierres de cada escenario se confirman en el portal del IDRD.",
+      "url": "https://www.idrd.gov.co/",
+      "verifiedDate": "2026-12-12",
+      "keywords": ["idrd", "parques", "ciclovia", "deporte", "escenarios deportivos", "recreacion", "gratis"]
+    },
+    {
+      "id": "casas-justicia-cercanas",
+      "titulo": "Casas de Justicia — Orientación jurídica gratuita cerca de ti",
+      "entidad": "Secretaría Distrital de Seguridad, Convivencia y Justicia",
+      "resumen": "Bogotá tiene Casas de Justicia en las localidades (16 puntos según la fuente oficial), con orientación y asesoría jurídica gratuita —arriendos, familia, convivencia, documentos— y servicios de varias entidades bajo un mismo techo. Busca tu casa más cercana, dirección y horario de atención en la página oficial.",
+      "url": "https://scj.gov.co/atencion-ciudadano/casas-de-justicia",
+      "verifiedDate": "2026-12-12",
+      "keywords": ["casas de justicia", "justicia", "orientacion juridica", "comisaria", "seguridad", "atencion ciudadana", "gratis"]
+    }
+  ]
+}
