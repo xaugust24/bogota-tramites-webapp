@@ -145,6 +145,18 @@
       return;
     }
 
+    /* Una intencion de ruta o una senal de crisis NUNCA se consume como ensenanza:
+       se cancela el modo ensenar y el mensaje sigue su curso normal. */
+    if (ensenanzaPendiente) {
+      var normEnvio = window.ChatCore ? window.ChatCore.normalizar(texto) : texto.toLowerCase();
+      var esRutaOCrisis = /(como llego|ruta en transmilenio|ruta transmilenio|que bus tomo|desde .+ (hasta|a) |estacion.*cerca|quiero morir|matarme|suicid)/.test(normEnvio);
+      if (esRutaOCrisis) {
+        ensenanzaPendiente = null;
+        $("chat-texto").placeholder = "Escribe tu mensaje…";
+        estadoMsg.textContent = "Modo enseñar cancelado: primero resolvemos tu mensaje.";
+      }
+    }
+
     /* Enseñar desde el botón de un mensaje del bot */
     if (ensenanzaPendiente) {
       var preguntaPendiente = ensenanzaPendiente.pregunta;

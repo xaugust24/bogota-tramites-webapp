@@ -183,6 +183,46 @@ for (const pers of ["amigo", "terapeuta"]) {
   ok(rSitp.intencion === "sitp-generico" && /portalmimovilidad/.test(rSitp.accion.url), "SITP: orientacion generica a Mi Movilidad sin recorridos inventados");
 }
 
+// REGRESION prioritaria: la intencion de ruta va ANTES que el saludo (caso reportado en T4E)
+{
+  const datosTM = JSON.parse(readFileSync(join(root, "data", "transmilenio.json"), "utf8"));
+  for (const pers of ["amigo", "terapeuta"]) {
+    const r = responder("hola como llego al bosa desde suba?", estadoBase(pers), [], datosTM);
+    ok(r.intencion === "ruta" && /Portal Suba/.test(r.texto) && /Portal Sur/.test(r.texto),
+      `${pers}: «hola como llego al bosa desde suba?» produce ruta Portal Suba -> Portal Sur`);
+    ok(r.texto.startsWith("¡Hola!") && !/diván imaginario/.test(r.texto),
+      `${pers}: el saludo queda solo como prefijo corto, nunca respuesta completa`);
+  }
+  const rUni = responder("como llego a la universidad nacional desde portal suba", estadoBase("amigo"), [], datosTM);
+  ok(rUni.intencion === "ruta" && /Universidad Nacional/.test(rUni.texto), "lugar registrado: ruta a la Universidad Nacional desde Portal Suba");
+  const rDir = responder("ruta transmilenio portal tunal a portal suba", estadoBase("amigo"), [], datosTM);
+  ok(rDir.intencion === "ruta" && /Portal Tunal/.test(rDir.texto) && /Portal Suba/.test(rDir.texto), "«ruta transmilenio A a B» resuelve con pasos del grafo");
+
+  // Memoria del ultimo destino: primero pregunto a donde, luego digo solo el origen
+  const estMem = estadoBase("amigo");
+  const rUno = responder("como llego al bosa", estMem, [], datosTM);
+  ok(rUno.intencion === "estacion-cercana" && estMem.ultimoDestinoId, "destino solo: guarda el destino en memoria de sesion");
+  const rDos = responder("portal suba", estMem, [], datosTM);
+  ok(rDos.intencion === "ruta" && /Portal Sur/.test(rDos.texto), "memoria: decir solo el origen completa la ruta al destino pendiente");
+
+  // Alias de localidad verificables exportados
+  const aliasSuba = (core.ALIAS_LOCALIDAD || []).find((a) => a.clave === "suba");
+  const aliasBosa = (core.ALIAS_LOCALIDAD || []).find((a) => a.clave === "bosa");
+  ok(aliasSuba && aliasSuba.estaciones.includes("portal-suba"), "alias Suba -> Portal Suba en el mapa curado");
+  ok(aliasBosa && aliasBosa.estaciones.includes("portal-sur-jfk-coop-financiera"), "alias Bosa -> Portal Sur en el mapa curado");
+
+  // Ambigua por nombre duplicado en el grafo: aclaracion concreta, no respuesta generica
+  const conteo = {};
+  datosTM.estaciones.forEach((e) => { const n = normalizar(e.nombre); conteo[n] = (conteo[n] || 0) + 1; });
+  const dup = Object.keys(conteo).find((n) => conteo[n] > 1);
+  if (dup) {
+    const rAmb = responder(`como llego desde ${dup} hasta Portal Suba`, estadoBase("amigo"), [], datosTM);
+    ok(rAmb.intencion === "ruta-ambigua", `nombre duplicado «${dup}» pide aclaracion concreta entre opciones`);
+  } else {
+    ok(true, "sin nombres duplicados en el grafo (nada que aclarar)");
+  }
+}
+
 // HTML: seccion visible, etiqueta honesta y controles en el DOM
 {
   const html = readFileSync(join(root, "index.html"), "utf8");

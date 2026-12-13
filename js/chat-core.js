@@ -173,9 +173,10 @@
   }
 
   function buscarEnsenada(textoNorm, ensenadas) {
+    /* Prioridad 1 tras crisis: SOLO coincidencia exacta de la frase completa (sin subcadenas). */
     var lista = ensenadas || [];
     for (var i = 0; i < lista.length; i++) {
-      if (lista[i].preguntaNorm && (textoNorm === lista[i].preguntaNorm || textoNorm.indexOf(lista[i].preguntaNorm) !== -1)) {
+      if (lista[i].preguntaNorm && textoNorm === lista[i].preguntaNorm) {
         return lista[i];
       }
     }
@@ -221,10 +222,54 @@
     for (var i = 0; i < LUGARES_CERCA.length; i++) {
       var lugar = LUGARES_CERCA[i];
       for (var j = 0; j < lugar.claves.length; j++) {
-        if (textoNorm.indexOf(lugar.claves[j]) !== -1) return lugar;
+        var clave = lugar.claves[j];
+        var escapada = clave.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        if (new RegExp("(^|[^a-z0-9])" + escapada + "([^a-z0-9]|$)").test(textoNorm)) return lugar;
       }
     }
     return null;
+  }
+
+  /* Alias curados de localidad -> estacion/portal principal verificado en el grafo GIS oficial.
+     Si una localidad tiene varias opciones reales, se listan (respuesta ambigua con 2-3 opciones). */
+  var ALIAS_LOCALIDAD = [
+    { clave: "suba", estaciones: ["portal-suba"] },
+    { clave: "bosa", estaciones: ["portal-sur-jfk-coop-financiera"] },
+    { clave: "kennedy", estaciones: ["portal-americas"] },
+    { clave: "engativa", estaciones: ["portal-80", "portal-el-dorado-c-c-nuestro-bogota"] },
+    { clave: "fontibon", estaciones: ["portal-el-dorado-c-c-nuestro-bogota"] },
+    { clave: "usaquen", estaciones: ["portal-norte-unicervantes"] },
+    { clave: "tunjuelito", estaciones: ["portal-tunal"] },
+    { clave: "ciudad bolivar", estaciones: ["portal-tunal"] },
+    { clave: "san cristobal", estaciones: ["portal-20-de-julio"] },
+    { clave: "usme", estaciones: ["portal-usme"] }
+  ];
+
+  function resolverRef(textoNorm, datosTM) {
+    textoNorm = normalizar(textoNorm).replace(/[?.!,]+$/, "").trim();
+    var lugar = resolverLugar(textoNorm);
+    if (lugar && datosTM) {
+      var estLugar = null;
+      datosTM.estaciones.forEach(function (e) { if (e.id === lugar.estacionId) estLugar = e; });
+      if (estLugar) return { estacion: estLugar, lugar: lugar };
+    }
+    if (datosTM) {
+      for (var i = 0; i < ALIAS_LOCALIDAD.length; i++) {
+        var alias = ALIAS_LOCALIDAD[i];
+        if (textoNorm === alias.clave || textoNorm.indexOf(alias.clave + " ") === 0) {
+          var candidatas = alias.estaciones
+            .map(function (id) {
+              var found = null;
+              datosTM.estaciones.forEach(function (e) { if (e.id === id) found = e; });
+              return found;
+            })
+            .filter(Boolean);
+          if (candidatas.length === 1) return { estacion: candidatas[0], alias: alias.clave };
+          if (candidatas.length > 1) return { ambigua: candidatas };
+        }
+      }
+    }
+    return resolverEstacion(textoNorm, datosTM);
   }
 
   function resolverRuta(origenId, destinoId, datosTM) {
@@ -336,11 +381,31 @@
         accion: { tipo: "ficha", ficha: "est-apoyo-transporte-img-tullave", etiqueta: "Ver ficha del apoyo de transporte (IMG)" }
       };
     }
+    /* La intencion de ruta va ANTES que saludo/chiste/fallback: un «hola como llego...»
+       jamas se responde solo con un saludo; el saludo queda como prefijo corto. */
+    var llevaSaludo = /^(hola|buenas|hey|ola)\b/.test(norm);
+    function conSaludo(t) { return llevaSaludo ? "¡Hola! " + t : t; }
     var mCerca = /(?:que estacion (?:me queda )?(?:cerca|mas cercana)|estacion (?:mas )?cerca) (?:del|de la|de|a) (.+)$/.exec(norm);
     var mDesdeHasta = /\bdesde\s+(.+?)\s+(?:hasta|a)\s+(.+)$/.exec(norm);
+    var mComoLlegoDesde = /como llego (?:a|hacia|al) (.+?)\s+desde\s+(.+)$/.exec(norm);
     var mComoLlego = /^como llego (?:a|hacia|al) (.+?)(?:\s+(?:desde|en)\s+(.+))?$/.exec(norm);
-    var refDestino = mCerca ? mCerca[1] : (mDesdeHasta ? mDesdeHasta[2] : (mComoLlego ? mComoLlego[1] : null));
-    var refOrigen = mDesdeHasta ? mDesdeHasta[1] : (mComoLlego ? mComoLlego[2] : null);
+    var mIrDesde = /\bir a\s+(.+?)\s+desde\s+(.+)$/.exec(norm);
+    var mDeA = null;
+    if (!mDesdeHasta && !mComoLlegoDesde && !mComoLlego && !mIrDesde &&
+        /(transmilenio|ruta|que bus|como llego|ir a|llegar a)/.test(norm)) {
+      mDeA = /\bde\s+(.+?)\s+a\s+(.+)$/.exec(norm);
+      if (!mDeA) {
+        var corteA = norm.lastIndexOf(" a ");
+        if (corteA > 8) mDeA = [null, norm.slice(0, corteA).trim(), norm.slice(corteA + 3).trim()];
+      }
+    }
+    var refDestino = mCerca ? mCerca[1] : (mDesdeHasta ? mDesdeHasta[2] : (mComoLlegoDesde ? mComoLlegoDesde[1] : (mIrDesde ? mIrDesde[1] : (mComoLlego ? mComoLlego[1] : (mDeA ? mDeA[2] : null)))));
+    var refOrigen = mDesdeHasta ? mDesdeHasta[1] : (mComoLlegoDesde ? mComoLlegoDesde[2] : (mIrDesde ? mIrDesde[2] : (mComoLlego ? mComoLlego[2] : (mDeA ? mDeA[1] : null))));
+    /* Memoria: si el mensaje es solo una estacion/localidad y habia un destino pendiente, se usa como origen. */
+    if (!refOrigen && !refDestino && estado.ultimoDestinoId && datosTM) {
+      var rPend0 = resolverRef(norm, datosTM);
+      if (rPend0 && rPend0.estacion) refOrigen = norm;
+    }
     if (refDestino || refOrigen) {
       var accionPlan = { tipo: "externo", url: URL_PLANIFICADOR, etiqueta: "Planificador oficial de TransMilenio" };
       if (!datosTM) {
@@ -350,21 +415,17 @@
           accion: accionPlan
         };
       }
-      function resolverRef(ref) {
-        var lugar = resolverLugar(ref);
-        if (lugar) {
-          var estLugar = null;
-          datosTM.estaciones.forEach(function (e) { if (e.id === lugar.estacionId) estLugar = e; });
-          if (estLugar) return { estacion: estLugar, lugar: lugar };
-        }
-        return resolverEstacion(ref, datosTM);
-      }
       function nombresDe(res) {
-        return (res.ambigua || []).map(function (e) { return e.nombre; }).slice(0, 5).join(", ");
+        return (res.ambigua || []).map(function (e) { return e.nombre; }).slice(0, 3).join(", ");
       }
       var descargo = descargoRuta(datosTM);
+      if (refOrigen && !refDestino && estado.ultimoDestinoId) {
+        var estPendiente = null;
+        datosTM.estaciones.forEach(function (e) { if (e.id === estado.ultimoDestinoId) estPendiente = e; });
+        if (estPendiente) refDestino = normalizar(estPendiente.nombre);
+      }
       if (!refOrigen) {
-        var rd = resolverRef(refDestino);
+        var rd = resolverRef(refDestino, datosTM);
         if (!rd) {
           return {
             texto: "No reconozco «" + refDestino + "» en mis estaciones verificadas y no quiero inventarte una ruta. Dime una estación conocida (ej. Portal 80, Héroes, Calle 72), una dirección de referencia conocida, o usa el planificador oficial / Mapas Bogotá.",
@@ -380,19 +441,20 @@
           };
         }
         var estD = rd.estacion;
+        estado.ultimoDestinoId = estD.id;
         return {
-          texto: (rd.lugar ? "La estación más cercana a " + rd.lugar.lugar + " es " : "Tu destino es ") +
+          texto: conSaludo((rd.lugar ? "La estación más cercana a " + rd.lugar.lugar + " es " : "Tu destino es ") +
             estD.nombre + " (troncal " + estD.troncal + ")" +
             (estD.rutas.length
               ? ", con rutas " + estD.rutas.slice(0, 8).join(", ") + (estD.rutas.length > 8 ? " y más en la ficha de la estación." : ".")
               : ", sin ruta asociada en la capa oficial consultada.") +
-            " Dime desde qué estación sales y te armo el recorrido. " + descargo,
+            " Dime desde qué estación sales y te armo el recorrido. " + descargo),
           intencion: "estacion-cercana",
           accion: accionPlan
         };
       }
-      var ro = resolverRef(refOrigen);
-      var rd2 = resolverRef(refDestino);
+      var ro = resolverRef(refOrigen, datosTM);
+      var rd2 = resolverRef(refDestino, datosTM);
       if (!ro || !rd2) {
         return {
           texto: "No reconozco alguna de esas referencias en mis estaciones verificadas y no quiero inventarte una ruta. Dime estaciones conocidas (ej. Portal 80, Héroes, Calle 72) o usa el planificador oficial / Mapas Bogotá.",
@@ -408,19 +470,20 @@
         };
       }
       var estO = ro.estacion, estDest = rd2.estacion;
+      estado.ultimoDestinoId = null;
       var resRuta = resolverRuta(estO.id, estDest.id, datosTM);
       if (!resRuta || resRuta.tipo === "sin-ruta") {
         return {
-          texto: "Con mis datos verificados no encontré una ruta troncal directa ni con un transbordo entre " + estO.nombre + " y " + estDest.nombre + ". Confirma el recorrido en el planificador oficial antes de salir. " + descargo,
+          texto: conSaludo("Con mis datos verificados no encontré una ruta troncal directa ni con un transbordo entre " + estO.nombre + " y " + estDest.nombre + ". Confirma el recorrido en el planificador oficial antes de salir. " + descargo),
           intencion: "ruta-sin-camino",
           accion: accionPlan
         };
       }
       if (resRuta.tipo === "directa") {
         return {
-          texto: "Camina a tu estación " + estO.nombre + ". Toma la ruta " + resRuta.codigo + " sentido " + resRuta.sentidoRef +
+          texto: conSaludo("Camina a tu estación " + estO.nombre + ". Toma la ruta " + resRuta.codigo + " sentido " + resRuta.sentidoRef +
             " (" + resRuta.paradas + " paradas)" + (resRuta.mismaTroncal ? " — sin transbordo, es la misma troncal" : "") +
-            " y bájate en " + estDest.nombre + ". " + descargo,
+            " y bájate en " + estDest.nombre + ". " + descargo),
           intencion: "ruta",
           accion: accionPlan
         };
@@ -428,9 +491,9 @@
       var estTrans = null;
       datosTM.estaciones.forEach(function (e) { if (e.id === resRuta.transbordoId) estTrans = e; });
       return {
-        texto: "Camina a tu estación " + estO.nombre + ". Toma la ruta " + resRuta.codigo1 + " sentido " + resRuta.sentido1 +
+        texto: conSaludo("Camina a tu estación " + estO.nombre + ". Toma la ruta " + resRuta.codigo1 + " sentido " + resRuta.sentido1 +
           " hasta " + (estTrans ? estTrans.nombre : resRuta.transbordoId) + " (" + resRuta.paradas1 + " paradas). Ahí transbordas a la ruta " +
-          resRuta.codigo2 + " sentido " + resRuta.sentido2 + " hasta " + estDest.nombre + " (" + resRuta.paradas2 + " paradas). " + descargo,
+          resRuta.codigo2 + " sentido " + resRuta.sentido2 + " hasta " + estDest.nombre + " (" + resRuta.paradas2 + " paradas). " + descargo),
         intencion: "ruta",
         accion: accionPlan
       };
@@ -498,7 +561,9 @@
     FICHAS_TRAMITE: FICHAS_TRAMITE,
     resolverRuta: resolverRuta,
     resolverEstacion: resolverEstacion,
+    resolverRef: resolverRef,
     LUGARES_CERCA: LUGARES_CERCA,
+    ALIAS_LOCALIDAD: ALIAS_LOCALIDAD,
     URL_PLANIFICADOR: URL_PLANIFICADOR
   };
   global.ChatCore = api;
