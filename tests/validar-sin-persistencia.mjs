@@ -15,6 +15,9 @@ function ok(cond, msg) {
 }
 
 const PROHIBIDO = /localStorage|sessionStorage|indexedDB|document\.cookie|idbKeyval|localforage/;
+/* Unica excepcion permitida y documentada: el barrido de residuos de versiones antiguas,
+   que solo BORRA claves viejas (nunca escribe, nunca lee contenido, nunca envia nada). */
+const EXCEPCION_BORRADO = "js/limpiar-residuos.js";
 /* Quita comentarios (de bloque y de linea) antes de buscar: el nombre de la API que se
    prohibe puede aparecer en un comentario o en un aviso, nunca en codigo. */
 function sinComentarios(src) {
@@ -30,6 +33,7 @@ fuentes.push("sw.js", "server.js");
 
 const culpables = [];
 for (const rel of fuentes) {
+  if (rel === EXCEPCION_BORRADO) continue;
   const src = sinComentarios(readFileSync(join(root, rel), "utf8"));
   src.split(/\r?\n/).forEach((linea, i) => {
     if (PROHIBIDO.test(linea)) culpables.push(rel + ":" + (i + 1) + " " + linea.trim().slice(0, 90));
@@ -37,6 +41,14 @@ for (const rel of fuentes) {
 }
 ok(culpables.length === 0, "ningun modulo de la app usa almacenamiento persistente (localStorage/sessionStorage/indexedDB/cookie)" +
   (culpables.length ? " -> " + culpables.join(" | ") : ""));
+
+// La excepcion se comporta como tal: solo borra claves viejas, nunca escribe.
+{
+  const src = sinComentarios(readFileSync(join(root, EXCEPCION_BORRADO), "utf8"));
+  ok(/removeItem/.test(src), "limpiar-residuos borra las claves de versiones antiguas");
+  ok(!/\.setItem\s*\(/.test(src) && !/sessionStorage|indexedDB|document\.cookie/.test(src),
+    "limpiar-residuos NUNCA escribe: ni setItem ni otras APIs de almacenamiento");
+}
 
 // El almacen de sesion existe, es volatil y no toca ninguna API de almacenamiento.
 {
