@@ -1,0 +1,8 @@
+{
+  "name": "bogota-tramites-webapp",
+  "private": true,
+  "description": "Bogota en una webapp: webapp estatica (sin dependencias). Este package.json solo declara el arranque para el runtime de Think4Ever; GitHub Pages sirve los archivos tal cual.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
