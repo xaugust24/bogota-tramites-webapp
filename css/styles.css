@@ -281,8 +281,14 @@ details summary {
    Celular: barra superior fija con modulos deslizables. Escritorio: sidebar fijo a la izquierda. */
 section[data-modulo][hidden] { display: none !important; }
 [hidden] { display: none !important; }
-section[data-modulo] { scroll-margin-top: 16px; }
-@media (max-width: 899px) { section[data-modulo] { scroll-margin-top: 150px; } }
+section[data-modulo], [data-modulo] h2, [data-modulo] h3 { scroll-margin-top: 16px; }
+@media (max-width: 899px) {
+  section[data-modulo], [data-modulo] h2, [data-modulo] h3 { scroll-margin-top: 104px; }
+}
+.chat-pers { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .3rem 0 .1rem; }
+.chat-pers .control-label { margin-bottom: 0; }
+.chat-pers-btns { margin: 0; }
+.instalar-fila .btn-instalar { font-size: .95rem; padding: .5rem .9rem; min-height: 48px; }
 [data-modulo] h2:focus, [data-modulo] h3:focus { outline: none; }
 .sidebar {
   position: sticky; top: 0; z-index: 40;
@@ -386,6 +392,20 @@ section[data-modulo] { scroll-margin-top: 16px; }
 .personalidad-btn.chip-activa {
   box-shadow: inset 0 2px 7px rgba(13, 53, 82, .35), inset 0 -2px 6px rgba(255, 255, 255, .4), 0 2px 6px rgba(31, 78, 110, .16);
   transform: translateY(1px);
+}
+
+/* Zona superior compacta: aviso slim + franja de instalacion en una fila + chat visible sin scroll */
+.aviso-slim { font-size: .82rem; line-height: 1.38; padding: .45rem .7rem; margin: .45rem 0; }
+.instalar-fila { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .35rem 0 .2rem; }
+.instalar-fila .btn-instalar { flex: 0 0 auto; }
+.instalar-texto { margin: 0; flex: 1 1 170px; font-size: .88rem; color: var(--muted); }
+.chat-log { max-height: 34vh; }
+@media (max-width: 899px) {
+  .top { padding-top: .5rem; }
+  .brand img { width: 40px; height: 40px; }
+  h1 { font-size: 1.42rem; }
+  .lede { font-size: .92rem; }
+  .chat-log { max-height: 30vh; }
 }
 @keyframes pulso-halo { 0% { opacity: .45; } 50% { opacity: .12; } 100% { opacity: .45; } }
 #halo-ubicacion { animation: pulso-halo 2s ease-in-out infinite; }

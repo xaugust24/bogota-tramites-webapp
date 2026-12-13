@@ -270,6 +270,14 @@ for (const pers of ["amigo", "terapeuta"]) {
   ok(html.includes('data-modulo="chat"') && html.includes('id="chat-texto"') && html.includes('id="btn-limpiar-chat"'), "seccion Chat con entrada, limpiar y navegador de modulos");
   ok(html.includes("Un asistente conversacional Offline") && html.includes("cero consumo de datos"), "etiqueta honesta visible en la UI");
   ok(html.includes('data-personalidad="terapeuta"') && html.includes('data-personalidad="amigo"'), "dos personalidades seleccionables");
+  const orden = {
+    instalar: html.indexOf('id="btn-instalar"'),
+    chat: html.indexOf('id="chat"'),
+    buscador: html.indexOf('id="buscador"'),
+    resultados: html.indexOf('id="resultados"')
+  };
+  ok(orden.instalar > 0 && orden.instalar < orden.chat && orden.chat < orden.buscador && orden.buscador < orden.resultados,
+    `orden compacto: instalar(${orden.instalar}) < chat(${orden.chat}) < buscador(${orden.buscador}) < fichas(${orden.resultados})`);
 }
 
 console.log(fallos === 0 ? "\nTODO PASS (chatbot)" : `\n${fallos} FALLOS`);

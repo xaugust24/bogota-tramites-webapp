@@ -246,17 +246,14 @@
     <img src="icons/icon.svg" alt="" width="56" height="56">
     <div>
       <h1>Bogotá en una webapp</h1>
-      <p class="lede">Todos tus trámites de Bogotá en un solo lugar, pensado para un celular básico: letra grande, botones grandes y enlaces directos a la entidad correcta.</p>
+      <p class="lede">Todos tus trámites de Bogotá en un solo lugar.</p>
     </div>
   </div>
-  <p class="aviso" role="note">
-    <strong>Prototipo de hackatón.</strong> No es un canal oficial de la Alcaldía de Bogotá ni de ninguna entidad pública. Verifica la información en la fuente oficial.
-    Esta webapp <strong>orienta y te lleva al portal oficial</strong>: nunca te va a pedir documentos, claves ni datos personales. El trámite lo haces tú, directamente en la entidad.
-  </p>
-  <p>
+  <p class="aviso aviso-slim" role="note"><strong>Prototipo de hackatón.</strong> No es un canal oficial de la Alcaldía de Bogotá ni de ninguna entidad pública. Verifica la información en la fuente oficial.</p>
+  <div class="instalar-fila">
     <button id="btn-instalar" type="button" class="btn-instalar"><svg class="icono-cat icono-inline" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-descarga"/></svg> Descargar e instalar la app gratis</button>
-  </p>
-  <p id="instalar-msg" class="ayuda" role="status">Instala la app para usarla también sin conexión, con los datos ya cargados.</p>
+    <p id="instalar-msg" class="instalar-texto" role="status">Sin conexión, con lo ya cargado.</p>
+  </div>
   <nav class="acceso-rapido" aria-label="Accesos rápidos a las secciones">
     <a href="#/seccion/inicio">Buscar un trámite</a>
     <a href="#/seccion/datos">Datos abiertos</a>
@@ -266,6 +263,32 @@
 </header>
 
 <main id="vista-lista">
+  <section class="panel" id="chat" data-modulo="chat" aria-labelledby="titulo-chat" hidden>
+    <h2 id="titulo-chat">Chat sin internet</h2>
+    <p class="aviso">Un asistente conversacional Offline, Preguntale y te respondera, cero esperas, cero consumo de datos y cero IA. Te acompaña al instante, incluso sin internet ni descargas pesadas, con la tranquilidad de que nadie te espía ni guarda lo que escribes.</p>
+    <div class="chat-pers">
+      <span class="control-label">Personalidad:</span>
+      <div class="categorias chat-pers-btns" role="group" aria-label="Personalidad del bot">
+        <button type="button" class="personalidad-btn" data-personalidad="amigo" aria-pressed="true">Amigo</button>
+        <button type="button" class="personalidad-btn" data-personalidad="terapeuta" aria-pressed="false">Terapeuta</button>
+      </div>
+    </div>
+    <div id="chat-log" class="chat-log" aria-live="polite" aria-label="Conversación con el bot"></div>
+    <form id="form-chat">
+      <label for="chat-texto">Tu mensaje</label>
+      <div class="fila-buscar">
+        <input id="chat-texto" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escribe aquí… prueba: hola, me llamo Ana, sisben, comparendo">
+        <button type="submit" id="btn-enviar">Enviar</button>
+      </div>
+    </form>
+    <p id="chat-estado" class="ayuda" role="status"></p>
+    <p class="categorias">
+      <button type="button" id="btn-limpiar-chat" class="secundario-btn">Limpiar conversación</button>
+      <button type="button" id="btn-borrar-ensenadas" class="secundario-btn">Borrar lo enseñado</button>
+    </p>
+    <p class="ayuda">Enséñale al bot con el formato <strong>aprende: hola -&gt; que onda</strong> o con el botón «Enseñar otra respuesta» de sus mensajes. Lo enseñado se guarda <strong>solo en este navegador</strong> (localStorage), tiene prioridad sobre sus reglas base y nada sale a la red. Funciona sin conexión tras la primera carga de la app (PWA).</p>
+  </section>
+
   <section class="buscador" id="buscador" data-modulo="inicio" aria-labelledby="titulo-buscador">
     <h2 id="titulo-buscador">¿Qué necesitas hacer?</h2>
     <p class="ayuda">Escribe con tus palabras, sin preocuparte por las tildes: <em>sisben</em>, <em>cupo escolar</em>, <em>comparendo</em>, <em>TuLlave</em>, <em>RIT</em>, <em>cedula</em>…</p>
@@ -319,30 +342,6 @@
     <h2 id="titulo-cerca">Salud y servicios cercanos</h2>
     <p>Puntos de atención cerca de ti según tu necesidad: salud y vacunación por subred, parques y deporte, y orientación jurídica gratuita. Confirma dirección y horarios en la fuente enlazada antes de desplazarte.</p>
     <ul id="servicios-cerca" class="cards"></ul>
-  </section>
-
-  <section class="panel" data-modulo="chat" aria-labelledby="titulo-chat" hidden>
-    <h2 id="titulo-chat">Chat sin internet</h2>
-    <p class="aviso">Un asistente conversacional Offline, Preguntale y te respondera, cero esperas, cero consumo de datos y cero IA. Te acompaña al instante, incluso sin internet ni descargas pesadas, con la tranquilidad de que nadie te espía ni guarda lo que escribes.</p>
-    <p>Elige la personalidad:</p>
-    <div class="categorias" role="group" aria-label="Personalidad del bot">
-      <button type="button" class="personalidad-btn" data-personalidad="amigo" aria-pressed="true">Amigo</button>
-      <button type="button" class="personalidad-btn" data-personalidad="terapeuta" aria-pressed="false">Terapeuta</button>
-    </div>
-    <div id="chat-log" class="chat-log" aria-live="polite" aria-label="Conversación con el bot"></div>
-    <form id="form-chat">
-      <label for="chat-texto">Tu mensaje</label>
-      <div class="fila-buscar">
-        <input id="chat-texto" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escribe aquí… prueba: hola, me llamo Ana, sisben, comparendo">
-        <button type="submit" id="btn-enviar">Enviar</button>
-      </div>
-    </form>
-    <p id="chat-estado" class="ayuda" role="status"></p>
-    <p class="categorias">
-      <button type="button" id="btn-limpiar-chat" class="secundario-btn">Limpiar conversación</button>
-      <button type="button" id="btn-borrar-ensenadas" class="secundario-btn">Borrar lo enseñado</button>
-    </p>
-    <p class="ayuda">Enséñale al bot con el formato <strong>aprende: hola -&gt; que onda</strong> o con el botón «Enseñar otra respuesta» de sus mensajes. Lo enseñado se guarda <strong>solo en este navegador</strong> (localStorage), tiene prioridad sobre sus reglas base y nada sale a la red. Funciona sin conexión tras la primera carga de la app (PWA).</p>
   </section>
 
   <section class="panel" id="rutas-tm" data-modulo="rutas" aria-labelledby="titulo-rutas" hidden>
