@@ -18,6 +18,8 @@
       var s = seccion(m);
       if (s) s.hidden = m !== modulo;
     });
+    var cabecera = document.querySelector(".top");
+    if (cabecera) cabecera.hidden = (modulo === "chat" || modulo === "rutas");
     document.querySelectorAll(".modulo-link").forEach(function (btn) {
       if (btn.getAttribute("data-modulo") === modulo) {
         btn.setAttribute("aria-current", "page");

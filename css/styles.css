@@ -505,6 +505,7 @@ section[data-modulo], [data-modulo] h2, [data-modulo] h3 { scroll-margin-top: 16
 .badge.error { color: #8a1226; border-color: #b4233f; background: linear-gradient(180deg, #fff1f5, #ffb3c2); }
 
 /* Zona superior compacta: aviso slim + franja de instalacion en una fila + chat visible sin scroll */
+.top[hidden] { display: none !important; }
 .aviso-slim { font-size: .82rem; line-height: 1.38; padding: .45rem .7rem; margin: .45rem 0; }
 .instalar-fila { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .35rem 0 .2rem; }
 .instalar-fila .btn-instalar { flex: 0 0 auto; }

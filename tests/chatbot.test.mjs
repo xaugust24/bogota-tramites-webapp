@@ -399,6 +399,9 @@ for (const pers of ["amigo", "terapeuta"]) {
   };
   ok(orden.instalar > 0 && orden.instalar < orden.chat && orden.chat < orden.buscador && orden.buscador < orden.resultados,
     `orden compacto: instalar(${orden.instalar}) < chat(${orden.chat}) < buscador(${orden.buscador}) < fichas(${orden.resultados})`);
+  const fuenteModulos = readFileSync(join(root, "js", "modulos.js"), "utf8");
+  ok(fuenteModulos.includes('modulo === "chat"') && fuenteModulos.includes('modulo === "rutas"') && fuenteModulos.includes("cabecera.hidden"),
+    "cabecera superior oculta en las vistas chat y rutas");
 }
 
 console.log(fallos === 0 ? "\nTODO PASS (chatbot)" : `\n${fallos} FALLOS`);
