@@ -1,12 +1,13 @@
 /* Service worker: cache del shell de la webapp para abrirla sin conexion despues de la primera visita.
    Los datos de Bogota Abiertos (CKAN) son de otro origen y no se cachean aqui: si no hay red, la UI usa el snapshot estatico. */
-var CACHE = "bogota-webapp-v4";
+var CACHE = "bogota-webapp-v5";
 var SHELL = [
   "./",
   "index.html",
   "css/styles.css",
   "js/search-core.js",
   "js/iconos.js",
+  "js/instalar.js",
   "js/datos.js",
   "js/estudiantes-core.js",
   "js/resenas-core.js",

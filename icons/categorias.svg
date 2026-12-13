@@ -181,4 +181,10 @@
     <rect x="28.8" y="28" width="6.4" height="15" rx="3.2" fill="#fff"/>
     <ellipse cx="24" cy="16" rx="10" ry="4.4" fill="#fff" opacity=".5" transform="rotate(-20 24 16)"/>
   </symbol>
+  <symbol id="i-descarga" viewBox="0 0 64 64">
+    <path d="M32 8v30" stroke="#2277b3" stroke-width="6" stroke-linecap="round"/>
+    <path d="M20 29l12 13 12-13" fill="none" stroke="#2277b3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 44h44v8a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z" fill="url(#g-cielo)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="24" cy="49" rx="10" ry="3.6" fill="#fff" opacity=".5"/>
+  </symbol>
 </svg>

@@ -196,6 +196,12 @@
     <rect x="28.8" y="28" width="6.4" height="15" rx="3.2" fill="#fff"/>
     <ellipse cx="24" cy="16" rx="10" ry="4.4" fill="#fff" opacity=".5" transform="rotate(-20 24 16)"/>
   </symbol>
+  <symbol id="i-descarga" viewBox="0 0 64 64">
+    <path d="M32 8v30" stroke="#2277b3" stroke-width="6" stroke-linecap="round"/>
+    <path d="M20 29l12 13 12-13" fill="none" stroke="#2277b3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 44h44v8a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z" fill="url(#g-cielo)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="24" cy="49" rx="10" ry="3.6" fill="#fff" opacity=".5"/>
+  </symbol>
 </svg>
 <a class="skip" href="#buscador">Ir al buscador</a>
 
@@ -238,6 +244,10 @@
     <strong>Importante:</strong> esta webapp <strong>orienta y te lleva al portal oficial</strong>.
     Nunca te va a pedir documentos, claves ni datos personales. El trámite lo haces tú, directamente en la entidad.
   </p>
+  <p>
+    <button id="btn-instalar" type="button" class="btn-instalar"><svg class="icono-cat icono-inline" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-descarga"/></svg> Descargar e instalar la app gratis</button>
+  </p>
+  <p id="instalar-msg" class="ayuda" role="status">Instala la app para usarla también sin conexión, con los datos ya cargados.</p>
   <nav class="acceso-rapido" aria-label="Accesos rápidos a las secciones">
     <a href="#/seccion/inicio">Buscar un trámite</a>
     <a href="#/seccion/datos">Datos abiertos</a>
@@ -406,6 +416,7 @@
 
 <script src="js/search-core.js"></script>
 <script src="js/iconos.js"></script>
+<script src="js/instalar.js"></script>
 <script src="js/datos.js"></script>
 <script src="js/estudiantes-core.js"></script>
 <script src="js/resenas-core.js"></script>

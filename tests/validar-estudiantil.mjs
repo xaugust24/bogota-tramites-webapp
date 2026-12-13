@@ -159,6 +159,14 @@ const fuenteDatosJs = readFileSync(join(root, "js", "datos.js"), "utf8");
 ok(/origen:\s*"en vivo"/.test(fuenteDatosJs) && /origen:\s*"respaldo estatico"/.test(fuenteDatosJs), "origen CKAN como codigo cerrado exacto (regla T4E disclose origin)");
 ok(fuenteEstUI.includes("EstudiantesCore.esSinDato(entrada, par[1])"), "listaDatos omite campos sin dato en tarjetas (el comparador si los conserva)");
 
+// --- Boton de descarga/instalacion PWA (sin APK nativo falso) ---
+const fuenteInstalar = readFileSync(join(root, "js", "instalar.js"), "utf8");
+ok(fuenteInstalar.includes("beforeinstallprompt") && fuenteInstalar.includes("appinstalled"), "instalar.js maneja beforeinstallprompt/appinstalled");
+ok(!/fetch\s*\(|[^\s"']+\.apk/i.test(fuenteInstalar), "instalar.js no descarga ningun archivo .apk ni hace red (solo prompt del navegador)");
+const htmlInstalar = readFileSync(join(root, "index.html"), "utf8");
+ok(htmlInstalar.includes('id="btn-instalar"') && htmlInstalar.includes('href="#i-descarga"'), "boton de descarga visible en el encabezado con icono propio");
+ok(htmlInstalar.includes('id="instalar-msg"'), "mensaje de instalacion/actualizacion visible para la persona");
+
 // --- Modulos con sidebar: cada destino tiene boton + seccion; solo "inicio" visible al cargar ---
 const htmlModulos = readFileSync(join(root, "index.html"), "utf8");
 const MODULOS = ["inicio", "datos", "directorio", "programas", "becas", "calendario", "espacios", "empleo", "faq", "resenas", "fuentes"];
