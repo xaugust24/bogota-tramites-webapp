@@ -199,6 +199,33 @@
 </svg>
 <a class="skip" href="#buscador">Ir al buscador</a>
 
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <img src="icons/icon.svg" alt="" width="44" height="44">
+    <div>
+      <strong>Bogotá en una webapp</strong>
+      <small>Elige un módulo</small>
+    </div>
+  </div>
+  <nav aria-label="Módulos de la webapp">
+    <p class="sidebar-grupo">Empezar</p>
+    <button type="button" class="modulo-link" data-modulo="inicio" aria-current="page"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-buscar"/></svg> Buscar trámites</button>
+    <button type="button" class="modulo-link" data-modulo="datos"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-info"/></svg> Datos abiertos</button>
+    <p class="sidebar-grupo">Área estudiantil</p>
+    <button type="button" class="modulo-link" data-modulo="directorio"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-libro"/></svg> Directorio y comparador</button>
+    <button type="button" class="modulo-link" data-modulo="programas"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-gorro"/></svg> Programas y carreras</button>
+    <button type="button" class="modulo-link" data-modulo="becas"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-medalla"/></svg> Becas y apoyos</button>
+    <button type="button" class="modulo-link" data-modulo="calendario"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-calendario"/></svg> Calendario y eventos</button>
+    <button type="button" class="modulo-link" data-modulo="espacios"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-pin"/></svg> Espacios y rutas</button>
+    <button type="button" class="modulo-link" data-modulo="empleo"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-maletin"/></svg> Empleo y práctica</button>
+    <button type="button" class="modulo-link" data-modulo="faq"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-bocadillo"/></svg> Preguntas frecuentes</button>
+    <button type="button" class="modulo-link" data-modulo="resenas"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-integracion"/></svg> Reseñas locales</button>
+    <p class="sidebar-grupo">Oficial</p>
+    <button type="button" class="modulo-link" data-modulo="fuentes"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-portal"/></svg> Fuentes oficiales</button>
+  </nav>
+  <p class="sidebar-nota">Orienta y deriva al portal oficial. Nunca pide claves ni documentos.</p>
+</aside>
+
 <header class="top">
   <div class="brand">
     <img src="icons/icon.svg" alt="" width="56" height="56">
@@ -212,15 +239,15 @@
     Nunca te va a pedir documentos, claves ni datos personales. El trámite lo haces tú, directamente en la entidad.
   </p>
   <nav class="acceso-rapido" aria-label="Accesos rápidos a las secciones">
-    <a href="#buscador">Buscar un trámite</a>
-    <a href="#datos-abiertos">Datos abiertos</a>
-    <a href="#estudiantes">Área estudiantil</a>
-    <a href="#fuentes-oficiales">Fuentes oficiales</a>
+    <a href="#/seccion/inicio">Buscar un trámite</a>
+    <a href="#/seccion/datos">Datos abiertos</a>
+    <a href="#/seccion/directorio">Área estudiantil</a>
+    <a href="#/seccion/fuentes">Fuentes oficiales</a>
   </nav>
 </header>
 
 <main id="vista-lista">
-  <section class="buscador" id="buscador" aria-labelledby="titulo-buscador">
+  <section class="buscador" id="buscador" data-modulo="inicio" aria-labelledby="titulo-buscador">
     <h2 id="titulo-buscador">¿Qué necesitas hacer?</h2>
     <p class="ayuda">Escribe con tus palabras, sin preocuparte por las tildes: <em>sisben</em>, <em>cupo escolar</em>, <em>comparendo</em>, <em>TuLlave</em>, <em>RIT</em>, <em>cedula</em>…</p>
     <form id="form-buscar" role="search">
@@ -241,7 +268,7 @@
     </noscript>
   </section>
 
-  <section class="panel" id="datos-abiertos" aria-labelledby="titulo-datos">
+  <section class="panel" id="datos-abiertos" data-modulo="datos" aria-labelledby="titulo-datos" hidden>
     <h2 id="titulo-datos">Datos abiertos de Bogotá, en vivo</h2>
     <p>Consulta la API oficial de <strong>Datos Abiertos Bogotá</strong> (CKAN) desde tu navegador: escribe un tema y mira qué conjuntos de datos hay, de qué entidad son y cómo abrirlos.</p>
     <form id="form-datos" role="search">
@@ -257,7 +284,7 @@
       <a href="https://mapas.bogota.gov.co/" target="_blank" rel="noopener">Mapas Bogotá</a>.</p>
   </section>
 
-  <section class="panel" id="estudiantes" aria-labelledby="titulo-estudiantes">
+  <section class="panel" id="estudiantes" data-modulo="directorio" aria-labelledby="titulo-estudiantes" hidden>
     <h2 id="titulo-estudiantes">Área estudiantil</h2>
     <p>Directorio, programas, becas, calendario y espacios para estudiar en Bogotá, con el mismo patrón verificado: cada dato numérico (costo, puntaje, fecha) solo aparece si la fuente oficial lo publica; si no, verás «Sin dato en la fuente». Esta webapp orienta y deriva al canal oficial: nunca pide documentos ni claves.</p>
     <p id="estudiantes-error" role="alert"></p>
@@ -288,6 +315,9 @@
     <p id="comparador-aviso" class="ayuda">Marca «Comparar» en las fichas de arriba. Lo que no conste en la fuente oficial se mostrará como «Sin dato en la fuente», nunca estimado.</p>
     <div id="comparador"></div>
 
+  </section>
+
+  <section class="panel" data-modulo="programas" aria-label="Buscador de programas y carreras" hidden>
     <h3>Buscador de programas y carreras</h3>
     <form id="form-programas" role="search">
       <label for="q-programas">Programa, institución o palabra clave</label>
@@ -299,28 +329,46 @@
     <p id="programas-contador" class="contador" aria-live="polite"></p>
     <ul id="programas" class="cards"></ul>
 
+  </section>
+
+  <section class="panel" data-modulo="becas" aria-label="Becas, financiación y apoyos" hidden>
     <h3>Becas, financiación y apoyos</h3>
     <p class="ayuda">Radar de convocatorias con la fecha de cierre tal como la verificó la fuente. Puedes guardar un recordatorio en este navegador y activar un aviso local: sin servidor de push, el aviso solo suena con el navegador abierto.</p>
     <ul id="becas" class="cards"></ul>
     <h4>Apoyos para estudiar y permanecer</h4>
     <ul id="apoyos" class="cards"></ul>
 
+  </section>
+
+  <section class="panel" data-modulo="calendario" aria-label="Calendario académico y eventos" hidden>
     <h3>Calendario académico y eventos</h3>
     <p class="ayuda">Fechas construidas solo desde fuentes verificadas, ordenadas por fecha. La fecha puede cambiar: confirma siempre en la fuente enlazada.</p>
     <ul id="calendario" class="cards"></ul>
     <h4>Eventos formativos gratuitos (agenda oficial)</h4>
     <ul id="eventos" class="cards"></ul>
 
+  </section>
+
+  <section class="panel" data-modulo="espacios" aria-label="Espacios para estudiar y rutas" hidden>
     <h3>Espacios para estudiar y rutas</h3>
     <ul id="espacios" class="cards"></ul>
 
+  </section>
+
+  <section class="panel" data-modulo="empleo" aria-label="Empleo, prácticas y cursos cortos" hidden>
     <h3>Empleo, prácticas y cursos cortos</h3>
     <p class="ayuda">Solo enlaces a convocatorias y servicios oficiales vigentes: aquí no hay bolsa de trabajo propia ni ofertas inventadas.</p>
     <ul id="empleo" class="cards"></ul>
 
+  </section>
+
+  <section class="panel" data-modulo="faq" aria-label="Preguntas frecuentes verificadas" hidden>
     <h3>Preguntas frecuentes verificadas</h3>
     <ul id="faq" class="cards"></ul>
 
+  </section>
+
+  <section class="panel" data-modulo="resenas" aria-label="Reseñas locales" hidden>
     <h3>Reseñas de estudiantes (solo en tu navegador)</h3>
     <p class="aviso"><strong>Honestidad ante todo:</strong> en una web estática no hay foro en vivo. Tu reseña se guarda <strong>solo en este navegador</strong>, como borrador pendiente de moderación humana, y <strong>no se publica ni se envía a ningún servidor</strong>. Puedes exportarla en JSON para entregarla a revisión si algún día existe un canal moderado.</p>
     <form id="form-resena">
@@ -338,7 +386,7 @@
     <p><button type="button" id="btn-exportar-resenas" class="secundario-btn">Exportar mis borradores (JSON)</button></p>
   </section>
 
-  <section class="panel" id="fuentes-oficiales" aria-labelledby="titulo-fuentes">
+  <section class="panel" id="fuentes-oficiales" data-modulo="fuentes" aria-labelledby="titulo-fuentes" hidden>
     <h2 id="titulo-fuentes">Empieza por la fuente madre oficial</h2>
     <p>Si tu trámite no aparece aquí, estas son las puertas oficiales que agregan todo:</p>
     <p><a class="btn-oficial" href="https://bogota.gov.co/servicios" target="_blank" rel="noopener">Portal Bogotá — Servicios (distrito)</a>
@@ -362,6 +410,7 @@
 <script src="js/estudiantes-core.js"></script>
 <script src="js/resenas-core.js"></script>
 <script src="js/estudiantes.js"></script>
+<script src="js/modulos.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

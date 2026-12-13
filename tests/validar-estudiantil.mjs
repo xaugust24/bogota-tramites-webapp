@@ -139,9 +139,25 @@ ok(/Notification\.requestPermission/.test(fuenteApp) && fuenteApp.includes(":avi
 ok(fuenteApp.includes("bogota-webapp:resenas-borradores") && fuenteApp.includes("ResenasCore.crearBorrador"), "fichas de tramites: resena local solo en el navegador (misma clave compartida)");
 ok(fuenteApp.includes("institucionId: ficha.id"), "resena de tramite se guarda asociada a la entidad de su ficha");
 const htmlNav = readFileSync(join(root, "index.html"), "utf8");
-for (const destino of ["buscador", "datos-abiertos", "estudiantes", "fuentes-oficiales"]) {
-  ok(htmlNav.includes(`href="#${destino}"`) && htmlNav.includes(`id="${destino}"`), `acceso rapido visible a #${destino} con destino existente`);
+for (const destino of ["inicio", "datos", "directorio", "fuentes"]) {
+  ok(htmlNav.includes(`href="#/seccion/${destino}"`), `acceso rapido visible a #/seccion/${destino} (sidebar)`);
 }
+for (const idSeccion of ["buscador", "datos-abiertos", "estudiantes", "fuentes-oficiales"]) {
+  ok(htmlNav.includes(`id="${idSeccion}"`), `seccion con id="${idSeccion}" existente`);
+}
+
+// --- Modulos con sidebar: cada destino tiene boton + seccion; solo "inicio" visible al cargar ---
+const htmlModulos = readFileSync(join(root, "index.html"), "utf8");
+const MODULOS = ["inicio", "datos", "directorio", "programas", "becas", "calendario", "espacios", "empleo", "faq", "resenas", "fuentes"];
+for (const m of MODULOS) {
+  const veces = (htmlModulos.match(new RegExp(`data-modulo="${m}"`, "g")) || []).length;
+  ok(veces >= 2, `sidebar: modulo ${m} con boton y seccion (data-modulo x${veces})`);
+}
+const seccionesOcultas = (htmlModulos.match(/<section[^>]*data-modulo="[^"]+"[^>]*hidden>/g) || []).length;
+ok(seccionesOcultas === MODULOS.length - 1, `al cargar solo "inicio" es visible (${seccionesOcultas} secciones ocultas de ${MODULOS.length - 1})`);
+const jsModulos = readFileSync(join(root, "js", "modulos.js"), "utf8");
+ok(jsModulos.includes('aria-current') && jsModulos.includes("#/seccion/"), "modulos.js marca aria-current y usa hash #/seccion/<modulo>");
+ok((htmlModulos.match(/class="modulo-link"/g) || []).length === MODULOS.length, "sidebar con un boton por modulo");
 
 // --- Diseno Frutiger Aero: sprite propio completo, sin recursos externos en CSS ---
 const sprite = readFileSync(join(root, "icons", "categorias.svg"), "utf8");

@@ -20,6 +20,8 @@ Webapp **estática** (HTML/CSS/JS vanilla, sin build ni dependencias externas) q
 
 Apariencia **Frutiger Aero / Windows Vista** propia, sin librerías: fondo aurora solo con degradados CSS (sin imágenes), paneles glass con `backdrop-filter` y fallback sólido, botones y tarjetas tipo burbuja con brillo superior y degradado por categoría, y un **sprite SVG propio y colorido** (`icons/categorias.svg`, también inline en `index.html`): salud, SISBEN/escudo, educación, integración, autobús, recibo, casa, hoja, pin, medalla, calendario, maletín, bocadillo, portal, bandera, lupa e info — sin FontAwesome, sin emojis, sin webfonts (pila del sistema). Captura local de la página en [`docs/captura-inicio.jpg`](docs/captura-inicio.jpg) (Edge headless a 500 px; ver `INFORME.md` §9).
 
+**Navegación por módulos con sidebar:** nada de scroll infinito. En escritorio hay un sidebar fijo a la izquierda (en celular se vuelve una barra superior deslizable) con 11 módulos — Buscar trámites, Datos abiertos, los 8 del área estudiantil (Directorio, Programas, Becas, Calendario, Espacios, Empleo, FAQ, Reseñas) y Fuentes oficiales — cada uno en su panel, visible de uno en uno, con `aria-current`, hash `#/seccion/<módulo>` compartible y foco al título al cambiar.
+
 ## Correr en local
 
 Cualquier servidor estático sirve, por ejemplo:
