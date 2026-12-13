@@ -128,6 +128,16 @@ visto.roto = false;
   ok(r.estado === 200 && /<html/i.test(r.cuerpo), "la portada se sigue sirviendo normalmente");
 }
 {
+  /* El texto se revalida siempre: una version nueva llega a quien ya tenia la app abierta. */
+  const r = await new Promise((resolve, reject) => {
+    http.get("http://127.0.0.1:" + puertoProxy + "/js/app.js", (res) => {
+      res.resume();
+      res.on("end", () => resolve({ estado: res.statusCode, cache: res.headers["cache-control"] }));
+    }).on("error", reject);
+  });
+  ok(r.estado === 200 && /no-cache/.test(r.cache || ""), "js y css se sirven con no-cache (nunca quedan viejos en el navegador)");
+}
+{
   const fuente = readFileSync(join(root, "server.js"), "utf8");
   ok(fuente.includes("process.env.SIMSIMI_API_KEY"), "el proxy lee la clave SOLO de process.env");
   ok(!/QISk0QO4k5OVsLKheQarQ8uYhty08rQcvRc/.test(fuente), "ninguna clave real escrita en el codigo");

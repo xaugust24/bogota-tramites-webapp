@@ -186,11 +186,14 @@ const server = http.createServer((req, res) => {
       return res.end('No encontrado');
     }
     const tipo = TIPOS[path.extname(destino).toLowerCase()] || 'application/octet-stream';
-    const sinCache = destino === path.join(ROOT, 'sw.js') || destino === path.join(ROOT, 'index.html');
+    /* Texto (html, css, js, json, md, manifest, sw): siempre se revalida, para que una
+       version nueva de la app llegue a quien ya la tenia abierta o instalada.
+       Solo los binarios (iconos e imagenes) se cachean fuerte: no cambian entre versiones. */
+    const cacheableFuerte = /\.(png|svg|jpe?g|webp|ico)$/i.test(destino);
     res.writeHead(200, {
       'Content-Type': tipo,
       'Content-Length': st.size,
-      'Cache-Control': sinCache ? 'no-cache' : 'public, max-age=3600'
+      'Cache-Control': cacheableFuerte ? 'public, max-age=3600' : 'no-cache'
     });
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(destino).pipe(res);
