@@ -37,6 +37,13 @@
     return a;
   }
 
+  /* Icono decorativo por categoria (sprite propio): solo clases/visual, sin tocar datos ni logica. */
+  function anteponerIcono(li, clave) {
+    if (typeof window === "undefined" || !window.IconosBogota) return;
+    li.className += " " + IconosBogota.claseCategoria(clave);
+    li.insertBefore(IconosBogota.chip(clave), li.firstChild);
+  }
+
   function notaVerificacion(entrada) {
     if (!entrada.verificationNote) return null;
     return el("small", "nota", "Nota de verificación: " + entrada.verificationNote);
@@ -134,6 +141,7 @@
     $("directorio-contador").textContent = lista.length + " institución(es). Marca 2 a 4 para compararlas; lo que no conste en la fuente se mostrará «" + EstudiantesCore.SIN_DATO + "», nunca estimado.";
     lista.forEach(function (inst) {
       var li = el("li", "card");
+      anteponerIcono(li, inst.tipo + " " + inst.nombre);
       li.appendChild(el("h3", null, inst.nombre));
       li.appendChild(el("p", "entidad", inst.tipo));
       li.appendChild(el("p", null, inst.resumen));
@@ -232,6 +240,7 @@
       : "Todos los programas registrados. Puntajes y fechas solo aparecen si la fuente oficial los publica.";
     visibles.forEach(function (prog) {
       var li = el("li", "card");
+      anteponerIcono(li, prog.titulo + " " + prog.institucion);
       li.appendChild(el("h3", null, prog.titulo));
       li.appendChild(el("p", "entidad", prog.institucion));
       li.appendChild(el("p", null, prog.resumen));
@@ -323,6 +332,7 @@
     ul.innerHTML = "";
     docEstudiantes.becas.forEach(function (beca) {
       var li = el("li", "card");
+      anteponerIcono(li, "Becas y apoyos");
       li.appendChild(el("h3", null, beca.titulo));
       li.appendChild(el("p", "entidad", beca.entidad));
       li.appendChild(el("p", null, beca.resumen));
@@ -368,6 +378,7 @@
   /* ---------------- Calendario, eventos, espacios, empleo, FAQ ---------------- */
   function tarjetaSimple(e, campos) {
     var li = el("li", "card");
+    anteponerIcono(li, (e.entidad || "") + " " + (e.titulo || ""));
     li.appendChild(el("h3", null, e.titulo || e.pregunta));
     if (e.entidad) li.appendChild(el("p", "entidad", e.entidad));
     if (e.resumen) li.appendChild(el("p", null, e.resumen));
@@ -384,6 +395,7 @@
     ul.innerHTML = "";
     EstudiantesCore.ordenarCalendario(docEstudiantes.calendario).forEach(function (c) {
       var li = el("li", "card");
+      anteponerIcono(li, "Calendario");
       li.appendChild(el("h3", null, c.titulo));
       li.appendChild(el("p", "entidad", c.entidad));
       li.appendChild(el("p", "meta-detalle",
@@ -398,6 +410,7 @@
       ulE.innerHTML = "";
       docEstudiantes.eventos.forEach(function (ev) {
         var li = el("li", "card");
+        anteponerIcono(li, "Calendario eventos");
         li.appendChild(el("h3", null, ev.titulo));
         li.appendChild(el("p", "entidad", ev.entidad));
         li.appendChild(el("p", null, ev.resumen));
@@ -428,6 +441,7 @@
       ulF.innerHTML = "";
       docEstudiantes.faq.forEach(function (f) {
         var li = el("li", "card");
+        anteponerIcono(li, "Comunidad preguntas");
         var det = el("details");
         det.appendChild(el("summary", null, f.pregunta));
         det.appendChild(el("p", null, f.respuesta));

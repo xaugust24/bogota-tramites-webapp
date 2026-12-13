@@ -7,6 +7,7 @@ import { dirname, join } from "node:path";
 import core from "../js/estudiantes-core.js";
 import resenas from "../js/resenas-core.js";
 import buscarCore from "../js/search-core.js";
+import iconos from "../js/iconos.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const doc = JSON.parse(readFileSync(join(root, "data", "estudiantes.json"), "utf8"));
@@ -131,6 +132,31 @@ ok(!/fetch\s*\(|XMLHttpRequest/.test(fuenteResenas), "resenas-core no tiene red 
 const fuenteUI = readFileSync(join(root, "js", "estudiantes.js"), "utf8");
 ok(fuenteUI.includes("bogota-webapp:resenas-borradores"), "UI guarda resenas en localStorage");
 ok(/Notification\.requestPermission/.test(fuenteUI) && fuenteUI.includes("recordatorio-beca"), "becas: recordatorio local + Notification API con permiso (sin push)");
+
+// --- Diseno Frutiger Aero: sprite propio completo, sin recursos externos en CSS ---
+const sprite = readFileSync(join(root, "icons", "categorias.svg"), "utf8");
+const idsSprite = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]);
+const esperados = {
+  "Salud": "i-salud", "Planeación y SISBEN": "i-escudo", "Educación": "i-gorro",
+  "Integración Social": "i-integracion", "Movilidad": "i-autobus", "Hacienda": "i-recibo",
+  "Vivienda y Hábitat": "i-casa", "Ambiente": "i-hoja", "Catastro y mapas": "i-pin",
+  "Becas y apoyos": "i-medalla", "Empleo y práctica": "i-maletin", "Estudiantes": "i-libro",
+  "Puerta oficial": "i-portal", "Nacional": "i-bandera", "Calendario": "i-calendario",
+  "Comunidad": "i-bocadillo",
+};
+for (const [categoria, simbolo] of Object.entries(esperados)) {
+  ok(iconos.iconoPara(categoria) === simbolo, `icono ${categoria} -> ${simbolo}`);
+  ok(idsSprite.includes(simbolo), `sprite contiene <symbol id="${simbolo}">`);
+}
+ok(idsSprite.length >= 15, `sprite con ${idsSprite.length} simbolos propios (>= 15)`);
+ok(!/fontawesome|font-awesome/i.test(sprite), "sprite sin FontAwesome");
+const indexHtml = readFileSync(join(root, "index.html"), "utf8");
+const idsInline = [...indexHtml.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]);
+ok(JSON.stringify([...idsInline].sort()) === JSON.stringify([...idsSprite].sort()), "sprite inline en index.html == icons/categorias.svg");
+const css = readFileSync(join(root, "css", "styles.css"), "utf8");
+ok(!/https?:\/\//.test(css) && !/@import/.test(css) && !/url\s*\(/.test(css), "CSS sin recursos externos (sin http, @import, url() ni webfonts)");
+ok(/backdrop-filter/.test(css) && /prefers-reduced-motion/.test(css), "CSS glass con backdrop-filter y prefers-reduced-motion");
+ok(iconos.claseCategoria("Planeación y SISBEN") === "cat-planeacion-y-sisben", "claseCategoria normaliza tildes para el degradado por categoria");
 
 console.log(fallos === 0 ? "\nTODO PASS (estudiantil)" : `\n${fallos} FALLOS`);
 process.exit(fallos === 0 ? 0 : 1);

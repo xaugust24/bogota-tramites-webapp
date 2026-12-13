@@ -44,13 +44,17 @@
   }
 
   function tarjeta(ficha) {
-    var li = el("li", "card");
+    var tieneIconos = typeof window !== "undefined" && window.IconosBogota;
+    var li = el("li", "card" + (tieneIconos ? " " + IconosBogota.claseCategoria(ficha.category) : ""));
     var h = el("h3");
     var a = el("a");
     a.href = "#/tramite/" + encodeURIComponent(ficha.id);
     a.textContent = ficha.title;
     h.appendChild(a);
-    li.appendChild(h);
+    var head = el("div", "card-head");
+    if (tieneIconos) head.appendChild(IconosBogota.chip(ficha.category));
+    head.appendChild(h);
+    li.appendChild(head);
     li.appendChild(el("p", "entidad", ficha.entity));
     li.appendChild(badge(ficha));
     li.appendChild(el("p", "resumen", ficha.summary));
@@ -104,10 +108,20 @@
   function mostrarDetalle(ficha) {
     var art = $("detalle");
     art.innerHTML = "";
+    var tieneIconos = typeof window !== "undefined" && window.IconosBogota;
+    art.className = tieneIconos ? IconosBogota.claseCategoria(ficha.category) : "";
 
-    art.appendChild(el("p", "entidad", ficha.entity));
-    var h = el("h2", null, ficha.title);
-    art.appendChild(h);
+    var bloqueTitulo = el("div");
+    bloqueTitulo.appendChild(el("p", "entidad", ficha.entity));
+    bloqueTitulo.appendChild(el("h2", null, ficha.title));
+    if (tieneIconos) {
+      var head = el("div", "detalle-head");
+      head.appendChild(IconosBogota.chip(ficha.category));
+      head.appendChild(bloqueTitulo);
+      art.appendChild(head);
+    } else {
+      art.appendChild(bloqueTitulo);
+    }
     art.appendChild(badge(ficha));
     art.appendChild(el("p", null, ficha.summary));
     art.appendChild(el("p", "meta-detalle",

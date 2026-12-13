@@ -16,6 +16,10 @@ Webapp **estática** (HTML/CSS/JS vanilla, sin build ni dependencias externas) q
 
 > Regla del área estudiantil: costo, puntaje, duración y fechas aparecen **solo** si la fuente oficial los publica (modelo `{valor, fuenteUrl}` o `null`). Lo que no consta se muestra como «Sin dato en la fuente».
 
+## Diseño
+
+Apariencia **Frutiger Aero / Windows Vista** propia, sin librerías: fondo aurora solo con degradados CSS (sin imágenes), paneles glass con `backdrop-filter` y fallback sólido, botones y tarjetas tipo burbuja con brillo superior y degradado por categoría, y un **sprite SVG propio y colorido** (`icons/categorias.svg`, también inline en `index.html`): salud, SISBEN/escudo, educación, integración, autobús, recibo, casa, hoja, pin, medalla, calendario, maletín, bocadillo, portal, bandera, lupa e info — sin FontAwesome, sin emojis, sin webfonts (pila del sistema). Captura local de la página en [`docs/captura-inicio.jpg`](docs/captura-inicio.jpg) (Edge headless a 500 px; ver `INFORME.md` §9).
+
 ## Correr en local
 
 Cualquier servidor estático sirve, por ejemplo:
@@ -57,6 +61,9 @@ data/datos-abiertos-snapshot.json  respaldo CKAN del 2026-12-12
 js/estudiantes-core.js     comparador honesto + conversión a fichas buscables (puro, sin red)
 js/resenas-core.js         reseñas: solo borradores locales, sin red
 js/estudiantes.js          UI del área estudiantil (directorio, becas, calendario, reseñas locales)
+js/iconos.js               resuelve el icono por categoría desde el sprite propio
+icons/categorias.svg       sprite Frutiger Aero (18 símbolos con degradado y gloss, sin librerías)
+docs/captura-inicio.jpg    captura local de la página (evidencia de diseño)
 manifest.webmanifest  sw.js  icons/
 tests/validar.mjs          registro base: dominios, fechas, checklists, buscador
 tests/validar-estudiantil.mjs  ningún número sin fuente; comparador con vacíos; reseña no remota

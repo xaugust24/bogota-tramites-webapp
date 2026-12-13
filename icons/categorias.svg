@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Iconos por categoria - Bogota en una webapp">
+  <!-- Sprite propio estilo Frutiger Aero: degradado por icono + brillo gloss. Sin librerias ni assets externos.
+       Uso en la pagina: <svg class="icono-cat" aria-hidden="true"><use href="#i-salud"/></svg> -->
+  <defs>
+    <linearGradient id="g-salud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3ea"/><stop offset=".52" stop-color="#ff8fab"/><stop offset="1" stop-color="#e84f74"/>
+    </linearGradient>
+    <linearGradient id="g-escudo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/><stop offset=".52" stop-color="#93b8f2"/><stop offset="1" stop-color="#5b84dd"/>
+    </linearGradient>
+    <linearGradient id="g-gorro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9b8"/><stop offset=".52" stop-color="#ffc95e"/><stop offset="1" stop-color="#f49b2d"/>
+    </linearGradient>
+    <linearGradient id="g-integracion" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3cf"/><stop offset=".52" stop-color="#ffa26b"/><stop offset="1" stop-color="#f97b3f"/>
+    </linearGradient>
+    <linearGradient id="g-autobus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9f7e6"/><stop offset=".52" stop-color="#79dd9f"/><stop offset="1" stop-color="#37b96e"/>
+    </linearGradient>
+    <linearGradient id="g-recibo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eefbd9"/><stop offset=".52" stop-color="#bfe37f"/><stop offset="1" stop-color="#8fca46"/>
+    </linearGradient>
+    <linearGradient id="g-casa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe1f1"/><stop offset=".52" stop-color="#f7a8cf"/><stop offset="1" stop-color="#ec6fae"/>
+    </linearGradient>
+    <linearGradient id="g-hoja" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcf8e3"/><stop offset=".52" stop-color="#8fe6a8"/><stop offset="1" stop-color="#3fc26e"/>
+    </linearGradient>
+    <linearGradient id="g-pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6f2ff"/><stop offset=".52" stop-color="#7fd4fc"/><stop offset="1" stop-color="#2fa8dd"/>
+    </linearGradient>
+    <linearGradient id="g-medalla" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3bf"/><stop offset=".52" stop-color="#ffd94d"/><stop offset="1" stop-color="#f0ad00"/>
+    </linearGradient>
+    <linearGradient id="g-calendario" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dceeff"/><stop offset=".52" stop-color="#93c4f7"/><stop offset="1" stop-color="#4a90d9"/>
+    </linearGradient>
+    <linearGradient id="g-maletin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2e7ff"/><stop offset=".52" stop-color="#a8b6f2"/><stop offset="1" stop-color="#7286dd"/>
+    </linearGradient>
+    <linearGradient id="g-bocadillo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe8d6"/><stop offset=".52" stop-color="#ffb27d"/><stop offset="1" stop-color="#fb8a3d"/>
+    </linearGradient>
+    <linearGradient id="g-portal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3ecff"/><stop offset=".52" stop-color="#aebfff"/><stop offset="1" stop-color="#7d9bf0"/>
+    </linearGradient>
+    <linearGradient id="g-bandera" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3e3"/><stop offset=".52" stop-color="#ff9d9d"/><stop offset="1" stop-color="#ef5350"/>
+    </linearGradient>
+    <linearGradient id="g-cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6f2ff"/><stop offset=".52" stop-color="#70c7f2"/><stop offset="1" stop-color="#2b93d6"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="i-salud" viewBox="0 0 64 64">
+    <path d="M32 55C15 41 8 29 8 20a10 10 0 0 1 24-4 10 10 0 0 1 24 4c0 9-7 21-24 35z" fill="url(#g-salud)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <rect x="29" y="19" width="6" height="17" rx="2" fill="#fff"/>
+    <rect x="23.5" y="24.5" width="17" height="6" rx="2" fill="#fff"/>
+    <ellipse cx="22" cy="17" rx="11" ry="5" fill="#fff" opacity=".45" transform="rotate(-18 22 17)"/>
+  </symbol>
+
+  <symbol id="i-escudo" viewBox="0 0 64 64">
+    <path d="M32 6l18 6v18c0 14-8 22-18 28C22 52 14 44 14 30V12z" fill="url(#g-escudo)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M23 32l6 6 13-14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="24" cy="15" rx="10" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-18 24 15)"/>
+  </symbol>
+
+  <symbol id="i-gorro" viewBox="0 0 64 64">
+    <polygon points="32,13 59,26 32,39 5,26" fill="url(#g-gorro)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M19 32v13c0 5 26 5 26 0V32l-13 7z" fill="url(#g-gorro)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M54 26v15" stroke="#b9770e" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="54" cy="45" r="3.5" fill="#f49b2d" stroke="#23455e" stroke-width="1.6"/>
+    <ellipse cx="24" cy="21" rx="11" ry="4.5" fill="#fff" opacity=".5" transform="rotate(-12 24 21)"/>
+  </symbol>
+
+  <symbol id="i-libro" viewBox="0 0 64 64">
+    <path d="M32 14c-5-4-11-5-18-4v40c7-1 13 0 18 4 5-4 11-5 18-4V10c-7-1-13 0-18 4z" fill="url(#g-gorro)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M32 14v40" stroke="#23455e" stroke-width="2.2"/>
+    <path d="M19 21c3-.4 6-.2 9 1M19 29c3-.4 6-.2 9 1M36 22c3-1.2 6-1.4 9-1M36 30c3-1.2 6-1.4 9-1" stroke="#8a5a00" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="22" cy="16" rx="9" ry="4" fill="#fff" opacity=".45" transform="rotate(-14 22 16)"/>
+  </symbol>
+
+  <symbol id="i-integracion" viewBox="0 0 64 64">
+    <path d="M32 8L57 29h-8v25H15V29H7z" fill="url(#g-integracion)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M32 49c-7-5-10-8.6-10-12a5.4 5.4 0 0 1 10-2.2A5.4 5.4 0 0 1 42 37c0 3.4-3 7-10 12z" fill="#fff"/>
+    <ellipse cx="25" cy="18" rx="10" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-20 25 18)"/>
+  </symbol>
+
+  <symbol id="i-autobus" viewBox="0 0 64 64">
+    <rect x="9" y="13" width="46" height="32" rx="9" fill="url(#g-autobus)" stroke="#23455e" stroke-width="2.4"/>
+    <rect x="16" y="20" width="32" height="12" rx="4" fill="#eafcff"/>
+    <path d="M9 38h46" stroke="#23455e" stroke-width="2.2"/>
+    <circle cx="20" cy="48" r="6" fill="#17324a"/><circle cx="20" cy="48" r="2.4" fill="#fff"/>
+    <circle cx="44" cy="48" r="6" fill="#17324a"/><circle cx="44" cy="48" r="2.4" fill="#fff"/>
+    <circle cx="16" cy="41" r="2.6" fill="#fff"/><circle cx="48" cy="41" r="2.6" fill="#fff"/>
+    <ellipse cx="24" cy="17" rx="12" ry="4" fill="#fff" opacity=".5" transform="rotate(-10 24 17)"/>
+  </symbol>
+
+  <symbol id="i-recibo" viewBox="0 0 64 64">
+    <path d="M17 7h27v43l-4.5-3.6L35 50l-4.5-3.6L26 50l-4.5-3.6L17 50z" fill="url(#g-recibo)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M24 17h13M24 25h13M24 33h9" stroke="#3f6016" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="45" cy="43" r="11" fill="url(#g-medalla)" stroke="#23455e" stroke-width="2.2"/>
+    <text x="45" y="48" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#7a5200" text-anchor="middle">$</text>
+    <ellipse cx="25" cy="12" rx="9" ry="4" fill="#fff" opacity=".5" transform="rotate(-12 25 12)"/>
+  </symbol>
+
+  <symbol id="i-casa" viewBox="0 0 64 64">
+    <path d="M32 8L57 29h-8v25H15V29H7z" fill="url(#g-casa)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <rect x="27" y="36" width="10" height="18" rx="4" fill="#fff"/>
+    <circle cx="45" cy="20" r="5" fill="#fff" opacity=".85"/>
+    <ellipse cx="25" cy="17" rx="10" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-20 25 17)"/>
+  </symbol>
+
+  <symbol id="i-hoja" viewBox="0 0 64 64">
+    <path d="M13 51C13 25 29 10 54 10c0 25-15 41-41 41z" fill="url(#g-hoja)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M16 48C25 37 35 27 48 16" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M26 38c4 1 7 0 10-3M35 29c4 1 7 0 10-3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+    <ellipse cx="26" cy="20" rx="10" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-24 26 20)"/>
+  </symbol>
+
+  <symbol id="i-pin" viewBox="0 0 64 64">
+    <path d="M32 58S12 37 12 24a20 20 0 1 1 40 0c0 13-20 34-20 34z" fill="url(#g-pin)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="32" cy="24" r="8.5" fill="#fff"/>
+    <ellipse cx="23" cy="17" rx="9" ry="4" fill="#fff" opacity=".5" transform="rotate(-20 23 17)"/>
+  </symbol>
+
+  <symbol id="i-medalla" viewBox="0 0 64 64">
+    <path d="M24 34l-6 20 10-5 6 9 1-17z" fill="#e84f74" stroke="#23455e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M40 34l6 20-10-5-6 9-1-17z" fill="#5b84dd" stroke="#23455e" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="32" cy="25" r="16" fill="url(#g-medalla)" stroke="#23455e" stroke-width="2.4"/>
+    <path d="M32 15l3 6.4 7 1-5 4.9 1.2 7L32 31l-6.2 3.3L27 27.3l-5-4.9 7-1z" fill="#fff"/>
+    <ellipse cx="25" cy="16" rx="8" ry="3.6" fill="#fff" opacity=".55" transform="rotate(-18 25 16)"/>
+  </symbol>
+
+  <symbol id="i-calendario" viewBox="0 0 64 64">
+    <rect x="10" y="14" width="44" height="40" rx="9" fill="url(#g-calendario)" stroke="#23455e" stroke-width="2.4"/>
+    <path d="M10 23a9 9 0 0 1 9-9h26a9 9 0 0 1 9 9v3H10z" fill="#fff" opacity=".55"/>
+    <path d="M21 9v10M43 9v10" stroke="#23455e" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="22" cy="35" r="3" fill="#fff"/><circle cx="32" cy="35" r="3" fill="#fff"/><circle cx="42" cy="35" r="3" fill="#fff"/>
+    <circle cx="22" cy="45" r="3" fill="#fff"/><circle cx="32" cy="45" r="3" fill="#e84f74"/><circle cx="42" cy="45" r="3" fill="#fff"/>
+    <ellipse cx="23" cy="19" rx="11" ry="4" fill="#fff" opacity=".5"/>
+  </symbol>
+
+  <symbol id="i-maletin" viewBox="0 0 64 64">
+    <path d="M24 22v-5a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v5" fill="none" stroke="#23455e" stroke-width="4" stroke-linecap="round"/>
+    <rect x="8" y="22" width="48" height="31" rx="9" fill="url(#g-maletin)" stroke="#23455e" stroke-width="2.4"/>
+    <path d="M8 35h48" stroke="#fff" stroke-width="5" opacity=".55"/>
+    <rect x="27" y="31" width="10" height="9" rx="3" fill="#fff" stroke="#23455e" stroke-width="2"/>
+    <ellipse cx="23" cy="28" rx="11" ry="4.2" fill="#fff" opacity=".5" transform="rotate(-10 23 28)"/>
+  </symbol>
+
+  <symbol id="i-bocadillo" viewBox="0 0 64 64">
+    <path d="M8 22a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10H24l-8 10v-10a10 10 0 0 1-8-10z" fill="url(#g-bocadillo)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="23" cy="29" r="3.2" fill="#fff"/><circle cx="32" cy="29" r="3.2" fill="#fff"/><circle cx="41" cy="29" r="3.2" fill="#fff"/>
+    <ellipse cx="24" cy="17" rx="11" ry="4.2" fill="#fff" opacity=".5" transform="rotate(-12 24 17)"/>
+  </symbol>
+
+  <symbol id="i-portal" viewBox="0 0 64 64">
+    <path d="M32 7L58 20H6z" fill="url(#g-portal)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <rect x="13" y="24" width="38" height="26" fill="url(#g-portal)" stroke="#23455e" stroke-width="2.4"/>
+    <path d="M21 28v18M32 28v18M43 28v18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <rect x="9" y="51" width="46" height="6" rx="3" fill="url(#g-portal)" stroke="#23455e" stroke-width="2.2"/>
+    <ellipse cx="24" cy="14" rx="10" ry="4" fill="#fff" opacity=".5" transform="rotate(-14 24 14)"/>
+  </symbol>
+
+  <symbol id="i-bandera" viewBox="0 0 64 64">
+    <path d="M18 8v48" stroke="#23455e" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M18 10h32l-9 10 9 10H18z" fill="url(#g-bandera)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="27" cy="15" rx="9" ry="3.8" fill="#fff" opacity=".5" transform="rotate(-12 27 15)"/>
+  </symbol>
+
+  <symbol id="i-buscar" viewBox="0 0 64 64">
+    <circle cx="28" cy="28" r="16" fill="url(#g-cielo)" opacity=".65" stroke="#2277b3" stroke-width="5"/>
+    <path d="M40 40l13 13" stroke="#2277b3" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="22" cy="21" rx="8" ry="3.6" fill="#fff" opacity=".65" transform="rotate(-24 22 21)"/>
+  </symbol>
+
+  <symbol id="i-info" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="24" fill="url(#g-cielo)" stroke="#23455e" stroke-width="2.4"/>
+    <circle cx="32" cy="21" r="3.6" fill="#fff"/>
+    <rect x="28.8" y="28" width="6.4" height="15" rx="3.2" fill="#fff"/>
+    <ellipse cx="24" cy="16" rx="10" ry="4.4" fill="#fff" opacity=".5" transform="rotate(-20 24 16)"/>
+  </symbol>
+</svg>
