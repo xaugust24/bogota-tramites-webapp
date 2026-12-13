@@ -55,4 +55,6 @@ INFORME.md                 problema, mapa de fuentes, límites y pendientes
 
 El repo sirve tal cual en GitHub Pages desde la raíz de la rama `main` (sin build) y en cualquier hosting estático (incluido Think4Ever/Hack4thon 2.0).
 
+**GitHub Pages activo:** https://xaugust24.github.io/bogota-tramites-webapp/ (verificado con HTTP 200 el 2026-12-12, incluido manifiesto, service worker y datos).
+
 Lee `INFORME.md` antes de reutilizar: incluye el mapa entidad → fuente verificada, los bloqueos exactos encontrados y los pendientes honestos.
