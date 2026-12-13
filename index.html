@@ -202,6 +202,21 @@
     <path d="M10 44h44v8a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z" fill="url(#g-cielo)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
     <ellipse cx="24" cy="49" rx="10" ry="3.6" fill="#fff" opacity=".5"/>
   </symbol>
+  <symbol id="i-sol" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="13" fill="url(#g-gorro)" stroke="#c99327" stroke-width="2.4"/>
+    <ellipse cx="27" cy="27" rx="6" ry="2.8" fill="#fff" opacity=".55" transform="rotate(-20 27 27)"/>
+    <g stroke="#f0a92d" stroke-width="4" stroke-linecap="round">
+      <path d="M32 6v7"/><path d="M32 51v7"/><path d="M6 32h7"/><path d="M51 32h7"/>
+      <path d="M13.6 13.6l5 5"/><path d="M45.4 45.4l5 5"/><path d="M50.4 13.6l-5 5"/><path d="M18.6 45.4l-5 5"/>
+    </g>
+  </symbol>
+  <symbol id="i-luna" viewBox="0 0 64 64">
+    <path d="M40 8a24 24 0 1 0 16 40A26 26 0 0 1 40 8z" fill="url(#g-cielo)" stroke="#23455e" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M40 8a24 24 0 0 0 0 48 20 20 0 0 1 0-48z" fill="#fff" opacity=".28"/>
+    <circle cx="20" cy="14" r="2.2" fill="#fff" opacity=".8"/>
+    <circle cx="12" cy="26" r="1.6" fill="#fff" opacity=".7"/>
+    <circle cx="24" cy="10" r="1.3" fill="#fff" opacity=".6"/>
+  </symbol>
 </svg>
 <a class="skip" href="#buscador">Ir al buscador</a>
 
@@ -275,12 +290,6 @@
         <p class="aviso chat-desc">Un asistente conversacional Offline, Preguntale y te respondera, cero esperas, cero consumo de datos y cero IA. Te acompaña al instante, incluso sin internet ni descargas pesadas, con la tranquilidad de que nadie te espía ni guarda lo que escribes.</p>
       </div>
     </header>
-    <div class="chat-pers chat-online">
-      <span class="control-label">Modo en línea:</span>
-      <button type="button" id="btn-modo-online" class="secundario-btn" aria-pressed="false">Apagado (100% offline)</button>
-      <p id="aviso-modo-online" class="ayuda" hidden><strong>En línea:</strong> tus mensajes de chat conversacional saldrán a un proveedor externo; apágalo para volver a 100% offline. Crisis, rutas TransMilenio, trámites, conteos y fichas nunca salen del navegador.</p>
-      <p id="nota-modo-online" class="ayuda" hidden>En esta copia estática (GitHub Pages) no se incluye el proxy del modo en línea: queda desactivado por diseño y el chat sigue 100% local.</p>
-    </div>
     <div id="chat-log" class="chat-log" aria-live="polite" aria-label="Conversación con el bot"></div>
     <form id="form-chat">
       <label for="chat-texto">Tu mensaje</label>
@@ -289,6 +298,12 @@
         <button type="submit" id="btn-enviar">Enviar</button>
       </div>
     </form>
+    <div class="chat-pers chat-online">
+      <span class="control-label">Modo en línea:</span>
+      <button type="button" id="btn-modo-online" class="secundario-btn" aria-pressed="false">Apagado (100% offline)</button>
+      <p id="aviso-modo-online" class="ayuda" hidden><strong>En línea:</strong> tus mensajes de chat conversacional saldrán a un proveedor externo; apágalo para volver a 100% offline. Crisis, rutas TransMilenio, trámites, conteos y fichas nunca salen del navegador.</p>
+      <p id="nota-modo-online" class="ayuda" hidden>En esta copia estática (GitHub Pages) no se incluye el proxy del modo en línea: queda desactivado por diseño y el chat sigue 100% local.</p>
+    </div>
     <p id="chat-estado" class="ayuda" role="status"></p>
     <p class="categorias">
       <button type="button" id="btn-limpiar-chat" class="secundario-btn">Limpiar conversación</button>
