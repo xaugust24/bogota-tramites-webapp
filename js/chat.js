@@ -26,8 +26,15 @@
     try { localStorage.setItem(clave, JSON.stringify(valor)); } catch (e) { /* sin espacio */ }
   }
 
-  var sesion = leerJson(CLAVE_SESION, { historial: [], estado: { nombre: null, personalidad: "simsimi", ultimos: {} } });
-  if (!sesion.estado) sesion.estado = { nombre: null, personalidad: "simsimi", ultimos: {} };
+  var sesion = leerJson(CLAVE_SESION, { historial: [], estado: { nombre: null, personalidad: "amigo", ultimos: {} } });
+  if (!sesion.estado) sesion.estado = { nombre: null, personalidad: "amigo", ultimos: {} };
+  /* Migracion de sesiones guardadas con nombres anteriores de personalidad. */
+  if (sesion.estado.personalidad !== "terapeuta") sesion.estado.personalidad = "amigo";
+  var datosTM = null;
+  fetch("data/transmilenio.json")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { datosTM = d; })
+    .catch(function () { datosTM = null; });
   if (!Array.isArray(sesion.historial)) sesion.historial = [];
   var ensenadas = leerJson(CLAVE_ENSENADAS, []);
   if (!Array.isArray(ensenadas)) ensenadas = [];
@@ -56,6 +63,13 @@
       var a = el("a", "btn-oficial", turno.accion.etiqueta || "Abrir la ficha");
       a.href = "#/tramite/" + encodeURIComponent(turno.accion.ficha);
       burbujaEl.appendChild(a);
+    }
+    if (turno.accion && turno.accion.tipo === "externo") {
+      var a3 = el("a", "btn-oficial", turno.accion.etiqueta || "Abrir la fuente oficial");
+      a3.href = turno.accion.url;
+      a3.target = "_blank";
+      a3.rel = "noopener";
+      burbujaEl.appendChild(a3);
     }
     if (turno.accion && turno.accion.tipo === "modulo") {
       var a2 = el("a", "btn-oficial", turno.accion.etiqueta || "Ir al módulo");
@@ -163,7 +177,7 @@
 
     /* Conversación normal: el núcleo NO hace red. */
     agregarTurno("tu", texto, null);
-    var respuesta = window.ChatCore.responder(texto, sesion.estado, ensenadas);
+    var respuesta = window.ChatCore.responder(texto, sesion.estado, ensenadas, datosTM);
     agregarTurno("bot", respuesta.texto, respuesta);
     guardarSesion();
     pintarHistorial();
@@ -187,9 +201,9 @@
         sesion.estado.personalidad = btn.getAttribute("data-personalidad");
         guardarSesion();
         pintarPersonalidad();
-        var aviso = sesion.estado.personalidad === "abuso"
-          ? "Personalidad: Dr. Abuse suave (parodia sarcástica, sin insultos protegidos y sin chistes ante crisis)."
-          : "Personalidad: amigo tipo Simsimi, cercano y juguetón.";
+        var aviso = sesion.estado.personalidad === "terapeuta"
+          ? "Personalidad: Terapeuta sarcástico (parodia): humor genérico sin insultos protegidos y sin chistes ante crisis."
+          : "Personalidad: Amigo, cercano y juguetón (estilo chatbot conversacional de los 2000).";
         agregarTurno("bot", aviso, null);
         pintarHistorial();
       });
@@ -220,9 +234,9 @@
     });
 
     if (!sesion.historial.length) {
-      agregarTurno("bot", sesion.estado.personalidad === "abuso"
-        ? "Hola. Soy el Dr. Abuse suave, un bot de reglas offline (no psicólogo). Cuénteme qué necesita… o enséñeme algo con «aprende: … -> …»."
-        : "¡Hola! Soy un bot de reglas offline estilo Simsimi (no IA generativa). Escríbeme, pregúntame por un trámite de Bogotá o enséñame con «aprende: hola -> que onda».", null);
+      agregarTurno("bot", sesion.estado.personalidad === "terapeuta"
+        ? "Hola. Soy el terapeuta sarcástico (parodia), un bot de reglas offline (no psicólogo). Cuénteme qué necesita… o enséñeme algo con «aprende: … -> …»."
+        : "¡Hola! Soy un bot de reglas offline estilo chatbot conversacional de los 2000 (no IA generativa). Escríbeme, pregúntame por un trámite o por cómo llegar en TransMilenio, o enséñame con «aprende: hola -> que onda».", null);
       pintarHistorial();
     }
   }

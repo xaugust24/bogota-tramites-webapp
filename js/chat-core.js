@@ -1,4 +1,4 @@
-/* Bot offline de reglas estilo 2002 (tipo Dr. Abuse / Simsimi). SIN red, SIN modelo descargado:
+/* Bot offline de reglas estilo chatbot conversacional de los 2000. SIN red, SIN modelo descargado:
    solo normalizacion, patrones en espanol, memoria corta de sesion y bancos de respuestas.
    No es IA generativa ni psicologo. Las ensenanzas guardadas localmente tienen prioridad
    sobre las reglas base, EXCEPTO la senal de crisis, que siempre deriva sin chiste. */
@@ -56,10 +56,10 @@
   ];
 
   var BANCOS = {
-    simsimi: {
+    amigo: {
       saludo: ["¡Hola! Qué bueno verte por aquí. ¿En qué te ayudo hoy?", "¡Hola!", "¡Hey! Hola, hola. Cuéntame, ¿qué necesitas?"],
       despedida: ["¡Chao! Que te vaya bien. Aquí estoy cuando vuelvas.", "Nos vemos. ¡Cuídate mucho!", "¡Bye! Pásala bien."],
-      quienEres: ["Soy un bot de reglas offline, estilo Simsimi de los 2000. No soy IA generativa ni psicólogo: respondo con patrones y con lo que me enseñes en este navegador.", "Soy tu bot de reglas de Bogotá: sin internet, sin modelo descargado. Me enseñaron a responder patrones en español y a derivarte a las fichas oficiales."],
+      quienEres: ["Soy un bot de reglas offline, estilo chatbot conversacional de los 2000. No soy IA generativa ni psicólogo: respondo con patrones y con lo que me enseñes en este navegador.", "Soy tu bot de reglas de Bogotá: sin internet, sin modelo descargado. Me enseñaron a responder patrones en español y a derivarte a las fichas oficiales."],
       comoEstas: ["Estoy bien, gracias por preguntar. ¿Y tú cómo estás?", "Aquí, funcionando con mis reglas. ¿Qué necesitas?"],
       chiste: [
         "¿Por qué el libro de matemáticas estaba triste? Porque tenía demasiados problemas.",
@@ -84,22 +84,22 @@
       perdon: ["Tranquilo, no pasa nada. Seguimos conversando cuando quieras."],
       fallback: [
         "Eso no me lo enseñó nadie todavía. Enséñamelo con «aprende: … -> …» o pregúntame por un trámite de Bogotá.",
-        "Mmm, eso no está en mis reglas. Puedo ayudarte con SISBÉN, cupos, comparendos, TuLlave, becas… o me lo enseñas y lo aprendo aquí mismo.",
+        "Mmm, eso no está en mis reglas. Puedo ayudarte con SISBÉN, cupos, comparendos, TuLlave, becas… Enséñamelo con «aprende: … -> …» y lo aprendo aquí mismo.",
         "No tengo una respuesta para eso todavía. Si es un trámite, dime la palabra clave (becas, cédula, RIT) y te derivo a la ficha oficial."
       ]
     },
-    abuso: {
+    terapeuta: {
       saludo: [
         "Hola. Vaya, otro paciente voluntario. Cuente su drama, pero con calma.",
         "Hola, hola. Soy todo oídos… bueno, soy un bot de reglas, así que oídos programados.",
-        "Buenas. ¿Qué trae hoy al diván imaginario?"
+        "Hola, buenas. ¿Qué trae hoy al diván imaginario?"
       ],
       despedida: [
         "Váyase tranquilo. Su próxima sesión es… cuando quiera, esto es gratis y sin cita.",
         "Hasta luego. No me extrañe demasiado."
       ],
       quienEres: [
-        "Soy el Dr. Abuse suave: una parodia de terapeuta sarcástico hecha de reglas. No soy psicólogo, no diagnostico a nadie y si la cosa es seria derivo a ayuda real.",
+        "Soy el terapeuta sarcástico (parodia): un bot de reglas con humor de diván. No soy psicólogo, no diagnostico a nadie y si la cosa es seria derivo a ayuda real.",
         "Soy un bot de reglas estilo 2002, con actitud de terapeuta de comedia. Sin IA generativa: patrones, memoria corta y mucho sarcasmo controlado."
       ],
       comoEstas: [
@@ -182,9 +182,108 @@
     return null;
   }
 
-  function responder(mensaje, estado, ensenadas) {
-    estado = estado || { nombre: null, personalidad: "simsimi", ultimos: {} };
-    estado.personalidad = estado.personalidad === "abuso" ? "abuso" : "simsimi";
+  /* ---- Rutas TransMilenio sobre el grafo estatico verificado (data/transmilenio.json) ---- */
+  var URL_PLANIFICADOR = "https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app";
+  var URL_MI_MOVILIDAD = "https://portalmimovilidad.movilidadbogota.gov.co/";
+  /* Lugares frecuentes no-estacion con estacion mas cercana verificable (paginas oficiales y del lugar). */
+  var LUGARES_CERCA = [
+    { claves: ["aeropuerto", "el dorado aeropuerto", "terminal aerea"], lugar: "Aeropuerto Internacional El Dorado", estacionId: "portal-el-dorado-c-c-nuestro-bogota" },
+    { claves: ["universidad nacional", "unal", "ciudad universitaria"], lugar: "Universidad Nacional de Colombia (sede Bogotá)", estacionId: "universidad-nacional" }
+  ];
+
+  function fechaLarga(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return m ? m[3] + "/" + m[2] + "/" + m[1] : (iso || "");
+  }
+
+  function descargoRuta(datosTM) {
+    return "Recorrido de referencia según datos verificados el " + fechaLarga(datosTM && datosTM.generado) +
+      "; confirma horarios, desvíos y servicios en el planificador oficial antes de salir.";
+  }
+
+  function resolverEstacion(textoNorm, datosTM) {
+    if (!datosTM || !datosTM.estaciones) return null;
+    var exactas = datosTM.estaciones.filter(function (e) { return normalizar(e.nombre) === textoNorm; });
+    if (exactas.length === 1) return { estacion: exactas[0] };
+    if (exactas.length > 1) return { ambigua: exactas };
+    if (textoNorm.length >= 4) {
+      var parciales = datosTM.estaciones.filter(function (e) {
+        var n = normalizar(e.nombre);
+        return n.indexOf(textoNorm) !== -1 || textoNorm.indexOf(n) !== -1;
+      });
+      if (parciales.length === 1) return { estacion: parciales[0] };
+      if (parciales.length > 1) return { ambigua: parciales };
+    }
+    return null;
+  }
+
+  function resolverLugar(textoNorm) {
+    for (var i = 0; i < LUGARES_CERCA.length; i++) {
+      var lugar = LUGARES_CERCA[i];
+      for (var j = 0; j < lugar.claves.length; j++) {
+        if (textoNorm.indexOf(lugar.claves[j]) !== -1) return lugar;
+      }
+    }
+    return null;
+  }
+
+  function resolverRuta(origenId, destinoId, datosTM) {
+    if (!datosTM || !datosTM.estaciones || !datosTM.rutas) return null;
+    var porIdLocal = {}, porCodigoLocal = {};
+    datosTM.estaciones.forEach(function (e) { porIdLocal[e.id] = e; });
+    datosTM.rutas.forEach(function (r) { porCodigoLocal[r.codigo] = r; });
+    var origen = porIdLocal[origenId], destino = porIdLocal[destinoId];
+    if (!origen || !destino || origenId === destinoId) return null;
+    function paradasDe(ruta, a, b) {
+      return Math.abs(ruta.estaciones.indexOf(a) - ruta.estaciones.indexOf(b));
+    }
+    function sentido(ruta, desde, hacia) {
+      return ruta.estaciones.indexOf(hacia) > ruta.estaciones.indexOf(desde)
+        ? (ruta.destino || "terminal de la ruta")
+        : (ruta.origen || "terminal de la ruta");
+    }
+    var directas = origen.rutas
+      .filter(function (c) { return destino.rutas.indexOf(c) !== -1 && porCodigoLocal[c]; })
+      .map(function (c) {
+        return { codigo: c, ruta: porCodigoLocal[c], paradas: paradasDe(porCodigoLocal[c], origenId, destinoId) };
+      })
+      .sort(function (a, b) { return a.paradas - b.paradas; });
+    if (directas.length) {
+      var d = directas[0];
+      return {
+        tipo: "directa", codigo: d.codigo, paradas: d.paradas,
+        sentidoRef: sentido(d.ruta, origenId, destinoId),
+        mismaTroncal: origen.troncal === destino.troncal
+      };
+    }
+    var mejor = null;
+    origen.rutas.forEach(function (c1) {
+      var r1 = porCodigoLocal[c1];
+      if (!r1) return;
+      r1.estaciones.forEach(function (transbordoId) {
+        if (transbordoId === origenId || transbordoId === destinoId) return;
+        var estTrans = porIdLocal[transbordoId];
+        if (!estTrans) return;
+        estTrans.rutas.forEach(function (c2) {
+          if (c2 === c1 || destino.rutas.indexOf(c2) === -1 || !porCodigoLocal[c2]) return;
+          var r2 = porCodigoLocal[c2];
+          var total = paradasDe(r1, origenId, transbordoId) + paradasDe(r2, transbordoId, destinoId);
+          if (!mejor || total < mejor.total) {
+            mejor = {
+              tipo: "transbordo", codigo1: c1, codigo2: c2, transbordoId: transbordoId,
+              paradas1: paradasDe(r1, origenId, transbordoId), paradas2: paradasDe(r2, transbordoId, destinoId),
+              total: total, sentido1: sentido(r1, origenId, transbordoId), sentido2: sentido(r2, transbordoId, destinoId)
+            };
+          }
+        });
+      });
+    });
+    return mejor || { tipo: "sin-ruta" };
+  }
+
+  function responder(mensaje, estado, ensenadas, datosTM) {
+    estado = estado || { nombre: null, personalidad: "amigo", ultimos: {} };
+    estado.personalidad = (estado.personalidad === "terapeuta" || estado.personalidad === "terapeuta") ? "terapeuta" : "amigo";
     var banco = BANCOS[estado.personalidad];
     var original = String(mensaje || "");
     var norm = normalizar(original);
@@ -222,7 +321,122 @@
       };
     }
 
-    /* 4) Tramites de Bogota: derivar a la ficha existente. */
+    /* 4) Rutas TransMilenio: SITP generico, tarifa verificada, como llego / estacion cercana. */
+    if (/\b(sitp|alimentador|alimentadores|zonal)\b/.test(norm)) {
+      return {
+        texto: "Para SITP, buses zonales y alimentadores no tengo recorridos en mis datos: solo cargo la red troncal verificada. En Mi Movilidad y en el portal de TransMilenio consultas paraderos, recorridos y novedades zonales en vivo.",
+        intencion: "sitp-generico",
+        accion: { tipo: "externo", url: URL_MI_MOVILIDAD, etiqueta: "Abrir Mi Movilidad (portal oficial)" }
+      };
+    }
+    if (/\b(tarifa|cuanto vale|cuesta el pasaje|transbordo gratis)\b/.test(norm)) {
+      return {
+        texto: "Según el Abecé tarifario 2026 de TransMilenio (verificado 2026-12-12): con la tarjeta personalizada, los transbordos dentro del sistema integrado son a $0 en la ventana de 125 minutos, y los pasajes gratuitos del Ingreso Mínimo Garantizado se precargan en tarjetas personalizadas de la población priorizada. El valor vigente del pasaje lo publica TransMilenio: confírmalo en su portal.",
+        intencion: "tarifa",
+        accion: { tipo: "ficha", ficha: "est-apoyo-transporte-img-tullave", etiqueta: "Ver ficha del apoyo de transporte (IMG)" }
+      };
+    }
+    var mCerca = /(?:que estacion (?:me queda )?(?:cerca|mas cercana)|estacion (?:mas )?cerca) (?:del|de la|de|a) (.+)$/.exec(norm);
+    var mDesdeHasta = /\bdesde\s+(.+?)\s+(?:hasta|a)\s+(.+)$/.exec(norm);
+    var mComoLlego = /^como llego (?:a|hacia|al) (.+?)(?:\s+(?:desde|en)\s+(.+))?$/.exec(norm);
+    var refDestino = mCerca ? mCerca[1] : (mDesdeHasta ? mDesdeHasta[2] : (mComoLlego ? mComoLlego[1] : null));
+    var refOrigen = mDesdeHasta ? mDesdeHasta[1] : (mComoLlego ? mComoLlego[2] : null);
+    if (refDestino || refOrigen) {
+      var accionPlan = { tipo: "externo", url: URL_PLANIFICADOR, etiqueta: "Planificador oficial de TransMilenio" };
+      if (!datosTM) {
+        return {
+          texto: "Mis datos de rutas aún no cargan en este dispositivo. Abre una vez el módulo Rutas TransMilenio con conexión (quedan guardados para consultarlos sin internet) o usa el planificador oficial.",
+          intencion: "ruta-sin-datos",
+          accion: accionPlan
+        };
+      }
+      function resolverRef(ref) {
+        var lugar = resolverLugar(ref);
+        if (lugar) {
+          var estLugar = null;
+          datosTM.estaciones.forEach(function (e) { if (e.id === lugar.estacionId) estLugar = e; });
+          if (estLugar) return { estacion: estLugar, lugar: lugar };
+        }
+        return resolverEstacion(ref, datosTM);
+      }
+      function nombresDe(res) {
+        return (res.ambigua || []).map(function (e) { return e.nombre; }).slice(0, 5).join(", ");
+      }
+      var descargo = descargoRuta(datosTM);
+      if (!refOrigen) {
+        var rd = resolverRef(refDestino);
+        if (!rd) {
+          return {
+            texto: "No reconozco «" + refDestino + "» en mis estaciones verificadas y no quiero inventarte una ruta. Dime una estación conocida (ej. Portal 80, Héroes, Calle 72), una dirección de referencia conocida, o usa el planificador oficial / Mapas Bogotá.",
+            intencion: "ruta-desconocida",
+            accion: accionPlan
+          };
+        }
+        if (rd.ambigua) {
+          return {
+            texto: "Hay más de una estación parecida a «" + refDestino + "»: " + nombresDe(rd) + ". Dime cuál de esas es.",
+            intencion: "ruta-ambigua",
+            accion: accionPlan
+          };
+        }
+        var estD = rd.estacion;
+        return {
+          texto: (rd.lugar ? "La estación más cercana a " + rd.lugar.lugar + " es " : "Tu destino es ") +
+            estD.nombre + " (troncal " + estD.troncal + ")" +
+            (estD.rutas.length
+              ? ", con rutas " + estD.rutas.slice(0, 8).join(", ") + (estD.rutas.length > 8 ? " y más en la ficha de la estación." : ".")
+              : ", sin ruta asociada en la capa oficial consultada.") +
+            " Dime desde qué estación sales y te armo el recorrido. " + descargo,
+          intencion: "estacion-cercana",
+          accion: accionPlan
+        };
+      }
+      var ro = resolverRef(refOrigen);
+      var rd2 = resolverRef(refDestino);
+      if (!ro || !rd2) {
+        return {
+          texto: "No reconozco alguna de esas referencias en mis estaciones verificadas y no quiero inventarte una ruta. Dime estaciones conocidas (ej. Portal 80, Héroes, Calle 72) o usa el planificador oficial / Mapas Bogotá.",
+          intencion: "ruta-desconocida",
+          accion: accionPlan
+        };
+      }
+      if (ro.ambigua || rd2.ambigua) {
+        return {
+          texto: "Hay más de una estación parecida (" + nombresDe(ro.ambigua ? ro : rd2) + "). Dime cuál es exactamente.",
+          intencion: "ruta-ambigua",
+          accion: accionPlan
+        };
+      }
+      var estO = ro.estacion, estDest = rd2.estacion;
+      var resRuta = resolverRuta(estO.id, estDest.id, datosTM);
+      if (!resRuta || resRuta.tipo === "sin-ruta") {
+        return {
+          texto: "Con mis datos verificados no encontré una ruta troncal directa ni con un transbordo entre " + estO.nombre + " y " + estDest.nombre + ". Confirma el recorrido en el planificador oficial antes de salir. " + descargo,
+          intencion: "ruta-sin-camino",
+          accion: accionPlan
+        };
+      }
+      if (resRuta.tipo === "directa") {
+        return {
+          texto: "Camina a tu estación " + estO.nombre + ". Toma la ruta " + resRuta.codigo + " sentido " + resRuta.sentidoRef +
+            " (" + resRuta.paradas + " paradas)" + (resRuta.mismaTroncal ? " — sin transbordo, es la misma troncal" : "") +
+            " y bájate en " + estDest.nombre + ". " + descargo,
+          intencion: "ruta",
+          accion: accionPlan
+        };
+      }
+      var estTrans = null;
+      datosTM.estaciones.forEach(function (e) { if (e.id === resRuta.transbordoId) estTrans = e; });
+      return {
+        texto: "Camina a tu estación " + estO.nombre + ". Toma la ruta " + resRuta.codigo1 + " sentido " + resRuta.sentido1 +
+          " hasta " + (estTrans ? estTrans.nombre : resRuta.transbordoId) + " (" + resRuta.paradas1 + " paradas). Ahí transbordas a la ruta " +
+          resRuta.codigo2 + " sentido " + resRuta.sentido2 + " hasta " + estDest.nombre + " (" + resRuta.paradas2 + " paradas). " + descargo,
+        intencion: "ruta",
+        accion: accionPlan
+      };
+    }
+
+    /* 5) Tramites de Bogota: derivar a la ficha existente. */
     for (var i = 0; i < FICHAS_TRAMITE.length; i++) {
       if (FICHAS_TRAMITE[i].tema.test(norm)) {
         estado.ultimos.tema = FICHAS_TRAMITE[i].ficha;
@@ -267,7 +481,7 @@
       }
     }
 
-    /* 6) Fallback honesto estilo Simsimi, variando. */
+    /* 6) Fallback honesto estilo chatbot conversacional de los 2000, variando. */
     estado.ultimos.tema = "fallback";
     return { texto: conNombre(elegir(banco, "fallback", estado), estado), intencion: "fallback" };
   }
@@ -281,7 +495,11 @@
     buscarEnsenada: buscarEnsenada,
     TEXTO_CRISIS: TEXTO_CRISIS,
     PROTEGIDOS: PROTEGIDOS,
-    FICHAS_TRAMITE: FICHAS_TRAMITE
+    FICHAS_TRAMITE: FICHAS_TRAMITE,
+    resolverRuta: resolverRuta,
+    resolverEstacion: resolverEstacion,
+    LUGARES_CERCA: LUGARES_CERCA,
+    URL_PLANIFICADOR: URL_PLANIFICADOR
   };
   global.ChatCore = api;
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
