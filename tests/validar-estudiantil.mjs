@@ -79,6 +79,8 @@ for (const [etiqueta, e] of todos) {
   revisarNumeroSinFuente(e, etiqueta);
   if (e.checklistVerified) {
     ok(Array.isArray(e.checklist) && e.checklist.length >= 1, `${etiqueta}: checklist verificado con items`);
+  } else if (Array.isArray(e.checklist)) {
+    ok(e.checklist.length === 0, `${etiqueta}: checklist NO verificado debe estar vacio (regla T4E)`);
   }
 }
 // Lo que la fuente NO publica debe quedar en null, no estimado.
@@ -152,6 +154,9 @@ const crudoEstudiantes = readFileSync(join(root, "data", "estudiantes.json"), "u
 ok(!/[Ã├┬]/.test(crudoTramites + crudoEstudiantes), "sin mojibake (Ã/├/┬) en tramites.json ni estudiantes.json");
 ok(crudoTramites.includes("Sisbén") && !crudoTramites.includes("Sisb├"), "SISBEN se escribe con tilde correcta, sin doble codificacion");
 const fuenteEstUI = readFileSync(join(root, "js", "estudiantes.js"), "utf8");
+ok((fuenteEstUI.match(/lineaVerificado\(/g) || []).length >= 6, "verifiedDate visible en tarjetas estudiantiles (directorio, programas, becas, apoyos, espacios/empleo, eventos, FAQ)");
+const fuenteDatosJs = readFileSync(join(root, "js", "datos.js"), "utf8");
+ok(/origen:\s*"en vivo"/.test(fuenteDatosJs) && /origen:\s*"respaldo estatico"/.test(fuenteDatosJs), "origen CKAN como codigo cerrado exacto (regla T4E disclose origin)");
 ok(fuenteEstUI.includes("EstudiantesCore.esSinDato(entrada, par[1])"), "listaDatos omite campos sin dato en tarjetas (el comparador si los conserva)");
 
 // --- Modulos con sidebar: cada destino tiene boton + seccion; solo "inicio" visible al cargar ---

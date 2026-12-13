@@ -49,6 +49,11 @@
     return el("small", "nota", "Nota de verificación: " + entrada.verificationNote);
   }
 
+  /* Regla T4E: la fecha de verificacion siempre visible para la persona usuaria. */
+  function lineaVerificado(entrada) {
+    return el("p", "meta-detalle", "Verificado el " + (entrada.verifiedDate || "") + " en la fuente oficial.");
+  }
+
   /* En tarjetas solo se muestran los campos que SI constan en la fuente:
      lo que no aparece no se dibuja (nada de filas vacias repetidas).
      El comparador si conserva el "Sin dato" porque su funcion es contrastar. */
@@ -152,6 +157,7 @@
       li.appendChild(el("h3", null, inst.nombre));
       li.appendChild(el("p", "entidad", inst.tipo));
       li.appendChild(el("p", null, inst.resumen));
+      li.appendChild(lineaVerificado(inst));
       li.appendChild(listaDatos(inst, [
         ["Modalidad", "modalidad"], ["Jornada", "jornada"], ["Localidad", "localidad"],
         ["Duración", "duracion"], ["Costo publicado", "costoPublicado"],
@@ -251,6 +257,7 @@
       li.appendChild(el("h3", null, prog.titulo));
       li.appendChild(el("p", "entidad", prog.institucion));
       li.appendChild(el("p", null, prog.resumen));
+      li.appendChild(lineaVerificado(prog));
       li.appendChild(listaDatos(prog, [
         ["Requisitos de admisión", "requisitosAdmision"],
         ["Examen / puntaje de corte", "examenPuntaje"],
@@ -348,6 +355,10 @@
         : "Sin fecha de cierre verificada: consultar en la fuente oficial enlazada.";
       li.appendChild(el("p", "meta-detalle", cierre));
       li.appendChild(el("p", null, beca.estadoAlVerificar));
+      li.appendChild(lineaVerificado(beca));
+      if (beca.siguientePaso) {
+        li.appendChild(el("p", null, "Siguiente paso: " + beca.siguientePaso));
+      }
       var ben = el("p");
       ben.appendChild(el("strong", null, "Beneficio publicado: "));
       ben.appendChild(campoTexto(beca, "beneficios"));
@@ -370,6 +381,7 @@
         li.appendChild(el("h3", null, ap.titulo));
         li.appendChild(el("p", "entidad", ap.entidad));
         li.appendChild(el("p", null, ap.resumen));
+        li.appendChild(lineaVerificado(ap));
         var det = el("details");
         det.appendChild(el("summary", null, "Pasos verificados"));
         renderChecklist(det, ap.id, ap.checklist, ap.checklistVerified);
@@ -389,6 +401,7 @@
     li.appendChild(el("h3", null, e.titulo || e.pregunta));
     if (e.entidad) li.appendChild(el("p", "entidad", e.entidad));
     if (e.resumen) li.appendChild(el("p", null, e.resumen));
+    li.appendChild(lineaVerificado(e));
     if (campos && campos.length) li.appendChild(listaDatos(e, campos));
     var nota = notaVerificacion(e);
     if (nota) li.appendChild(nota);
@@ -421,6 +434,7 @@
         li.appendChild(el("h3", null, ev.titulo));
         li.appendChild(el("p", "entidad", ev.entidad));
         li.appendChild(el("p", null, ev.resumen));
+        li.appendChild(lineaVerificado(ev));
         li.appendChild(el("p", "meta-detalle", ev.fechaISO
           ? "Fecha publicada: " + ev.fechaISO
           : "Agenda oficial vigente: consúltala antes de ir, la programación cambia."));
@@ -452,6 +466,7 @@
         var det = el("details");
         det.appendChild(el("summary", null, f.pregunta));
         det.appendChild(el("p", null, f.respuesta));
+        det.appendChild(lineaVerificado(f));
         var nota = notaVerificacion(f);
         if (nota) det.appendChild(nota);
         det.appendChild(enlaceOficial(f.url, "Fuente oficial de esta respuesta ↗"));

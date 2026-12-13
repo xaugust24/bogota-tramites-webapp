@@ -16,7 +16,9 @@
     });
   }
 
-  /* Devuelve {items, origen, fechaSnapshot, conteo} — nunca lanza. */
+  /* Devuelve {items, origen, origenEtiqueta, fechaSnapshot, conteo} — nunca lanza.
+     origen es un codigo cerrado ('en vivo' | 'respaldo estatico'): jamas se muestra
+     un respaldo como si fuera en vivo; la etiqueta visible vive en origenEtiqueta. */
   function buscar(q) {
     var url = API + "?q=" + encodeURIComponent(q || "salud") + "&rows=10";
     return fetch(url)
@@ -28,7 +30,8 @@
         if (!data || !data.success || !data.result) throw new Error("Respuesta CKAN invalida");
         return {
           items: aItems(data.result.results),
-          origen: "en vivo (API CKAN de Datos Abiertos Bogota)",
+          origen: "en vivo",
+          origenEtiqueta: "En vivo (API CKAN de Datos Abiertos Bogota)",
           fechaSnapshot: null,
           conteo: data.result.count
         };
@@ -50,7 +53,8 @@
             if (!items.length) items = snap.datasets || [];
             return {
               items: items,
-              origen: "respaldo estatico incluido en esta webapp (la API en vivo no respondio)",
+              origen: "respaldo estatico",
+              origenEtiqueta: "Respaldo estatico incluido en esta webapp (la API en vivo no respondio)",
               fechaSnapshot: snap.generado || null,
               conteo: null
             };
@@ -66,7 +70,7 @@
     if (!ul || !estado) return;
     ul.innerHTML = "";
     var extra = r.conteo != null ? " Coincidencias en total: " + r.conteo + "." : "";
-    estado.textContent = "Fuente: " + r.origen +
+    estado.textContent = "Fuente: " + (r.origenEtiqueta || r.origen) +
       (r.fechaSnapshot ? " — snapshot del " + r.fechaSnapshot + " (puede estar desactualizado)." : ".") + extra;
     r.items.forEach(function (d) {
       var li = document.createElement("li");

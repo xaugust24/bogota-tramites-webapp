@@ -406,10 +406,7 @@
    "estadoAlVerificar": "Sin fecha única de cierre: la página se presentaba actualizada el 11 de diciembre de 2026 y cada beca lista su propio cierre. Consulta la tuya en la fuente antes de postularte.",
    "beneficios": null,
    "checklistVerified": false,
-   "checklist": [
-    "Abre la lista oficial de becas vigentes y entra a la beca que te interesa.",
-    "En su página confirma cierre, perfil, promedio mínimo y documentos exigidos por esa beca concreta antes de aplicar."
-   ],
+   "checklist": [],
    "keywords": [
     "icetex",
     "becas",
@@ -418,7 +415,8 @@
     "doctorado",
     "curso corto",
     "convocatorias"
-   ]
+   ],
+   "siguientePaso": "Abre la lista oficial de becas vigentes, entra a la beca que te interesa y confirma en su pagina el cierre, el perfil, el promedio y los documentos exigidos por esa beca concreta antes de postularte."
   },
   {
    "id": "icetex-chile-agcid",
