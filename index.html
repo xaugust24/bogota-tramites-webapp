@@ -224,6 +224,8 @@
     <button type="button" class="modulo-link" data-modulo="barrio"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-casa"/></svg> Mi barrio al día</button>
     <p class="sidebar-grupo">Cerca de mí</p>
     <button type="button" class="modulo-link" data-modulo="cerca"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-salud"/></svg> Salud y servicios cercanos</button>
+    <p class="sidebar-grupo">Conversar</p>
+    <button type="button" class="modulo-link" data-modulo="chat"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-bocadillo"/></svg> Chat sin internet</button>
     <p class="sidebar-grupo">Área estudiantil</p>
     <button type="button" class="modulo-link" data-modulo="directorio"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-libro"/></svg> Directorio y comparador</button>
     <button type="button" class="modulo-link" data-modulo="programas"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-gorro"/></svg> Programas y carreras</button>
@@ -317,6 +319,30 @@
     <h2 id="titulo-cerca">Salud y servicios cercanos</h2>
     <p>Puntos de atención cerca de ti según tu necesidad: salud y vacunación por subred, parques y deporte, y orientación jurídica gratuita. Confirma dirección y horarios en la fuente enlazada antes de desplazarte.</p>
     <ul id="servicios-cerca" class="cards"></ul>
+  </section>
+
+  <section class="panel" data-modulo="chat" aria-labelledby="titulo-chat" hidden>
+    <h2 id="titulo-chat">Chat sin internet</h2>
+    <p class="aviso"><strong>Bot de reglas offline (no es IA generativa ni psicólogo).</strong> Un chatbot conversacional estilo año 2000 que vive en tu navegador: sin red, sin modelo descargado y sin telemetría. Si un tema es serio o de crisis, no hace chistes: te deriva a la ayuda real.</p>
+    <p>Elige la personalidad:</p>
+    <div class="categorias" role="group" aria-label="Personalidad del bot">
+      <button type="button" class="personalidad-btn" data-personalidad="simsimi" aria-pressed="true">Amigo tipo Simsimi</button>
+      <button type="button" class="personalidad-btn" data-personalidad="abuso" aria-pressed="false">Dr. Abuse suave</button>
+    </div>
+    <div id="chat-log" class="chat-log" aria-live="polite" aria-label="Conversación con el bot"></div>
+    <form id="form-chat">
+      <label for="chat-texto">Tu mensaje</label>
+      <div class="fila-buscar">
+        <input id="chat-texto" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escribe aquí… prueba: hola, me llamo Ana, sisben, comparendo">
+        <button type="submit" id="btn-enviar">Enviar</button>
+      </div>
+    </form>
+    <p id="chat-estado" class="ayuda" role="status"></p>
+    <p class="categorias">
+      <button type="button" id="btn-limpiar-chat" class="secundario-btn">Limpiar conversación</button>
+      <button type="button" id="btn-borrar-ensenadas" class="secundario-btn">Borrar lo enseñado</button>
+    </p>
+    <p class="ayuda">Enséñale al bot con el formato <strong>aprende: hola -&gt; que onda</strong> o con el botón «Enseñar otra respuesta» de sus mensajes. Lo enseñado se guarda <strong>solo en este navegador</strong> (localStorage), tiene prioridad sobre sus reglas base y nada sale a la red. Funciona sin conexión tras la primera carga de la app (PWA).</p>
   </section>
 
   <section class="panel" id="rutas-tm" data-modulo="rutas" aria-labelledby="titulo-rutas" hidden>
@@ -507,6 +533,8 @@
 <script src="js/estudiantes.js"></script>
 <script src="js/rutas.js"></script>
 <script src="js/servicios.js"></script>
+<script src="js/chat-core.js"></script>
+<script src="js/chat.js"></script>
 <script src="js/modulos.js"></script>
 <script src="js/app.js"></script>
 </body>

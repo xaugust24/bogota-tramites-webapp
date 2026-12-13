@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var MODULOS = ["inicio", "datos", "rutas", "emergencias", "barrio", "cerca", "directorio", "programas", "becas", "calendario", "espacios", "empleo", "faq", "resenas", "fuentes"];
+  var MODULOS = ["inicio", "datos", "rutas", "emergencias", "barrio", "cerca", "chat", "directorio", "programas", "becas", "calendario", "espacios", "empleo", "faq", "resenas", "fuentes"];
   var actual = "inicio";
 
   function seccion(modulo) {
