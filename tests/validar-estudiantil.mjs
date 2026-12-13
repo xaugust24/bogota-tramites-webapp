@@ -169,7 +169,7 @@ ok(htmlInstalar.includes('id="instalar-msg"'), "mensaje de instalacion/actualiza
 
 // --- Modulos con sidebar: cada destino tiene boton + seccion; solo "inicio" visible al cargar ---
 const htmlModulos = readFileSync(join(root, "index.html"), "utf8");
-const MODULOS = ["inicio", "datos", "directorio", "programas", "becas", "calendario", "espacios", "empleo", "faq", "resenas", "fuentes"];
+const MODULOS = ["inicio", "datos", "rutas", "directorio", "programas", "becas", "calendario", "espacios", "empleo", "faq", "resenas", "fuentes"];
 for (const m of MODULOS) {
   const veces = (htmlModulos.match(new RegExp(`data-modulo="${m}"`, "g")) || []).length;
   ok(veces >= 2, `sidebar: modulo ${m} con boton y seccion (data-modulo x${veces})`);

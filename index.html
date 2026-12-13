@@ -217,6 +217,8 @@
     <p class="sidebar-grupo">Empezar</p>
     <button type="button" class="modulo-link" data-modulo="inicio" aria-current="page"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-buscar"/></svg> Buscar trámites</button>
     <button type="button" class="modulo-link" data-modulo="datos"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-info"/></svg> Datos abiertos</button>
+    <p class="sidebar-grupo">Moverse</p>
+    <button type="button" class="modulo-link" data-modulo="rutas"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-autobus"/></svg> Rutas TransMilenio</button>
     <p class="sidebar-grupo">Área estudiantil</p>
     <button type="button" class="modulo-link" data-modulo="directorio"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-libro"/></svg> Directorio y comparador</button>
     <button type="button" class="modulo-link" data-modulo="programas"><svg class="icono-cat icono-modulo" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-gorro"/></svg> Programas y carreras</button>
@@ -292,6 +294,60 @@
     <ul id="datos-resultados" class="cards compactas"></ul>
     <p class="ayuda">Fuente geográfica oficial: <a href="https://www.ideca.gov.co/" target="_blank" rel="noopener">IDECA</a> ·
       <a href="https://mapas.bogota.gov.co/" target="_blank" rel="noopener">Mapas Bogotá</a>.</p>
+  </section>
+
+  <section class="panel" id="rutas-tm" data-modulo="rutas" aria-labelledby="titulo-rutas" hidden>
+    <h2 id="titulo-rutas">Rutas TransMilenio: mapa, estaciones y cómo llegar</h2>
+    <p>Mapa interactivo de la red troncal: toca una estación para ver qué rutas le llegan, busca tu ruta entre dos estaciones y usa tu ubicación para saber en qué parte del mapa estás. <strong>Sin tiempos reales</strong>: son las rutas y estaciones oficiales vigentes al verificar; confirma frecuencias en TransMilenio.</p>
+    <p id="rutas-estado" class="contador" aria-live="polite">Cargando el mapa de rutas…</p>
+    <div class="rutas-controles">
+      <div class="ruta-control">
+        <label for="buscar-estacion">Buscar estación</label>
+        <input id="buscar-estacion" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ej.: héroes, portal 80, unicentro…">
+      </div>
+      <div class="ruta-control">
+        <span class="control-label">Mapa</span>
+        <div class="mapa-botones">
+          <button type="button" id="btn-ubicacion"><svg class="icono-cat icono-inline" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-pin"/></svg> Mi ubicación</button>
+          <button type="button" id="btn-zoom-mas" aria-label="Acercar el mapa">+</button>
+          <button type="button" id="btn-zoom-menos" aria-label="Alejar el mapa">−</button>
+          <button type="button" id="btn-zoom-reset">Ver todo</button>
+        </div>
+      </div>
+    </div>
+    <div class="mapa-wrap">
+      <svg id="mapa-tm" role="application" aria-label="Mapa interactivo de estaciones de TransMilenio. Usa la lista de estaciones si prefieres no usar el mapa." preserveAspectRatio="xMidYMid meet">
+        <g id="capa-rutas"></g>
+        <g id="capa-estaciones"></g>
+        <g id="capa-etiquetas"></g>
+        <g id="capa-ubicacion" hidden></g>
+      </svg>
+    </div>
+    <p id="ubicacion-msg" class="ayuda" role="status">Toca «Mi ubicación» y te mostramos dónde estás y tu estación más cercana. Tu posición nunca sale de tu dispositivo.</p>
+    <article id="estacion-detalle" class="card">
+      <h3>Elige una estación</h3>
+      <p>Toca un punto del mapa, búscala arriba o elígela en la lista por troncal: te decimos qué rutas le llegan.</p>
+    </article>
+    <p id="ruta-info" class="ayuda" aria-live="polite"></p>
+    <h3>¿Cómo llego?</h3>
+    <div class="rutas-controles">
+      <div class="ruta-control">
+        <label for="ruta-origen">Desde</label>
+        <select id="ruta-origen"></select>
+      </div>
+      <div class="ruta-control">
+        <label for="ruta-destino">Hasta</label>
+        <select id="ruta-destino"></select>
+      </div>
+    </div>
+    <p><button type="button" id="btn-calcular-ruta">Buscar mi ruta</button></p>
+    <div id="ruta-resultado" aria-live="polite"></div>
+    <h3>Rutas troncales</h3>
+    <p class="ayuda">Toca un código para ver su recorrido en el mapa. Colores de referencia de esta webapp, no oficiales.</p>
+    <div id="rutas-chips" class="categorias"></div>
+    <h3>Estaciones por troncal</h3>
+    <div id="estaciones-lista"></div>
+    <p class="ayuda">Fuente: servicios GIS oficiales de TransMilenio en Datos Abiertos Bogotá (estaciones y rutas troncales), verificados el 2026-12-12. La asociación estación–ruta se calculó por distancia al trazado oficial; las estaciones de la troncal Avenida 68 aún no traen ruta asociada en esa capa y así se declara en su ficha. Confirma siempre el servicio vigente en TransMilenio.</p>
   </section>
 
   <section class="panel" id="estudiantes" data-modulo="directorio" aria-labelledby="titulo-estudiantes" hidden>
@@ -421,6 +477,7 @@
 <script src="js/estudiantes-core.js"></script>
 <script src="js/resenas-core.js"></script>
 <script src="js/estudiantes.js"></script>
+<script src="js/rutas.js"></script>
 <script src="js/modulos.js"></script>
 <script src="js/app.js"></script>
 </body>
