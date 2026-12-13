@@ -478,6 +478,42 @@
     return mejorPuntos >= 5 ? { ficha: mejor, puntos: mejorPuntos } : null;
   }
 
+  /* Loader de la seccion de rutas del memory.md: cuenta troncales, estaciones listadas y portales
+     declarados. El calculo de viajes usa el grafo de data/transmilenio.json (respaldo maquina
+     referenciado en la propia seccion); este loader prueba que el conocimiento vive en el MD. */
+  function conocerRutasMemory(texto) {
+    var conteoPorTroncal = {};
+    var portales = {};
+    parsearMemory(texto).forEach(function (e) {
+      if (!e.tema || e.tema.indexOf("rutas-troncal-") !== 0) return;
+      var paso0 = (e.pasos || [])[0] || "";
+      var partes = paso0.split("): ");
+      var listaTxt = partes.length > 1 ? partes.slice(1).join("): ") : paso0;
+      var estaciones = listaTxt.split(" -> ").map(function (s) { return s.trim().replace(/\.$/, ""); }).filter(Boolean);
+      var nombreTroncal = String(e.entidad || e.tema).replace(/^TransMilenio S\.A\. \(troncal /, "").replace(/\)$/, "");
+      conteoPorTroncal[nombreTroncal] = estaciones.length;
+      estaciones.forEach(function (n) { if (/^portal/i.test(n)) portales[n] = true; });
+    });
+    var mPortales = /Portales principales: ([^.]+)\./.exec(texto || "");
+    if (mPortales) {
+      mPortales[1].split(", ").forEach(function (p) { portales[p.trim()] = true; });
+    }
+    var unicas = {};
+    parsearMemory(texto).forEach(function (e) {
+      if (!e.tema || e.tema.indexOf("rutas-troncal-") !== 0) return;
+      var paso0 = (e.pasos || [])[0] || "";
+      var partes = paso0.split("): ");
+      var listaTxt = partes.length > 1 ? partes.slice(1).join("): ") : paso0;
+      listaTxt.split(" -> ").forEach(function (n) { unicas[n.trim().replace(/\.$/, "")] = true; });
+    });
+    return {
+      troncales: Object.keys(conteoPorTroncal).length,
+      estacionesListadas: Object.keys(unicas).length,
+      portales: Object.keys(portales).length,
+      conteoPorTroncal: conteoPorTroncal
+    };
+  }
+
   function responder(mensaje, estado, ensenadas, datosTM, memoria, datosInst, indiceFichas) {
     estado = estado || { nombre: null, personalidad: "amigo", ultimos: {} };
     estado.personalidad = (estado.personalidad === "terapeuta" || estado.personalidad === "terapeuta") ? "terapeuta" : "amigo";
@@ -918,6 +954,7 @@
     ALIAS_LOCALIDAD: ALIAS_LOCALIDAD,
     parsearMemory: parsearMemory,
     buscarMemory: buscarMemory,
+    conocerRutasMemory: conocerRutasMemory,
     buscarEnFichas: buscarEnFichas,
     URL_PLANIFICADOR: URL_PLANIFICADOR
   };

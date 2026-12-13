@@ -1,6 +1,130 @@
 # Memoria compartida del chat offline (conocimiento publico, identico para todos los visitantes)
 # Cada bloque ## tema: es parseable por el motor. Pasos solo desde fichas verificadas del repo.
 # Si un dato no esta verificado, el campo documentos dice verificar-en-fuente.
+# La seccion de rutas declara el conocimiento troncal y referencia el respaldo maquina data/transmilenio.json.
+
+## Rutas TransMilenio (conocimiento de rutas)
+claves: rutas transmilenio, mapa transmilenio, portales transmilenio, troncales
+entidad: TransMilenio S.A. (red troncal)
+pasos:
+1. La red troncal verificada tiene 172 estaciones y 126 rutas operativas en el respaldo maquina data/transmilenio.json (servicios GIS oficiales de TransMilenio en Datos Abiertos Bogota, verificados el 12/12/2026).
+2. Portales principales: Portal 20 de Julio, Portal Suba, Portal El Dorado – C.C. NUESTRO BOGOTÁ, Portal 80, Portal Américas, Portal Sur - JFK Coop. Financiera, Portal Tunal, Portal Usme, Portal Norte – Unicervantes.
+3. Estaciones de intercambio frecuentes (comparten rutas con estaciones de varias troncales): Concejo de Bogotá, Escuela Militar, Calle 26 Atrio, AV. El Dorado, Universidad Nacional, Prado, Pepe Sierra UTEL Universidad, Movistar Arena, Campín - UAN, Calle 127 - L'Oréal Paris, Calle 106 - Maletas Explora, Calle 100 - Marketmedios, CAD, Alcalá – Colegio S. Tomás Dominicos.
+4. Alias de localidad a estacion/portal principal: Suba a Portal Suba; Bosa a Portal Sur - JFK Coop. Financiera; Kennedy a Portal Americas; Engativa a Portal 80 o Portal El Dorado (se pregunta cual); Fontibon a Portal El Dorado; Usaquen a Portal Norte - Unicervantes; Tunjuelito y Ciudad Bolivar a Portal Tunal; San Cristobal a Portal 20 de Julio; Usme a Portal Usme.
+5. Ejemplo verificado del grafo: Portal Suba a Portal Sur se resuelve directo con la ruta calculada por el motor sobre data/transmilenio.json; el detalle maquina (orden de paradas por ruta) vive en ese JSON referenciado aqui.
+documentos: verificar-en-fuente
+canal: Troncal TransMilenio; confirma horarios, desvios y servicios en el planificador oficial antes de salir
+enlace: https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app
+verificado: 2026-12-12
+fuente: Servicios GIS oficiales de TransMilenio (estaciones y rutas troncales) en Datos Abiertos Bogota; respaldo maquina data/transmilenio.json de esta webapp
+
+## tema: rutas-troncal-americas
+claves: troncal americas, estaciones troncal americas, americas estaciones
+entidad: TransMilenio S.A. (troncal Americas)
+pasos:
+1. Estaciones en orden (secuencia de referencia de la ruta C19): Portal Américas -> Patio Bonito -> Biblioteca Tintal -> Transversal 86 -> Banderas -> Mandalay -> AV. Américas - AV. Boyacá -> Marsella -> Pradera -> Distrito Grafiti -> Puente Aranda -> Carrera 43 - Comapan -> Zona Industrial -> CDS - Carrera 32 -> Ricaurte - CL 13 -> San Facon Carrera 22 -> De La Sabana.
+2. Para viajar, el bot calcula la ruta concreta sobre el grafo verificado; confirma servicios y horarios en el planificador oficial.
+documentos: verificar-en-fuente
+canal: Troncal Americas de TransMilenio
+enlace: https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app
+verificado: 2026-12-12
+fuente: Servicios GIS oficiales de TransMilenio (ruta C19) en Datos Abiertos Bogota; detalle maquina en data/transmilenio.json
+
+## tema: rutas-troncal-autonorte
+claves: troncal autonorte, estaciones troncal autonorte, autonorte estaciones
+entidad: TransMilenio S.A. (troncal Autonorte)
+pasos:
+1. Estaciones en orden (secuencia de referencia de la ruta B18): Héroes - Colmena Seguros -> Calle 85 – GATO DUMAS -> Virrey -> Calle 100 - Marketmedios -> Calle 106 - Maletas Explora -> Pepe Sierra UTEL Universidad -> Calle 127 - L'Oréal Paris -> Prado -> Alcalá – Colegio S. Tomás Dominicos -> Calle 142 -> Calle 146 -> Mazurén -> Calle 161 -> Toberin - Foundever -> Portal Norte – Unicervantes -> Calle 187 -> Terminal.
+2. Para viajar, el bot calcula la ruta concreta sobre el grafo verificado; confirma servicios y horarios en el planificador oficial.
+documentos: verificar-en-fuente
+canal: Troncal Autonorte de TransMilenio
+enlace: https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app
+verificado: 2026-12-12
+fuente: Servicios GIS oficiales de TransMilenio (ruta B18) en Datos Abiertos Bogota; detalle maquina en data/transmilenio.json
+
+## tema: rutas-troncal-calle-26
+claves: troncal calle 26, estaciones troncal calle 26, calle 26 estaciones
+entidad: TransMilenio S.A. (troncal Calle 26)
+pasos:
+1. Estaciones en orden (secuencia de referencia de la ruta B23): Portal El Dorado – C.C. NUESTRO BOGOTÁ -> Modelia -> Normandía -> Av. Rojas – UNISALESIANA -> El Tiempo – Cámara de Comercio de Bogotá -> Salitre El Greco - Vive Claro -> CAN - British Council -> Gobernación -> Quinta Paredes -> Corferias -> Ciudad Universitaria - Lotería de Bogotá -> Concejo de Bogotá -> Centro Memoria.
+2. Para viajar, el bot calcula la ruta concreta sobre el grafo verificado; confirma servicios y horarios en el planificador oficial.
+documentos: verificar-en-fuente
+canal: Troncal Calle 26 de TransMilenio
+enlace: https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app
+verificado: 2026-12-12
+fuente: Servicios GIS oficiales de TransMilenio (ruta B23) en Datos Abiertos Bogota; detalle maquina en data/transmilenio.json
+
+## tema: rutas-troncal-calle-80
+claves: troncal calle 80, estaciones troncal calle 80, calle 80 estaciones
+entidad: TransMilenio S.A. (troncal Calle 80)
+pasos:
+1. Estaciones en orden (secuencia de referencia de la ruta D21): Escuela Militar -> Carrera 47 -> Carrera 53 -> AV. 68 -> Ferias -> AV. Boyacá -> Minuto de Dios -> Granja - Kr 77 -> AV. Cali -> Carrera 90 -> Quirigua -> Portal 80.
+2. Para viajar, el bot calcula la ruta concreta sobre el grafo verificado; confirma servicios y horarios en el planificador oficial.
+documentos: verificar-en-fuente
+canal: Troncal Calle 80 de TransMilenio
+enlace: https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app
+verificado: 2026-12-12
+fuente: Servicios GIS oficiales de TransMilenio (ruta D21) en Datos Abiertos Bogota; detalle maquina en data/transmilenio.json
+
+## tema: rutas-troncal-caracas
+claves: troncal caracas, estaciones troncal caracas, caracas estaciones
+entidad: TransMilenio S.A. (troncal Caracas)
+pasos:
+1. Estaciones en orden (secuencia de referencia de la ruta C17): Portal Usme -> Danubio -> Molinos -> Consuelo -> Socorro -> Santa Lucía -> Calle 40 Sur -> Quiroga -> Olaya -> Restrepo -> Fucha -> Nariño -> Hortúa -> Hospital -> Tercer Milenio.
+2. Para viajar, el bot calcula la ruta concreta sobre el grafo verificado; confirma servicios y horarios en el planificador oficial.
+documentos: verificar-en-fuente
+canal: Troncal Caracas de TransMilenio
+enlace: https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app
+verificado: 2026-12-12
+fuente: Servicios GIS oficiales de TransMilenio (ruta C17) en Datos Abiertos Bogota; detalle maquina en data/transmilenio.json
+
+## tema: rutas-troncal-cr-7-10
+claves: troncal cr 7-10, estaciones troncal cr 7-10, cr 7-10 estaciones
+entidad: TransMilenio S.A. (troncal Cr 7-10)
+pasos:
+1. Estaciones en orden (secuencia de referencia de la ruta H83): Museo Nacional -> San Diego -> Las Nieves -> San Victorino -> Bicentenario -> San Bernardo -> Policarpa -> Ciudad Jardín - UAN -> AV. 1 Mayo -> Country Sur.
+2. Para viajar, el bot calcula la ruta concreta sobre el grafo verificado; confirma servicios y horarios en el planificador oficial.
+documentos: verificar-en-fuente
+canal: Troncal Cr 7-10 de TransMilenio
+enlace: https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app
+verificado: 2026-12-12
+fuente: Servicios GIS oficiales de TransMilenio (ruta H83) en Datos Abiertos Bogota; detalle maquina en data/transmilenio.json
+
+## tema: rutas-troncal-nqs
+claves: troncal nqs, estaciones troncal nqs, nqs estaciones
+entidad: TransMilenio S.A. (troncal NQS)
+pasos:
+1. Estaciones en orden (secuencia de referencia de la ruta B11): Portal Sur - JFK Coop. Financiera -> Perdomo -> CC Paseo Villa del Río - Madelena -> Sevillana -> Venecia -> Alquería -> General Santander -> NQS - Calle 38A S -> NQS - Calle 30 S -> SENA -> Santa Isabel -> Comuneros -> Ricaurte - NQS -> Paloquemao -> CAD -> AV. El Dorado -> Universidad Nacional -> Campín - UAN -> Movistar Arena -> 7 de Agosto -> AV. Chile -> Calle 75.
+2. Para viajar, el bot calcula la ruta concreta sobre el grafo verificado; confirma servicios y horarios en el planificador oficial.
+documentos: verificar-en-fuente
+canal: Troncal NQS de TransMilenio
+enlace: https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app
+verificado: 2026-12-12
+fuente: Servicios GIS oficiales de TransMilenio (ruta B11) en Datos Abiertos Bogota; detalle maquina en data/transmilenio.json
+
+## tema: rutas-troncal-soacha
+claves: troncal soacha, estaciones troncal soacha, soacha estaciones
+entidad: TransMilenio S.A. (troncal Soacha)
+pasos:
+1. Estaciones en orden (secuencia de referencia de la ruta G45): San Mateo - CC Unisur -> Terreros - Hospital Cardio Vascular -> León XIII -> La Despensa -> Bosa.
+2. Para viajar, el bot calcula la ruta concreta sobre el grafo verificado; confirma servicios y horarios en el planificador oficial.
+documentos: verificar-en-fuente
+canal: Troncal Soacha de TransMilenio
+enlace: https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app
+verificado: 2026-12-12
+fuente: Servicios GIS oficiales de TransMilenio (ruta G45) en Datos Abiertos Bogota; detalle maquina en data/transmilenio.json
+
+## tema: rutas-troncal-suba
+claves: troncal suba, estaciones troncal suba, suba estaciones
+entidad: TransMilenio S.A. (troncal Suba)
+pasos:
+1. Estaciones en orden (secuencia de referencia de la ruta C25): San Martín -> Rionegro -> Suba - Calle 95 -> Suba - Calle 100 -> Puentelargo -> Suba - Calle 116 -> Humedal Córdoba -> Niza - Calle 127 -> Suba - AV. Boyacá -> Gratamira -> 21 Ángeles -> Suba - TV. 91 -> La Campiña -> Portal Suba.
+2. Para viajar, el bot calcula la ruta concreta sobre el grafo verificado; confirma servicios y horarios en el planificador oficial.
+documentos: verificar-en-fuente
+canal: Troncal Suba de TransMilenio
+enlace: https://www.transmilenio.gov.co/viaje-en-transmi/como-utilizar-transmi/planea-el-viaje-con-transmi-app
+verificado: 2026-12-12
+fuente: Servicios GIS oficiales de TransMilenio (ruta C25) en Datos Abiertos Bogota; detalle maquina en data/transmilenio.json
 
 ## tema: matricula-cupos
 claves: matricula, matriculas, cupo escolar, cupos, inscribir colegio, colegio oficial

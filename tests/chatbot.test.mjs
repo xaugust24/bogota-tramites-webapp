@@ -281,6 +281,19 @@ for (const pers of ["amigo", "terapeuta"]) {
   ok(/Ana/.test(responder("como me llamo?", estP, [], datosTM3, memoria3, inst3, indice3).texto),
     "«como me llamo?» responde con el nombre de sesion");
 
+  /* Privacidad: borrar un slot (como el boton por dato del panel) y borrar todo lo recordado. */
+  delete estP.perfil.nombre;
+  estP.nombre = null;
+  const rSinNombre = responder("como me llamo?", estP, [], datosTM3, memoria3, inst3, indice3);
+  ok(/Todavía no me has dicho|Cómo te llamas/.test(rSinNombre.texto) && !/Ana/.test(rSinNombre.texto),
+    "borrar el slot nombre: «como me llamo?» ya no lo recita y pide ese unico dato");
+  estP.perfil = {};
+  estP.nombre = null;
+  estP.localidad = null;
+  const rSinTodo = responder("y de mi?", estP, [], datosTM3, memoria3, inst3, indice3);
+  ok(rSinTodo.intencion === "autopregunta-dato" && !/Kennedy|enfermeria/.test(rSinTodo.texto),
+    "borrar todo lo recordado: «y de mi?» vuelve a pedir un dato concreto");
+
   const sinMem = responder("y de mi?", estadoBase("amigo"), [], datosTM3, memoria3, inst3, indice3);
   ok(sinMem.intencion === "autopregunta-dato" && !/enseñ|manual/i.test(sinMem.texto),
     "sin memoria: «y de mi?» pide un solo dato concreto y no ofrece ensenar");
@@ -308,6 +321,29 @@ for (const pers of ["amigo", "terapeuta"]) {
   const rIndice = responder("Colegio oficial SED", estadoBase("amigo"), [], datosTM3, memoria3, inst3, indice3);
   ok(rIndice.accion && (rIndice.accion.ficha === "sed-matriculas-cupos" || rIndice.accion.ficha === "est-sed-colegios-oficiales"),
     "recuperacion local: «Colegio oficial SED» deriva a la ficha de colegios/matrículas SED (memory o indice), nunca a otro tema");
+}
+
+// Seccion de rutas dentro del memory.md: el bot lee de ahi (loader con conteos y fixture de remocion)
+{
+  const memTxt = readFileSync(join(root, "data", "chat-memory.md"), "utf8");
+  ok(/Portal Suba/.test(memTxt) && /Portal Sur/.test(memTxt) && /Portal Tunal/.test(memTxt),
+    "memory.md declara Portal Suba, Portal Sur y Portal Tunal");
+  ok(/## Rutas TransMilenio \(conocimiento de rutas\)/.test(memTxt) && /data\/transmilenio\.json/.test(memTxt) &&
+     /172 estaciones y 126 rutas/.test(memTxt),
+    "seccion de rutas con respaldo maquina referenciado y conteos");
+  const conocidas = core.conocerRutasMemory(memTxt);
+  ok(conocidas.troncales >= 9 && conocidas.estacionesListadas >= 100 && conocidas.portales >= 8,
+    `loader de rutas desde memory: ${conocidas.troncales} troncales, ${conocidas.estacionesListadas} estaciones listadas, ${conocidas.portales} portales`);
+  const sinSuba = memTxt.replace(/## tema: rutas-troncal-suba[\s\S]*?(?=\n## tema:)/, "");
+  const reducidas = core.conocerRutasMemory(sinSuba);
+  ok(reducidas.troncales === conocidas.troncales - 1 && reducidas.estacionesListadas < conocidas.estacionesListadas,
+    "quitar una troncal del fixture cambia el conteo cargado (el bot lee de la memoria, no de memoria estatica)");
+  const datosTM4 = JSON.parse(readFileSync(join(root, "data", "transmilenio.json"), "utf8"));
+  const inst4 = JSON.parse(readFileSync(join(root, "data", "instituciones-educativas.json"), "utf8"));
+  const indice4 = JSON.parse(readFileSync(join(root, "data", "tramites.json"), "utf8")).fichas;
+  const rTroncal = responder("estaciones de la troncal suba", estadoBase("amigo"), [], datosTM4, core.parsearMemory(memTxt), inst4, indice4);
+  ok(rTroncal.intencion === "proceso" && /Portal Suba/.test(rTroncal.texto) && /12\/12\/2026/.test(rTroncal.texto),
+    "pregunta por la troncal Suba: la memoria responde con sus estaciones en orden y cita");
 }
 
 // HTML: seccion visible, etiqueta honesta y controles en el DOM
