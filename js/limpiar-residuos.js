@@ -29,4 +29,8 @@
   var api = { barrer: barrer, PREFIJOS: PREFIJOS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.LimpiarResiduos = api;
+
+  /* Se ejecuta una sola vez al cargar la app: lo que dejaron las versiones antiguas
+     se borra aqui, en el navegador de quien entra, sin enviarlo a ningun lado. */
+  barrer();
 })();
