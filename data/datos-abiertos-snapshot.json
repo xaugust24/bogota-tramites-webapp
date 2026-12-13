@@ -1,0 +1,78 @@
+{
+ "generado": "2026-12-12",
+ "fuente": "https://datosabiertos.bogota.gov.co/api/3/action/package_search (CKAN, consulta en vivo al generar)",
+ "conteosEnVivo": {
+  "salud": 287,
+  "movilidad": 65,
+  "educacion": 106
+ },
+ "nota": "Snapshot reducido usado SOLO como respaldo si la API en vivo no responde desde tu navegador. Puede estar desactualizado: la fecha de generacion esta en 'generado'.",
+ "datasets": [
+  {
+   "title": "Percepción del estado de salud",
+   "organization": "Secretaría Distrital de Salud - SDS",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/percepcion-del-estado-de-salud",
+   "q": "salud"
+  },
+  {
+   "title": "Instituciones Prestadoras de Salud Bogota",
+   "organization": "Secretaría Distrital de Salud - SDS",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/instituciones-prestadoras-de-salud-bogota",
+   "q": "salud"
+  },
+  {
+   "title": "Territorios  redes salud por Localidad",
+   "organization": "Secretaría Distrital de Salud - SDS",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/territorios-redes-salud-por-localidad",
+   "q": "salud"
+  },
+  {
+   "title": "Activos de informacion Capital Salud",
+   "organization": "Capital Salud EPS S.A.S",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/activos-de-informacion-capital-salud",
+   "q": "salud"
+  },
+  {
+   "title": "Territorios  redes salud por UPZ",
+   "organization": "Secretaría Distrital de Salud - SDS",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/territorios-redes-salud-por-upz",
+   "q": "salud"
+  },
+  {
+   "title": "CERI - Informe de Gestión 2017 - Movilidad Académica",
+   "organization": "Universidad Distrital Francisco José de Caldas - UDFJC",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/ceri-informe-de-gestion-2017-movilidad-academica",
+   "q": "movilidad"
+  },
+  {
+   "title": "Viviendas según si el entorno tiene las condiciones adecuadas para la movilidad de adultos mayores.",
+   "organization": "Secretaría Distrital de Salud - SDS",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/viviendas-entorno-tiene-las-condiciones-adecuadas-para-la-movilidad-de-adultos-mayores",
+   "q": "movilidad"
+  },
+  {
+   "title": "Cámaras Salvavidas Bogotá D.C.",
+   "organization": "Secretaría Distrital de Movilidad - SDM",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/camaras-salvavidas-bogota-d-c",
+   "q": "movilidad"
+  },
+  {
+   "title": "Institución de Educación Superior",
+   "organization": "Agencia Distrital para la Educación Superior, la Ciencia y la Tecnología -ATENEA",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/institucion-de-educacion-superior",
+   "q": "educacion"
+  },
+  {
+   "title": "Direcciones Locales de Educación. Bogotá D.C.",
+   "organization": "Secretaría de Educación del Distrito - SED",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/direcciones-locales-de-educacion-bogota-d-c",
+   "q": "educacion"
+  },
+  {
+   "title": "Educación Superior de víctimas del conflicto armado",
+   "organization": "Secretaría General de la Alcaldía Mayor de Bogotá - SGAMB",
+   "url": "https://datosabiertos.bogota.gov.co/dataset/educacion-superior-de-victimas-del-conflicto-armado",
+   "q": "educacion"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d3d2e">
+<meta name="description" content="Bogotá en una webapp: busca tu trámite y llega a la entidad correcta. SISBEN, salud, cupos escolares, comparendos, TuLlave, RIT y más, con enlaces oficiales verificados. Sin claves, sin datos personales.">
+<title>Bogotá en una webapp — Tus trámites de Bogotá en un solo lugar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#buscador">Ir al buscador</a>
+
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" width="56" height="56">
+    <div>
+      <h1>Bogotá en una webapp</h1>
+      <p class="lede">Todos tus trámites de Bogotá en un solo lugar, pensado para un celular básico: letra grande, botones grandes y enlaces directos a la entidad correcta.</p>
+    </div>
+  </div>
+  <p class="aviso" role="note">
+    <strong>Importante:</strong> esta webapp <strong>orienta y te lleva al portal oficial</strong>.
+    Nunca te va a pedir documentos, claves ni datos personales. El trámite lo haces tú, directamente en la entidad.
+  </p>
+</header>
+
+<main id="vista-lista">
+  <section class="buscador" id="buscador" aria-labelledby="titulo-buscador">
+    <h2 id="titulo-buscador">¿Qué necesitas hacer?</h2>
+    <p class="ayuda">Escribe con tus palabras, sin preocuparte por las tildes: <em>sisben</em>, <em>cupo escolar</em>, <em>comparendo</em>, <em>TuLlave</em>, <em>RIT</em>, <em>cedula</em>…</p>
+    <form id="form-buscar" role="search">
+      <label for="q">Tu necesidad</label>
+      <div class="fila-buscar">
+        <input id="q" name="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false"
+               placeholder="Ej.: sisben, cupo escolar, comparendo, tullave, rit">
+        <button id="btn-buscar" type="submit">Buscar</button>
+      </div>
+    </form>
+    <div class="categorias" id="categorias" role="group" aria-label="Filtrar por tema"></div>
+    <p id="contador" class="contador" aria-live="polite">Cargando fichas…</p>
+    <ul id="resultados" class="cards"></ul>
+    <noscript>
+      <p class="aviso">Esta webapp necesita JavaScript para buscar. Mientras tanto, entra directo a las fuentes oficiales:
+        <a href="https://bogota.gov.co/servicios" target="_blank" rel="noopener">Portal Bogotá — Servicios</a> y
+        <a href="https://www.gov.co/inicio" target="_blank" rel="noopener">Gov.co</a>.</p>
+    </noscript>
+  </section>
+
+  <section class="panel" aria-labelledby="titulo-datos">
+    <h2 id="titulo-datos">Datos abiertos de Bogotá, en vivo</h2>
+    <p>Consulta la API oficial de <strong>Datos Abiertos Bogotá</strong> (CKAN) desde tu navegador: escribe un tema y mira qué conjuntos de datos hay, de qué entidad son y cómo abrirlos.</p>
+    <form id="form-datos" role="search">
+      <label for="q-datos">Tema a buscar en Datos Abiertos</label>
+      <div class="fila-buscar">
+        <input id="q-datos" name="q-datos" type="search" value="salud" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button type="submit" id="btn-datos">Consultar</button>
+      </div>
+    </form>
+    <p id="datos-estado" class="contador" aria-live="polite"></p>
+    <ul id="datos-resultados" class="cards compactas"></ul>
+    <p class="ayuda">Fuente geográfica oficial: <a href="https://www.ideca.gov.co/" target="_blank" rel="noopener">IDECA</a> ·
+      <a href="https://mapas.bogota.gov.co/" target="_blank" rel="noopener">Mapas Bogotá</a>.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="titulo-fuentes">
+    <h2 id="titulo-fuentes">Empieza por la fuente madre oficial</h2>
+    <p>Si tu trámite no aparece aquí, estas son las puertas oficiales que agregan todo:</p>
+    <p><a class="btn-oficial" href="https://bogota.gov.co/servicios" target="_blank" rel="noopener">Portal Bogotá — Servicios (distrito)</a>
+       <a class="btn-oficial secundario" href="https://www.gov.co/inicio" target="_blank" rel="noopener">Gov.co (nacional)</a></p>
+  </section>
+</main>
+
+<main id="vista-detalle" hidden>
+  <p><button id="btn-volver" type="button" class="btn-volver">← Volver a los resultados</button></p>
+  <article id="detalle"></article>
+</main>
+
+<footer>
+  <p><strong>Bogotá en una webapp</strong> — una guía ligera hacia los portales oficiales. Sin telemetría, sin rastreadores, sin cuentas: nada de lo que escribes sale de tu navegador.</p>
+  <p>Los requisitos de cada ficha fueron verificados en la página oficial el 2026-12-12. Si una ficha dice «verificar en la fuente», es porque no inventamos la lista: manda la página oficial el día de tu trámite.</p>
+</footer>
+
+<script src="js/search-core.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
