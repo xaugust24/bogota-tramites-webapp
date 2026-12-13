@@ -146,6 +146,14 @@ for (const idSeccion of ["buscador", "datos-abiertos", "estudiantes", "fuentes-o
   ok(htmlNav.includes(`id="${idSeccion}"`), `seccion con id="${idSeccion}" existente`);
 }
 
+// --- Codificacion limpia y tarjetas sin filas vacias (quejas de las capturas del propietario) ---
+const crudoTramites = readFileSync(join(root, "data", "tramites.json"), "utf8");
+const crudoEstudiantes = readFileSync(join(root, "data", "estudiantes.json"), "utf8");
+ok(!/[Ã├┬]/.test(crudoTramites + crudoEstudiantes), "sin mojibake (Ã/├/┬) en tramites.json ni estudiantes.json");
+ok(crudoTramites.includes("Sisbén") && !crudoTramites.includes("Sisb├"), "SISBEN se escribe con tilde correcta, sin doble codificacion");
+const fuenteEstUI = readFileSync(join(root, "js", "estudiantes.js"), "utf8");
+ok(fuenteEstUI.includes("EstudiantesCore.esSinDato(entrada, par[1])"), "listaDatos omite campos sin dato en tarjetas (el comparador si los conserva)");
+
 // --- Modulos con sidebar: cada destino tiene boton + seccion; solo "inicio" visible al cargar ---
 const htmlModulos = readFileSync(join(root, "index.html"), "utf8");
 const MODULOS = ["inicio", "datos", "directorio", "programas", "becas", "calendario", "espacios", "empleo", "faq", "resenas", "fuentes"];

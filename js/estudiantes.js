@@ -49,9 +49,15 @@
     return el("small", "nota", "Nota de verificación: " + entrada.verificationNote);
   }
 
+  /* En tarjetas solo se muestran los campos que SI constan en la fuente:
+     lo que no aparece no se dibuja (nada de filas vacias repetidas).
+     El comparador si conserva el "Sin dato" porque su funcion es contrastar. */
   function listaDatos(entrada, campos) {
     var dl = el("dl", "ficha-datos");
+    var visibles = 0;
     campos.forEach(function (par) {
+      if (EstudiantesCore.esSinDato(entrada, par[1])) return;
+      visibles++;
       var fila = el("div", "dato-fila");
       fila.appendChild(el("dt", null, par[0]));
       var dd = el("dd");
@@ -59,6 +65,7 @@
       fila.appendChild(dd);
       dl.appendChild(fila);
     });
+    if (!visibles) return dl; /* vacia: el llamador la anexa sin efecto visible, pero sin filas */
     return dl;
   }
 
@@ -416,7 +423,7 @@
         li.appendChild(el("p", null, ev.resumen));
         li.appendChild(el("p", "meta-detalle", ev.fechaISO
           ? "Fecha publicada: " + ev.fechaISO
-          : "Sin evento puntual fijado en esta corrida: consulta la agenda oficial vigente."));
+          : "Agenda oficial vigente: consúltala antes de ir, la programación cambia."));
         li.appendChild(enlaceOficial(ev.url, "Ver la agenda oficial ↗"));
         ulE.appendChild(li);
       });
