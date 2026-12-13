@@ -264,12 +264,61 @@ for (const pers of ["amigo", "terapeuta"]) {
     "«vivo en bosa estudio enfermeria»: localidad solo en memoria de sesion y derivacion a estudio");
 }
 
+// Memoria de perfil, autopreguntas, anafara y recuperacion en fichas (addendum memoria)
+{
+  const datosTM3 = JSON.parse(readFileSync(join(root, "data", "transmilenio.json"), "utf8"));
+  const memoria3 = core.parsearMemory(readFileSync(join(root, "data", "chat-memory.md"), "utf8"));
+  const inst3 = JSON.parse(readFileSync(join(root, "data", "instituciones-educativas.json"), "utf8"));
+  const indice3 = JSON.parse(readFileSync(join(root, "data", "tramites.json"), "utf8")).fichas;
+
+  const estP = estadoBase("amigo");
+  responder("Me llamo Ana, vivo en Kennedy y estudio enfermeria", estP, [], datosTM3, memoria3, inst3, indice3);
+  const rDeMi = responder("y de mi?", estP, [], datosTM3, memoria3, inst3, indice3);
+  ok(rDeMi.intencion === "autopregunta" && /Ana/.test(rDeMi.texto) && /Kennedy/.test(rDeMi.texto) && /enfermeria/.test(rDeMi.texto),
+    "«y de mi?» tras presentarse recapitula nombre+localidad+estudio guardados");
+  ok(/Kennedy|Ana/.test(responder("donde vivo?", estP, [], datosTM3, memoria3, inst3, indice3).texto),
+    "«donde vivo?» responde solo con lo guardado");
+  ok(/Ana/.test(responder("como me llamo?", estP, [], datosTM3, memoria3, inst3, indice3).texto),
+    "«como me llamo?» responde con el nombre de sesion");
+
+  const sinMem = responder("y de mi?", estadoBase("amigo"), [], datosTM3, memoria3, inst3, indice3);
+  ok(sinMem.intencion === "autopregunta-dato" && !/enseñ|manual/i.test(sinMem.texto),
+    "sin memoria: «y de mi?» pide un solo dato concreto y no ofrece ensenar");
+
+  const estS = estadoBase("amigo");
+  const rSis = responder("necesito el sisben", estS, [], datosTM3, memoria3, inst3, indice3);
+  ok(rSis.accion && rSis.accion.tipo === "ficha", "seguimiento: la derivacion a SISBEN deja contexto");
+  const rNec = responder("y ahi que necesito?", estS, [], datosTM3, memoria3, inst3, indice3);
+  ok(rNec.intencion === "seguimiento" && rNec.accion && rNec.accion.ficha === "sisben-sdp-metodologia-4",
+    "«y ahi que necesito?» responde sobre la ultima ficha (SISBEN) con su accion");
+  const rDonde = responder("donde queda?", estS, [], datosTM3, memoria3, inst3, indice3);
+  ok(rDonde.intencion === "seguimiento" && /sisb/i.test(rDonde.texto), "«donde queda?» sigue sobre la ficha recordada");
+
+  const estR = estadoBase("amigo");
+  const rUno = responder("desde suba", estR, [], datosTM3, memoria3, inst3, indice3);
+  ok(rUno.intencion === "ruta-pendiente-origen" && /Portal Suba/.test(rUno.texto), "ruta partida 1/2: «desde suba» deja el origen pendiente");
+  const rDos = responder("hasta bosa", estR, [], datosTM3, memoria3, inst3, indice3);
+  ok(rDos.intencion === "ruta" && /Portal Suba/.test(rDos.texto) && /Portal Sur/.test(rDos.texto),
+    "ruta partida 2/2: «hasta bosa» completa Portal Suba -> Portal Sur sin repetir la pregunta");
+
+  const rColegios2 = responder("cuantos colegios hay en bogota?", estadoBase("amigo"), [], datosTM3, memoria3, inst3, indice3);
+  ok(rColegios2.intencion === "conteo-colegios" && rColegios2.accion && rColegios2.accion.ficha === "est-sed-colegios-oficiales" && !/sisben/i.test(rColegios2.texto),
+    "conteo de colegios: deriva a la ficha SED, nunca a SISBEN");
+
+  const rIndice = responder("Colegio oficial SED", estadoBase("amigo"), [], datosTM3, memoria3, inst3, indice3);
+  ok(rIndice.accion && (rIndice.accion.ficha === "sed-matriculas-cupos" || rIndice.accion.ficha === "est-sed-colegios-oficiales"),
+    "recuperacion local: «Colegio oficial SED» deriva a la ficha de colegios/matrículas SED (memory o indice), nunca a otro tema");
+}
+
 // HTML: seccion visible, etiqueta honesta y controles en el DOM
 {
   const html = readFileSync(join(root, "index.html"), "utf8");
   ok(html.includes('data-modulo="chat"') && html.includes('id="chat-texto"') && html.includes('id="btn-limpiar-chat"'), "seccion Chat con entrada, limpiar y navegador de modulos");
   ok(html.includes("Un asistente conversacional Offline") && html.includes("cero consumo de datos"), "etiqueta honesta visible en la UI");
   ok(html.includes('data-personalidad="terapeuta"') && html.includes('data-personalidad="amigo"'), "dos personalidades seleccionables");
+  ok(html.includes('id="memoria-lista"') && html.includes('id="btn-borrar-memoria"'), "panel visible «Lo que recuerda de ti» con borrado total");
+  const fuenteChatJs = readFileSync(join(root, "js", "chat.js"), "utf8");
+  ok(fuenteChatJs.includes("bogota-webapp:chat-perfil"), "perfil persistido en clave separada de localStorage");
   const orden = {
     instalar: html.indexOf('id="btn-instalar"'),
     chat: html.indexOf('id="chat"'),

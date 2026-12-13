@@ -5,6 +5,7 @@
   "use strict";
 
   var CLAVE_SESION = "bogota-webapp:chat-sesion";
+  var CLAVE_PERFIL = "bogota-webapp:chat-perfil";
   var CLAVE_ENSENADAS = "bogota-webapp:chat-ensenadas";
   var MAX_HISTORIAL = 100;
 
@@ -30,6 +31,10 @@
   if (!sesion.estado) sesion.estado = { nombre: null, personalidad: "amigo", ultimos: {} };
   /* Migracion de sesiones guardadas con nombres anteriores de personalidad. */
   if (sesion.estado.personalidad !== "terapeuta") sesion.estado.personalidad = "amigo";
+  /* Perfil en clave separada: se puede borrar sin tocar historial ni lo ensenado. */
+  sesion.estado.perfil = leerJson(CLAVE_PERFIL, sesion.estado.perfil || {});
+  if (sesion.estado.perfil.nombre && !sesion.estado.nombre) sesion.estado.nombre = sesion.estado.perfil.nombre;
+  if (sesion.estado.perfil.localidad && !sesion.estado.localidad) sesion.estado.localidad = sesion.estado.perfil.localidad;
   var datosTM = null;
   fetch("data/transmilenio.json")
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -56,7 +61,51 @@
     if (sesion.historial.length > MAX_HISTORIAL) {
       sesion.historial = sesion.historial.slice(sesion.historial.length - MAX_HISTORIAL);
     }
-    guardarJson(CLAVE_SESION, sesion);
+    var copia = { historial: sesion.historial, estado: Object.assign({}, sesion.estado) };
+    delete copia.estado.perfil;
+    guardarJson(CLAVE_SESION, copia);
+    guardarJson(CLAVE_PERFIL, sesion.estado.perfil || {});
+  }
+
+  function indiceActual() {
+    return [].concat(window.__tramitesFichas || [], window.__estudiantesFichas || [], window.__serviciosFichas || [])
+      .filter(function (f) { return f && f.id && f.title; });
+  }
+
+  var SLOTS_MEMORIA = [["nombre", "Nombre"], ["localidad", "Localidad"], ["estudio", "Estudio"], ["ocupacion", "Ocupación"], ["edad", "Edad"]];
+  function renderMemoria() {
+    var ul = $("memoria-lista");
+    if (!ul) return;
+    ul.innerHTML = "";
+    var per = sesion.estado.perfil || {};
+    var alguno = false;
+    SLOTS_MEMORIA.forEach(function (par) {
+      var v = per[par[0]];
+      if (v === null || v === undefined || v === "") return;
+      alguno = true;
+      var li = el("li");
+      li.appendChild(el("span", null, par[1] + ": " + v));
+      var btn = el("button", "secundario-btn", "Borrar");
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        var actual = sesion.estado.perfil || {};
+        delete actual[par[0]];
+        sesion.estado.perfil = actual;
+        if (par[0] === "nombre") sesion.estado.nombre = null;
+        if (par[0] === "localidad") sesion.estado.localidad = null;
+        guardarSesion();
+        renderMemoria();
+        var msgE = $("chat-estado");
+        if (msgE) msgE.textContent = "Dato borrado de este navegador.";
+      });
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    if (!alguno) {
+      var liVacio = el("li");
+      liVacio.appendChild(el("span", null, "Todavía no recuerdo ningún dato tuyo. Cuéntame tu nombre, tu localidad o qué estudias y lo recuerdo solo aquí."));
+      ul.appendChild(liVacio);
+    }
   }
 
   function pintarPersonalidad() {
@@ -121,6 +170,7 @@
       }
     });
     log.scrollTop = log.scrollHeight;
+    renderMemoria();
   }
 
   function agregarTurno(rol, texto, extra) {
@@ -201,7 +251,7 @@
 
     /* Conversación normal: el núcleo NO hace red. */
     agregarTurno("tu", texto, null);
-    var respuesta = window.ChatCore.responder(texto, sesion.estado, ensenadas, datosTM, memoriaEntries, datosInst);
+    var respuesta = window.ChatCore.responder(texto, sesion.estado, ensenadas, datosTM, memoriaEntries, datosInst, indiceActual());
     agregarTurno("bot", respuesta.texto, respuesta);
     guardarSesion();
     pintarHistorial();
@@ -243,12 +293,30 @@
     });
 
     $("btn-limpiar-chat").addEventListener("click", function () {
+      /* Limpiar conversa: borra historial y contexto corto (ultimos/pendientes), NO el perfil ni lo ensenado. */
+      var perActual = sesion.estado.perfil || {};
+      var persActual = sesion.estado.personalidad;
       sesion.historial = [];
-      sesion.estado = { nombre: null, personalidad: sesion.estado.personalidad, ultimos: {} };
+      sesion.estado = {
+        nombre: perActual.nombre || null,
+        personalidad: persActual,
+        ultimos: {},
+        perfil: perActual,
+        localidad: perActual.localidad || null
+      };
       ensenanzaPendiente = null;
       guardarSesion();
       pintarHistorial();
-      $("chat-estado").textContent = "Conversación limpia. Tu nombre recordado en esta sesión también se borró.";
+      $("chat-estado").textContent = "Conversación limpia. Tu perfil recordado y lo enseñado no se borraron; usa el panel de memoria para borrarlos.";
+    });
+
+    $("btn-borrar-memoria").addEventListener("click", function () {
+      sesion.estado.perfil = {};
+      sesion.estado.nombre = null;
+      sesion.estado.localidad = null;
+      guardarSesion();
+      renderMemoria();
+      $("chat-estado").textContent = "Todo lo que el bot recordaba de ti en este navegador quedó borrado.";
     });
 
     $("btn-borrar-ensenadas").addEventListener("click", function () {

@@ -384,7 +384,101 @@
     return partes.join(" ");
   }
 
-  function responder(mensaje, estado, ensenadas, datosTM, memoria, datosInst) {
+  /* Perfil de sesion: solo lo que la persona dice explicitamente, nada inferido de otras fuentes. */
+  function recortarStopwords(txt) {
+    var stops = ["y", "estudio", "trabajo", "tengo", "quiero", "necesito", "en", "de", "a", "con", "para"];
+    var toks = String(txt || "").replace(/[?.,]+$/, "").trim().split(/\s+/);
+    var out = [];
+    for (var i = 0; i < toks.length; i++) {
+      if (out.length >= 1 && stops.indexOf(toks[i]) !== -1) break;
+      out.push(toks[i]);
+    }
+    return out.join(" ").trim();
+  }
+
+  function conCapitalizacion(txt) {
+    return String(txt || "").split(" ").map(function (w) {
+      return w ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+    }).join(" ");
+  }
+
+  function extraerPerfil(norm, estado) {
+    estado.perfil = estado.perfil || {};
+    var per = estado.perfil;
+    var mNom = /(?:me llamo|mi nombre es|me dicen)\s+([a-zñ]+)/.exec(norm);
+    if (mNom) {
+      per.nombre = conCapitalizacion(mNom[1]);
+      estado.nombre = per.nombre;
+    }
+    var mLoc = /(?:vivo en|soy de|resido en)\s+([a-z0-9ñ]+(?: [a-z0-9ñ]+){0,2})/.exec(norm);
+    if (mLoc) {
+      var locLimpia = recortarStopwords(mLoc[1]);
+      var aliasHit = null;
+      ALIAS_LOCALIDAD.forEach(function (a) {
+        if (locLimpia === a.clave || locLimpia.indexOf(a.clave + " ") === 0) aliasHit = a;
+      });
+      per.localidad = aliasHit ? aliasHit.nombre : conCapitalizacion(locLimpia);
+      estado.localidad = per.localidad;
+    }
+    var mEst = /\bestudio\s+(?:en\s+)?(.+)$/.exec(norm);
+    if (mEst) {
+      var estLimpio = recortarStopwords(mEst[1]);
+      if (estLimpio) per.estudio = estLimpio;
+    }
+    var mTra = /\btrabajo\s+(?:en|de|como)\s+(.+)$/.exec(norm);
+    if (mTra) {
+      var traLimpio = recortarStopwords(mTra[1]);
+      if (traLimpio) per.ocupacion = traLimpio;
+    }
+    var mEdad = /\btengo\s+(\d{1,3})\s+anos\b/.exec(norm);
+    if (mEdad) {
+      var edadN = parseInt(mEdad[1], 10);
+      if (edadN >= 3 && edadN <= 100) per.edad = edadN;
+    }
+    if (per.nombre && !estado.nombre) estado.nombre = per.nombre;
+    if (per.localidad && !estado.localidad) estado.localidad = per.localidad;
+  }
+
+  function recordarFicha(estado, ficha) {
+    if (!ficha || !ficha.id) return;
+    estado.ultimaFicha = {
+      id: ficha.id,
+      titulo: ficha.title || ficha.titulo || ficha.id,
+      entidad: ficha.entity || ficha.entidad || "",
+      canal: ficha.channel || "",
+      resumen: ficha.summary || ficha.resumen || "",
+      checklistVerified: !!ficha.checklistVerified,
+      checklist: ficha.checklist || []
+    };
+  }
+
+  var STOPWORDS_INDICE = ["de", "la", "el", "en", "y", "a", "los", "las", "un", "una", "para", "por", "con", "que", "quiero", "necesito", "como", "hola", "cuantos", "cuantas"];
+  function buscarEnFichas(norm, indiceFichas) {
+    if (!indiceFichas || !indiceFichas.length) return null;
+    var tokens = norm.split(/[^a-z0-9ñ]+/).filter(function (t) {
+      return t.length > 2 && STOPWORDS_INDICE.indexOf(t) === -1;
+    });
+    if (!tokens.length) return null;
+    var mejor = null, mejorPuntos = 0;
+    indiceFichas.forEach(function (f) {
+      if (!f || !f.id || !f.title) return;
+      var kw = {};
+      (f.keywords || []).forEach(function (k) {
+        normalizar(k).split(/[^a-z0-9ñ]+/).forEach(function (w) { if (w) kw[w] = true; });
+      });
+      var titulo = normalizar(f.title), entidad = normalizar(f.entity || ""), resumen = normalizar(f.summary || "");
+      var puntos = 0;
+      tokens.forEach(function (t) {
+        if (kw[t]) puntos += 3;
+        if (titulo.split(/[^a-z0-9ñ]+/).indexOf(t) !== -1) puntos += 2;
+        if (entidad.indexOf(t) !== -1 || resumen.indexOf(t) !== -1) puntos += 1;
+      });
+      if (puntos > mejorPuntos) { mejorPuntos = puntos; mejor = f; }
+    });
+    return mejorPuntos >= 5 ? { ficha: mejor, puntos: mejorPuntos } : null;
+  }
+
+  function responder(mensaje, estado, ensenadas, datosTM, memoria, datosInst, indiceFichas) {
     estado = estado || { nombre: null, personalidad: "amigo", ultimos: {} };
     estado.personalidad = (estado.personalidad === "terapeuta" || estado.personalidad === "terapeuta") ? "terapeuta" : "amigo";
     var banco = BANCOS[estado.personalidad];
@@ -402,6 +496,10 @@
     if (aprendida) {
       return { texto: conNombre(aprendida.respuesta, estado), intencion: "ensenada" };
     }
+
+    /* 2b) Perfil de sesion: extrae slots explicitos (nombre, localidad, estudio, ocupacion, edad).
+       Nada se infiere de otras fuentes; vive solo en la sesion/localStorage del navegador. */
+    extraerPerfil(norm, estado);
 
     /* 3) Memoria: el usuario dice su nombre. */
     var mNombre = /(?:me llamo|mi nombre es|me dicen|soy)\s+([a-záéíóúñ]+(?:\s+[a-záéíóúñ]+)?)\s*[.!?,]?$/i.exec(original.trim());
@@ -467,6 +565,15 @@
     }
     var refDestino = mCerca ? mCerca[1] : (mDesdeHasta ? mDesdeHasta[2] : (mComoLlegoDesde ? mComoLlegoDesde[1] : (mIrDesde ? mIrDesde[1] : (mComoLlego ? mComoLlego[1] : (mDeA ? mDeA[2] : null)))));
     var refOrigen = mDesdeHasta ? mDesdeHasta[1] : (mComoLlegoDesde ? mComoLlegoDesde[2] : (mIrDesde ? mIrDesde[2] : (mComoLlego ? mComoLlego[2] : (mDeA ? mDeA[1] : null))));
+    /* Ruta partida en dos mensajes: «desde X» solo deja el origen pendiente; «hasta Y» despues lo completa. */
+    if (!refDestino) {
+      var mHastaSolo = /\bhasta\s+(.+)$/.exec(norm);
+      if (mHastaSolo && (estado.pendienteRuta || estado.ultimoDestinoId)) refDestino = mHastaSolo[1];
+    }
+    if (!refOrigen && !refDestino) {
+      var mSoloDesde = /\bdesde\s+(.+)$/.exec(norm);
+      if (mSoloDesde && (/(como llego|ruta|transmilenio|ir a|llegar a)/.test(norm) || estado.pendienteRuta || estado.ultimoDestinoId || /^desde\s+/.test(norm))) refOrigen = mSoloDesde[1];
+    }
     /* Memoria: si el mensaje es solo una estacion/localidad y habia un destino pendiente, se usa como origen. */
     if (!refOrigen && !refDestino && estado.ultimoDestinoId && datosTM) {
       var rPend0 = resolverRef(norm, datosTM);
@@ -490,6 +597,34 @@
         datosTM.estaciones.forEach(function (e) { if (e.id === estado.ultimoDestinoId) estPendiente = e; });
         if (estPendiente) refDestino = normalizar(estPendiente.nombre);
       }
+      if (refDestino && !refOrigen && estado.pendienteRuta && estado.pendienteRuta.origenId) {
+        var estPendO = null;
+        datosTM.estaciones.forEach(function (e) { if (e.id === estado.pendienteRuta.origenId) estPendO = e; });
+        if (estPendO) refOrigen = normalizar(estPendO.nombre);
+      }
+      if (refOrigen && !refDestino) {
+        var roSolo = resolverRef(refOrigen, datosTM);
+        if (!roSolo) {
+          return {
+            texto: "No reconozco «" + refOrigen + "» en mis estaciones verificadas y no quiero inventarte una ruta. Dime una estación conocida (ej. Portal 80, Héroes, Calle 72) o usa el planificador oficial / Mapas Bogotá.",
+            intencion: "ruta-desconocida",
+            accion: accionPlan
+          };
+        }
+        if (roSolo.ambigua) {
+          return {
+            texto: "Hay más de una estación parecida a «" + refOrigen + "»: " + nombresDe(roSolo) + ". Dime cuál de esas es.",
+            intencion: "ruta-ambigua",
+            accion: accionPlan
+          };
+        }
+        estado.pendienteRuta = { origenId: roSolo.estacion.id };
+        return {
+          texto: conSaludo("Anotado: sales desde " + roSolo.estacion.nombre + " (troncal " + roSolo.estacion.troncal + "). ¿Hasta dónde vas?"),
+          intencion: "ruta-pendiente-origen",
+          accion: accionPlan
+        };
+      }
       if (!refOrigen) {
         var rd = resolverRef(refDestino, datosTM);
         if (!rd) {
@@ -508,6 +643,8 @@
         }
         var estD = rd.estacion;
         estado.ultimoDestinoId = estD.id;
+        estado.ultimaEstacionId = estD.id;
+        estado.pendienteRuta = { destinoId: estD.id };
         return {
           texto: conSaludo((rd.lugar ? "La estación más cercana a " + rd.lugar.lugar + " es " : "Tu destino es ") +
             estD.nombre + " (troncal " + estD.troncal + ")" +
@@ -537,6 +674,8 @@
       }
       var estO = ro.estacion, estDest = rd2.estacion;
       estado.ultimoDestinoId = null;
+      estado.ultimaEstacionId = estDest.id;
+      estado.pendienteRuta = null;
       var resRuta = resolverRuta(estO.id, estDest.id, datosTM);
       if (!resRuta || resRuta.tipo === "sin-ruta") {
         return {
@@ -565,6 +704,30 @@
       };
     }
 
+    /* 4a) Autopreguntas con memoria: recapitula solo lo guardado o pide un solo dato concreto. */
+    if (/\b(como me llamo|cual es mi nombre|recuerdas mi nombre|sabes mi nombre|donde vivo|en que localidad vivo|que estudio|que te dije|y de mi|de mi que sabes|acuerdate de mi|que sabes de mi)\b/.test(norm)) {
+      var per = estado.perfil || {};
+      var partesPerfil = [];
+      if (per.nombre) partesPerfil.push("te llamas " + per.nombre);
+      if (per.localidad) partesPerfil.push("vives en " + per.localidad);
+      if (per.estudio) partesPerfil.push("estudias " + per.estudio);
+      if (per.ocupacion) partesPerfil.push("trabajas en/de " + per.ocupacion);
+      if (per.edad) partesPerfil.push("tienes " + per.edad + " años");
+      if (partesPerfil.length) {
+        return {
+          texto: "De ti recuerdo, en esta sesión: " + partesPerfil.join(", ") + ". Solo está guardado en este navegador; puedes borrarlo en el panel «Lo que recuerda de ti» del chat.",
+          intencion: "autopregunta"
+        };
+      }
+      if (/donde vivo|localidad/.test(norm)) {
+        return { texto: "Todavía no me has dicho tu localidad; ¿en qué localidad vives?", intencion: "autopregunta-dato" };
+      }
+      if (/que estudio/.test(norm)) {
+        return { texto: "Todavía no me has dicho qué estudias; ¿qué estudias?", intencion: "autopregunta-dato" };
+      }
+      return { texto: "Todavía no me has dicho nada de ti. ¿Cómo te llamas?", intencion: "autopregunta-dato" };
+    }
+
     /* 4b) Conteos honestos del snapshot y procesos desde la memoria compartida. */
     if (/cuantos colegios/.test(norm)) {
       var conteos = (datosInst && datosInst.conteos) || {};
@@ -582,6 +745,9 @@
       var entradaMem = buscarMemory(norm, memoria);
       if (entradaMem) {
         estado.ultimos.tema = entradaMem.tema;
+        if (entradaMem.ficha && indiceFichas) {
+          indiceFichas.forEach(function (f) { if (f.id === entradaMem.ficha) recordarFicha(estado, f); });
+        }
         return {
           texto: conSaludo(formatearMemory(entradaMem)),
           intencion: "proceso",
@@ -592,10 +758,28 @@
       }
     }
 
+    /* 4c) Recuperacion local en el indice de fichas ya cargadas (sin red): si el dato esta en una
+       ficha, se responde con su cita; si no, la mejor ficha por puntaje evita derivar a otro tema. */
+    var hitIndice = buscarEnFichas(norm, indiceFichas);
+    if (hitIndice) {
+      recordarFicha(estado, hitIndice.ficha);
+      var resumenCorto = String(hitIndice.ficha.summary || hitIndice.ficha.resumen || "").slice(0, 220);
+      return {
+        texto: "Según " + (hitIndice.ficha.entity || hitIndice.ficha.entidad || "la ficha verificada") +
+          " (verificado el " + (hitIndice.ficha.verifiedDate || "") + "): " + resumenCorto +
+          " Ábrela para ver el paso a paso completo en la fuente oficial.",
+        intencion: "indice",
+        accion: { tipo: "ficha", ficha: hitIndice.ficha.id, etiqueta: "Abrir ficha: " + (hitIndice.ficha.title || hitIndice.ficha.titulo || hitIndice.ficha.id) }
+      };
+    }
+
     /* 5) Tramites de Bogota: derivar a la ficha existente. */
     for (var i = 0; i < FICHAS_TRAMITE.length; i++) {
       if (FICHAS_TRAMITE[i].tema.test(norm)) {
         estado.ultimos.tema = FICHAS_TRAMITE[i].ficha;
+        var fichaDelIndice = null;
+        (indiceFichas || []).forEach(function (f) { if (f.id === FICHAS_TRAMITE[i].ficha) fichaDelIndice = f; });
+        recordarFicha(estado, fichaDelIndice || { id: FICHAS_TRAMITE[i].ficha, titulo: FICHAS_TRAMITE[i].nombre, entity: "", canal: "", summary: "", checklistVerified: false, checklist: [] });
         return {
           texto: "Eso es de " + FICHAS_TRAMITE[i].nombre + ". Te abro la ficha verificada de la webapp; el trámite y los requisitos se confirman allí en la fuente oficial." +
             (estado.nombre ? " ¿Seguimos, " + estado.nombre + "?" : ""),
@@ -611,6 +795,81 @@
         intencion: "estudio-trabajo",
         accion: { tipo: "modulo", modulo: "directorio", etiqueta: "Ir a Directorio y comparador" }
       };
+    }
+
+    /* 5b) Seguimientos con anafara: contra la ultima ficha o estacion recordada. */
+    if (/(y ese|y esa|donde queda|cuanto cuesta|ahi que necesito|y ahi|cuando abre)/.test(norm)) {
+      var ctxFicha = estado.ultimaFicha || null;
+      var ctxEst = null;
+      var idCtxEst = estado.ultimaEstacionId ||
+        (estado.pendienteRuta && estado.pendienteRuta.destinoId) || estado.ultimoDestinoId;
+      if (datosTM && idCtxEst) {
+        datosTM.estaciones.forEach(function (e) { if (e.id === idCtxEst) ctxEst = e; });
+      }
+      function accionFichaCtx() {
+        return { tipo: "ficha", ficha: ctxFicha.id, etiqueta: "Abrir ficha: " + ctxFicha.titulo };
+      }
+      if (/donde queda/.test(norm)) {
+        if (ctxEst) {
+          return { texto: "Tu contexto ahora es la estación " + ctxEst.nombre + " (troncal " + ctxEst.troncal + ")" +
+            (ctxEst.rutas.length ? ", con rutas " + ctxEst.rutas.slice(0, 6).join(", ") + "." : ".") +
+            " Ábrela en el módulo Rutas TransMilenio para verla en el mapa.",
+            intencion: "seguimiento", accion: { tipo: "modulo", modulo: "rutas", etiqueta: "Ir a Rutas TransMilenio" } };
+        }
+        if (ctxFicha) {
+          return { texto: "Sobre " + ctxFicha.titulo + " (" + ctxFicha.entidad + "): en mis datos no hay una dirección única fijada; el canal registrado es " +
+            (ctxFicha.canal || "verificar en la fuente") + ". Confírmalo en la ficha oficial enlazada.",
+            intencion: "seguimiento", accion: accionFichaCtx() };
+        }
+      }
+      if (/cuanto cuesta/.test(norm)) {
+        if (ctxFicha) {
+          return { texto: "Para " + ctxFicha.titulo + " no tengo un costo verificado fijado en mis datos y no lo invento: confírmalo en la fuente oficial de la ficha.",
+            intencion: "seguimiento", accion: accionFichaCtx() };
+        }
+        if (ctxEst) {
+          return { texto: "Para " + ctxEst.nombre + " no tengo una tarifa fijada en mis datos: las tarifas vigentes las publica TransMilenio. Revisa la ficha de transporte.",
+            intencion: "seguimiento", accion: { tipo: "ficha", ficha: "est-apoyo-transporte-img-tullave", etiqueta: "Ver apoyo de transporte (IMG)" } };
+        }
+      }
+      if (/que necesito/.test(norm)) {
+        if (ctxFicha && ctxFicha.checklist && ctxFicha.checklist.length) {
+          return { texto: "Para " + ctxFicha.titulo + " la ficha verificada lista: " + ctxFicha.checklist.slice(0, 3).join(" ") +
+            " Ábrela para ver la lista completa en la fuente oficial.",
+            intencion: "seguimiento", accion: accionFichaCtx() };
+        }
+        if (ctxFicha) {
+          return { texto: "Para " + ctxFicha.titulo + " (" + ctxFicha.entidad + ") no tengo una lista de documentos verificada en mis datos: verifica los requisitos en la ficha oficial enlazada.",
+            intencion: "seguimiento", accion: accionFichaCtx() };
+        }
+        if (ctxEst) {
+          return { texto: "Para viajar desde " + ctxEst.nombre + " solo necesitas llegar a la estación" +
+            (ctxEst.rutas.length ? " y tomar una de estas rutas: " + ctxEst.rutas.slice(0, 6).join(", ") + "." : "."),
+            intencion: "seguimiento", accion: { tipo: "modulo", modulo: "rutas", etiqueta: "Ir a Rutas TransMilenio" } };
+        }
+      }
+      if (/cuando abre/.test(norm)) {
+        if (ctxFicha) {
+          return { texto: "Los horarios de " + ctxFicha.titulo + " no están fijados en mis datos: el canal registrado es " +
+            (ctxFicha.canal || "verificar en la fuente") + ". Confírmalo en la ficha oficial.",
+            intencion: "seguimiento", accion: accionFichaCtx() };
+        }
+        if (ctxEst) {
+          return { texto: ctxEst.nombre + " hace parte de la red troncal; los horarios por ruta están en la ficha de la estación en el módulo Rutas. " + descargoRuta(datosTM),
+            intencion: "seguimiento", accion: { tipo: "modulo", modulo: "rutas", etiqueta: "Ir a Rutas TransMilenio" } };
+        }
+      }
+      if (ctxFicha) {
+        return { texto: "Seguimos con " + ctxFicha.titulo + " (" + ctxFicha.entidad + "). " +
+          String(ctxFicha.resumen || "").slice(0, 180) + " Ábrela para el paso a paso completo.",
+          intencion: "seguimiento", accion: accionFichaCtx() };
+      }
+      if (ctxEst) {
+        return { texto: "Seguimos con la estación " + ctxEst.nombre + " (troncal " + ctxEst.troncal + "). " +
+          (ctxEst.rutas.length ? "Rutas: " + ctxEst.rutas.slice(0, 8).join(", ") + "." : "Sin ruta asociada en la capa oficial consultada."),
+          intencion: "seguimiento", accion: { tipo: "modulo", modulo: "rutas", etiqueta: "Ir a Rutas TransMilenio" } };
+      }
+      return { texto: "¿De qué me hablas? Dime el nombre de la ficha o la estación (ej. SISBÉN, Portal 80) y te ayudo con eso.", intencion: "seguimiento-sin-contexto" };
     }
 
     /* 5) Conversacion general por intencion. */
@@ -659,6 +918,7 @@
     ALIAS_LOCALIDAD: ALIAS_LOCALIDAD,
     parsearMemory: parsearMemory,
     buscarMemory: buscarMemory,
+    buscarEnFichas: buscarEnFichas,
     URL_PLANIFICADOR: URL_PLANIFICADOR
   };
   global.ChatCore = api;
