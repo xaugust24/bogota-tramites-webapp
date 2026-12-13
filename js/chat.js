@@ -1,12 +1,12 @@
 /* Chat sin internet: interfaz del bot de reglas (js/chat-core.js).
-   Historial, memoria corta y ensenanzas viven SOLO en localStorage de este navegador.
-   Este modulo no hace ninguna llamada de red. */
+   Regla de webapp publica: CERO persistencia individual. Historial, perfil de sesion,
+   contexto y ensenanzas viven solo en variables de esta pestana abierta; al recargar
+   o cerrar se pierde todo. Lo unico persistente del bot es el conocimiento publico
+   compartido (data/chat-memory.md e instituciones-educativas.json), identico para todos.
+   Este modulo no hace ninguna llamada de red para guardar datos personales. */
 (function () {
   "use strict";
 
-  var CLAVE_SESION = "bogota-webapp:chat-sesion";
-  var CLAVE_PERFIL = "bogota-webapp:chat-perfil";
-  var CLAVE_ENSENADAS = "bogota-webapp:chat-ensenadas";
   var MAX_HISTORIAL = 100;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -17,31 +17,15 @@
     return n;
   }
 
-  function leerJson(clave, defecto) {
-    try {
-      var v = localStorage.getItem(clave);
-      return v === null ? defecto : JSON.parse(v);
-    } catch (e) { return defecto; }
-  }
-  function guardarJson(clave, valor) {
-    try { localStorage.setItem(clave, JSON.stringify(valor)); } catch (e) { /* sin espacio */ }
-  }
-
-  var sesion = leerJson(CLAVE_SESION, { historial: [], estado: { nombre: null, personalidad: "amigo", ultimos: {} } });
-  if (!sesion.estado) sesion.estado = { nombre: null, personalidad: "amigo", ultimos: {} };
-  /* Migracion de sesiones guardadas con nombres anteriores de personalidad. */
-  if (sesion.estado.personalidad !== "terapeuta") sesion.estado.personalidad = "amigo";
-  /* Perfil en clave separada: se puede borrar sin tocar historial ni lo ensenado. */
-  sesion.estado.perfil = leerJson(CLAVE_PERFIL, sesion.estado.perfil || {});
-  if (sesion.estado.perfil.nombre && !sesion.estado.nombre) sesion.estado.nombre = sesion.estado.perfil.nombre;
-  if (sesion.estado.perfil.localidad && !sesion.estado.localidad) sesion.estado.localidad = sesion.estado.perfil.localidad;
+  /* Estado volatil de la pestana: todo nace vacio en cada carga. */
+  var sesion = { historial: [], estado: { nombre: null, personalidad: "amigo", ultimos: {}, perfil: {} } };
   var datosTM = null;
   fetch("data/transmilenio.json")
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) { datosTM = d; })
     .catch(function () { datosTM = null; });
   if (!Array.isArray(sesion.historial)) sesion.historial = [];
-  var ensenadas = leerJson(CLAVE_ENSENADAS, []);
+  var ensenadas = [];
   if (!Array.isArray(ensenadas)) ensenadas = [];
   var ensenanzaPendiente = null; /* {pregunta} cuando se pulsa "Ensenar respuesta" en un mensaje del bot */
   var memoriaEntries = null;
@@ -57,14 +41,10 @@
     .then(function (d) { datosInst = d; })
     .catch(function () { datosInst = null; });
 
-  function guardarSesion() {
+  function limitarHistorial() {
     if (sesion.historial.length > MAX_HISTORIAL) {
       sesion.historial = sesion.historial.slice(sesion.historial.length - MAX_HISTORIAL);
     }
-    var copia = { historial: sesion.historial, estado: Object.assign({}, sesion.estado) };
-    delete copia.estado.perfil;
-    guardarJson(CLAVE_SESION, copia);
-    guardarJson(CLAVE_PERFIL, sesion.estado.perfil || {});
   }
 
   function indiceActual() {
@@ -93,17 +73,17 @@
         sesion.estado.perfil = actual;
         if (par[0] === "nombre") sesion.estado.nombre = null;
         if (par[0] === "localidad") sesion.estado.localidad = null;
-        guardarSesion();
+        limitarHistorial();
         renderMemoria();
         var msgE = $("chat-estado");
-        if (msgE) msgE.textContent = "Dato borrado de este navegador.";
+        if (msgE) msgE.textContent = "Dato borrado de esta conversación.";
       });
       li.appendChild(btn);
       ul.appendChild(li);
     });
     if (!alguno) {
       var liVacio = el("li");
-      liVacio.appendChild(el("span", null, "Todavía no recuerdo ningún dato tuyo. Cuéntame tu nombre, tu localidad o qué estudias y lo recuerdo solo aquí."));
+      liVacio.appendChild(el("span", null, "Todavía no recuerdo ningún dato tuyo en esta conversación. Cuéntame tu nombre, tu localidad o qué estudias y lo recuerdo solo mientras esta pestaña esté abierta."));
       ul.appendChild(liVacio);
     }
   }
@@ -149,7 +129,7 @@
         var entrada = $("chat-texto");
         entrada.placeholder = "Escribe la respuesta que quieres enseñar para «" + preguntaDelUsuario + "»…";
         entrada.focus();
-        $("chat-estado").textContent = "Modo enseñar: tu próximo mensaje se guardará SOLO en este navegador como respuesta para esa pregunta. Cancela escribiendo «cancelar».";
+        $("chat-estado").textContent = "Modo enseñar: tu próximo mensaje valdrá SOLO en esta conversación abierta como respuesta para esa pregunta. Cancela escribiendo «cancelar».";
       });
       burbujaEl.appendChild(btnEns);
     }
@@ -180,7 +160,7 @@
       if (extra.crisis) turno.crisis = true;
     }
     sesion.historial.push(turno);
-    guardarSesion();
+    limitarHistorial();
     return turno;
   }
 
@@ -190,7 +170,6 @@
     var norm = window.ChatCore.normalizar(pregunta);
     ensenadas = ensenadas.filter(function (e) { return e.preguntaNorm !== norm; });
     ensenadas.push({ pregunta: pregunta.trim(), preguntaNorm: norm, respuesta: respuesta.trim() });
-    guardarJson(CLAVE_ENSENADAS, ensenadas);
     return { ok: true };
   }
 
@@ -227,11 +206,11 @@
       agregarTurno("tu", texto, null);
       var f1 = guardarEnsenanza(preguntaPendiente, texto);
       var resp1 = f1.ok
-        ? "¡Aprendido! Desde ahora, si dices «" + preguntaPendiente + "» te respondo eso. Quedó guardado solo en este navegador."
+        ? "¡Aprendido! Desde ahora, si dices «" + preguntaPendiente + "» te respondo eso. Vale solo en esta conversación abierta: al recargar o cerrar se pierde."
         : "No lo guardé: " + f1.motivo;
       agregarTurno("bot", resp1, null);
       pintarHistorial();
-      estadoMsg.textContent = f1.ok ? "Enseñanza guardada localmente. Nada salió a la red." : "Enseñanza rechazada y no guardada.";
+      estadoMsg.textContent = f1.ok ? "Enseñanza activa solo en esta conversación. Nada salió a la red." : "Enseñanza rechazada y no guardada.";
       return;
     }
 
@@ -241,11 +220,11 @@
       agregarTurno("tu", texto, null);
       var f2 = guardarEnsenanza(ens.pregunta, ens.respuesta);
       var resp2 = f2.ok
-        ? "¡Aprendido! Cuando digas «" + ens.pregunta + "», te respondo «" + ens.respuesta + "». Guardado solo en este navegador."
+        ? "¡Aprendido! Cuando digas «" + ens.pregunta + "», te respondo «" + ens.respuesta + "». Vale solo en esta conversación abierta: al recargar o cerrar se pierde."
         : "No lo guardé: " + f2.motivo;
       agregarTurno("bot", resp2, null);
       pintarHistorial();
-      estadoMsg.textContent = f2.ok ? "Enseñanza guardada localmente. Nada salió a la red." : "Enseñanza rechazada y no guardada.";
+      estadoMsg.textContent = f2.ok ? "Enseñanza activa solo en esta conversación. Nada salió a la red." : "Enseñanza rechazada y no guardada.";
       return;
     }
 
@@ -253,12 +232,12 @@
     agregarTurno("tu", texto, null);
     var respuesta = window.ChatCore.responder(texto, sesion.estado, ensenadas, datosTM, memoriaEntries, datosInst, indiceActual());
     agregarTurno("bot", respuesta.texto, respuesta);
-    guardarSesion();
+    limitarHistorial();
     pintarHistorial();
     if (respuesta.crisis) {
       estadoMsg.textContent = "Tu seguridad va primero: usa los canales oficiales de la guía que te mostré arriba.";
     } else if (respuesta.intencion === "ensenada") {
-      estadoMsg.textContent = "Respondió con una enseñanza guardada en este navegador (sin conexión).";
+      estadoMsg.textContent = "Respondió con una enseñanza de esta conversación abierta (sin conexión).";
     } else {
       estadoMsg.textContent = "";
     }
@@ -273,7 +252,7 @@
     document.querySelectorAll(".personalidad-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         sesion.estado.personalidad = btn.getAttribute("data-personalidad");
-        guardarSesion();
+        limitarHistorial();
         pintarPersonalidad();
         var aviso = sesion.estado.personalidad === "terapeuta"
           ? "Personalidad: Terapeuta: humor genérico sin insultos protegidos y sin chistes ante crisis."
@@ -293,36 +272,39 @@
     });
 
     $("btn-limpiar-chat").addEventListener("click", function () {
-      /* Limpiar conversa: borra historial y contexto corto (ultimos/pendientes), NO el perfil ni lo ensenado. */
-      var perActual = sesion.estado.perfil || {};
+      /* Limpiar = olvidar todo lo individual de esta conversacion: historial, perfil,
+         contexto/pendientes y lo ensenado en ella. Nada queda en ningun almacenamiento. */
       var persActual = sesion.estado.personalidad;
       sesion.historial = [];
-      sesion.estado = {
-        nombre: perActual.nombre || null,
-        personalidad: persActual,
-        ultimos: {},
-        perfil: perActual,
-        localidad: perActual.localidad || null
-      };
+      sesion.estado = { nombre: null, personalidad: persActual, ultimos: {}, perfil: {} };
+      ensenadas = [];
       ensenanzaPendiente = null;
-      guardarSesion();
       pintarHistorial();
-      $("chat-estado").textContent = "Conversación limpia. Tu perfil recordado y lo enseñado no se borraron; usa el panel de memoria para borrarlos.";
+      var avisoLimpio = persActual === "terapeuta"
+        ? "Conversación limpia. Olvidé todo lo de esta conversación, también lo enseñado en ella."
+        : "¡Conversación limpia! Olvidé todo lo de esta conversación, también lo enseñado en ella.";
+      agregarTurno("bot", avisoLimpio, null);
+      pintarHistorial();
+      $("chat-estado").textContent = "";
     });
 
     $("btn-borrar-memoria").addEventListener("click", function () {
       sesion.estado.perfil = {};
       sesion.estado.nombre = null;
       sesion.estado.localidad = null;
-      guardarSesion();
+      sesion.estado.ultimos = {};
+      sesion.estado.ultimaFicha = null;
+      sesion.estado.ultimaEstacionId = null;
+      sesion.estado.ultimoDestinoId = null;
+      sesion.estado.pendienteRuta = null;
       renderMemoria();
-      $("chat-estado").textContent = "Todo lo que el bot recordaba de ti en este navegador quedó borrado.";
+      $("chat-estado").textContent = "Todo lo que el bot recordaba de ti en esta conversación quedó olvidado.";
     });
 
     $("btn-borrar-ensenadas").addEventListener("click", function () {
       ensenadas = [];
-      guardarJson(CLAVE_ENSENADAS, ensenadas);
-      $("chat-estado").textContent = "Lo enseñado se borró de este navegador. El bot vuelve a sus reglas base.";
+      ensenanzaPendiente = null;
+      $("chat-estado").textContent = "Lo enseñado en esta conversación se olvidó. El bot vuelve a sus reglas base.";
     });
 
     if (!sesion.historial.length) {

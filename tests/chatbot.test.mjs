@@ -294,6 +294,17 @@ for (const pers of ["amigo", "terapeuta"]) {
   ok(rSinTodo.intencion === "autopregunta-dato" && !/Kennedy|enfermeria/.test(rSinTodo.texto),
     "borrar todo lo recordado: «y de mi?» vuelve a pedir un dato concreto");
 
+  /* Regla webapp publica: recargar = estado nuevo vacio (simulacion de recarga/cierre). */
+  const estRecarga = estadoBase("amigo");
+  const rRecarga = responder("como me llamo?", estRecarga, [], datosTM3, memoria3, inst3, indice3);
+  ok((rRecarga.intencion === "autopregunta-dato" || rRecarga.intencion === "memoria-nombre") && !/Ana/.test(rRecarga.texto) && /nombre/i.test(rRecarga.texto),
+    "recarga simulada: «como me llamo?» ya no sabe el nombre y lo pide de nuevo (sin persistencia individual)");
+  const ensenadaSesion = [{ preguntaNorm: "hola que onda", respuesta: "que onda parcero" }];
+  ok(responder("hola que onda", estadoBase("amigo"), ensenadaSesion, datosTM3, memoria3, inst3, indice3).intencion === "ensenada",
+    "misma sesion: lo ensenado en la conversacion abierta si responde");
+  ok(responder("hola que onda", estadoBase("amigo"), [], datosTM3, memoria3, inst3, indice3).intencion !== "ensenada",
+    "recarga simulada: lo ensenado no sobrevive (lista nueva vacia)");
+
   const sinMem = responder("y de mi?", estadoBase("amigo"), [], datosTM3, memoria3, inst3, indice3);
   ok(sinMem.intencion === "autopregunta-dato" && !/enseñ|manual/i.test(sinMem.texto),
     "sin memoria: «y de mi?» pide un solo dato concreto y no ofrece ensenar");
@@ -352,9 +363,11 @@ for (const pers of ["amigo", "terapeuta"]) {
   ok(html.includes('data-modulo="chat"') && html.includes('id="chat-texto"') && html.includes('id="btn-limpiar-chat"'), "seccion Chat con entrada, limpiar y navegador de modulos");
   ok(html.includes("Un asistente conversacional Offline") && html.includes("cero consumo de datos"), "etiqueta honesta visible en la UI");
   ok(html.includes('data-personalidad="terapeuta"') && html.includes('data-personalidad="amigo"'), "dos personalidades seleccionables");
-  ok(html.includes('id="memoria-lista"') && html.includes('id="btn-borrar-memoria"'), "panel visible «Lo que recuerda de ti» con borrado total");
+  ok(html.includes('id="memoria-lista"') && html.includes('id="btn-borrar-memoria"') && html.includes("En esta conversación"), "panel visible «En esta conversación» (volatil) con olvido total");
   const fuenteChatJs = readFileSync(join(root, "js", "chat.js"), "utf8");
-  ok(fuenteChatJs.includes("bogota-webapp:chat-perfil"), "perfil persistido en clave separada de localStorage");
+  const fuenteChatCore = readFileSync(join(root, "js", "chat-core.js"), "utf8");
+  ok(!/localStorage|sessionStorage|IndexedDB|chat-perfil|chat-sesion|chat-ensenadas/.test(fuenteChatJs) && !/localStorage|sessionStorage|IndexedDB/.test(fuenteChatCore),
+    "cero persistencia individual del chat: sin claves de almacenamiento en chat.js ni chat-core.js");
   const orden = {
     instalar: html.indexOf('id="btn-instalar"'),
     chat: html.indexOf('id="chat"'),

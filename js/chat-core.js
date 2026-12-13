@@ -59,7 +59,7 @@
     amigo: {
       saludo: ["¡Hola! Qué bueno verte por aquí. ¿En qué te ayudo hoy?", "¡Hola!", "¡Hey! Hola, hola. Cuéntame, ¿qué necesitas?"],
       despedida: ["¡Chao! Que te vaya bien. Aquí estoy cuando vuelvas.", "Nos vemos. ¡Cuídate mucho!", "¡Bye! Pásala bien."],
-      quienEres: ["Soy un bot de reglas offline, estilo chatbot conversacional de los 2000. No soy IA generativa ni psicólogo: respondo con patrones y con lo que me enseñes en este navegador.", "Soy tu bot de reglas de Bogotá: sin internet, sin modelo descargado. Me enseñaron a responder patrones en español y a derivarte a las fichas oficiales."],
+      quienEres: ["Soy un bot de reglas offline, estilo chatbot conversacional de los 2000. No soy IA generativa ni psicólogo: respondo con patrones y con lo que me enseñes en esta conversación abierta.", "Soy tu bot de reglas de Bogotá: sin internet, sin modelo descargado. Me enseñaron a responder patrones en español y a derivarte a las fichas oficiales."],
       comoEstas: ["Estoy bien, gracias por preguntar. ¿Y tú cómo estás?", "Aquí, funcionando con mis reglas. ¿Qué necesitas?"],
       chiste: [
         "¿Por qué el libro de matemáticas estaba triste? Porque tenía demasiados problemas.",
@@ -534,7 +534,7 @@
     }
 
     /* 2b) Perfil de sesion: extrae slots explicitos (nombre, localidad, estudio, ocupacion, edad).
-       Nada se infiere de otras fuentes; vive solo en la sesion/localStorage del navegador. */
+       Nada se infiere de otras fuentes; vive solo en la memoria volatil de esta pestana abierta y se pierde al recargar o cerrar. */
     extraerPerfil(norm, estado);
 
     /* 3) Memoria: el usuario dice su nombre. */
@@ -751,7 +751,7 @@
       if (per.edad) partesPerfil.push("tienes " + per.edad + " años");
       if (partesPerfil.length) {
         return {
-          texto: "De ti recuerdo, en esta sesión: " + partesPerfil.join(", ") + ". Solo está guardado en este navegador; puedes borrarlo en el panel «Lo que recuerda de ti» del chat.",
+          texto: "De ti recuerdo, en esta conversación: " + partesPerfil.join(", ") + ". Nada de esto se guarda fuera de esta pestaña: al recargar o cerrar se pierde; puedes borrarlo en el panel «En esta conversación» del chat.",
           intencion: "autopregunta"
         };
       }
