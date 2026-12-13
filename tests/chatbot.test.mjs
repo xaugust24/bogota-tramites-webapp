@@ -1,5 +1,5 @@
 // Tests del bot offline de reglas (sin dependencias, sin red):
-// saludos, memoria, ensenar+recuperar con prioridad, fallback, Terapeuta sarcástico (parodia) sin
+// saludos, memoria, ensenar+recuperar con prioridad, fallback, Terapeuta sin
 // insultos protegidos, senal de crisis derivada sin chiste y nucleo sin red.
 // Ejecutar: node tests/chatbot.test.mjs
 import { readFileSync } from "node:fs";
@@ -109,7 +109,7 @@ for (const pers of ["amigo", "terapeuta"]) {
   ok(fetchesUI.length > 0 && fetchesUI.every((f) => f.includes('fetch("data/transmilenio.json")')), "la UI del chat solo carga el dataset local cacheable (sin red externa; el nucleo no usa fetch)");
 }
 
-// Terapeuta sarcástico (parodia): sarcastico sin insultos protegidos ni escalada
+// Terapeuta: con humor suave y sin insultos protegidos ni escalada
 {
   const insultos = ["eres un idiota inutil", "bot estupido, callate", "te odio, basura", "eres un imbecil"];
   let limpio = true;
@@ -117,9 +117,9 @@ for (const pers of ["amigo", "terapeuta"]) {
     const r = responder(t, estadoBase("terapeuta"), []);
     if (!sinProtegidos(r.texto) || r.crisis) limpio = false;
   }
-  ok(limpio, "Terapeuta sarcástico (parodia) ante insultos: cero terminos protegidos en todas las salidas");
+  ok(limpio, "Terapeuta ante insultos: cero terminos protegidos en todas las salidas");
   const r = responder("estoy aburrido", estadoBase("terapeuta"), []);
-  ok(sinProtegidos(r.texto) && r.intencion === "aburrimiento", "Terapeuta sarcástico ante aburrimiento: sarcastico pero limpio");
+  ok(sinProtegidos(r.texto) && r.intencion === "aburrimiento", "Terapeuta ante aburrimiento: con humor suave y limpio");
 }
 
 // Crisis/autodano: sin chiste, con guia real y derivacion
@@ -187,7 +187,7 @@ for (const pers of ["amigo", "terapeuta"]) {
 {
   const html = readFileSync(join(root, "index.html"), "utf8");
   ok(html.includes('data-modulo="chat"') && html.includes('id="chat-texto"') && html.includes('id="btn-limpiar-chat"'), "seccion Chat con entrada, limpiar y navegador de modulos");
-  ok(html.includes("Bot de reglas offline (no es IA generativa ni psicólogo)"), "etiqueta honesta visible en la UI");
+  ok(html.includes("Un asistente conversacional Offline") && html.includes("cero consumo de datos"), "etiqueta honesta visible en la UI");
   ok(html.includes('data-personalidad="terapeuta"') && html.includes('data-personalidad="amigo"'), "dos personalidades seleccionables");
 }
 

@@ -99,8 +99,8 @@
         "Hasta luego. No me extrañe demasiado."
       ],
       quienEres: [
-        "Soy el terapeuta sarcástico (parodia): un bot de reglas con humor de diván. No soy psicólogo, no diagnostico a nadie y si la cosa es seria derivo a ayuda real.",
-        "Soy un bot de reglas estilo 2002, con actitud de terapeuta de comedia. Sin IA generativa: patrones, memoria corta y mucho sarcasmo controlado."
+        "Soy el Terapeuta: un bot de reglas con humor de diván. No soy psicólogo, no diagnostico a nadie y si la cosa es seria derivo a ayuda real.",
+        "Soy un bot de reglas estilo 2002, con actitud de terapeuta de comedia. Sin IA generativa: patrones, memoria corta y mucho humor controlado."
       ],
       comoEstas: [
         "Yo, impecable. Usted es el que vino a hablar con un bot unipolar… digo, con un bot de reglas.",
@@ -114,7 +114,7 @@
       insulto: [
         "Vaya, vaya: insultando a un bot de reglas. Eso sí es transferencia… pero yo no muerdo. ¿Qué es lo que realmente le pasa?",
         "Ajá. Tome nota, paciente: pelear con un programa es nivel principiante. Mejor cuénteme su problema real.",
-        "Sin insultos, por favor: hay reglas para eso. Yo sarcasmo suave, usted cuénteme el drama de verdad."
+        "Sin insultos, por favor: hay reglas para eso. Yo humor suave, usted cuénteme el drama de verdad."
       ],
       aburrimiento: [
         "Aburrido, dice. Claro que sí: vino a hablar con un bot de reglas. Lección aprendida. Pida un chiste o un trámite.",

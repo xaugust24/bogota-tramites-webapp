@@ -202,7 +202,7 @@
         guardarSesion();
         pintarPersonalidad();
         var aviso = sesion.estado.personalidad === "terapeuta"
-          ? "Personalidad: Terapeuta sarcástico (parodia): humor genérico sin insultos protegidos y sin chistes ante crisis."
+          ? "Personalidad: Terapeuta: humor genérico sin insultos protegidos y sin chistes ante crisis."
           : "Personalidad: Amigo, cercano y juguetón (estilo chatbot conversacional de los 2000).";
         agregarTurno("bot", aviso, null);
         pintarHistorial();
@@ -235,7 +235,7 @@
 
     if (!sesion.historial.length) {
       agregarTurno("bot", sesion.estado.personalidad === "terapeuta"
-        ? "Hola. Soy el terapeuta sarcástico (parodia), un bot de reglas offline (no psicólogo). Cuénteme qué necesita… o enséñeme algo con «aprende: … -> …»."
+        ? "Hola. Soy el Terapeuta, un bot de reglas offline (no psicólogo). Cuénteme qué necesita… o enséñeme algo con «aprende: … -> …»."
         : "¡Hola! Soy un bot de reglas offline estilo chatbot conversacional de los 2000 (no IA generativa). Escríbeme, pregúntame por un trámite o por cómo llegar en TransMilenio, o enséñame con «aprende: hola -> que onda».", null);
       pintarHistorial();
     }
