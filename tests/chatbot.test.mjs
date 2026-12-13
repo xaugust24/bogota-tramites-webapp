@@ -106,7 +106,31 @@ for (const pers of ["amigo", "terapeuta"]) {
   ok(!/fetch\s*\(|XMLHttpRequest|require\s*\(|\bimport\s*\(/.test(fuente), "el nucleo no importa ni llama red (sin fetch/XHR/require; las URL de accion solo se abren al tocarlas)");
   const fuenteUI = readFileSync(join(root, "js", "chat.js"), "utf8");
   const fetchesUI = fuenteUI.match(/\bfetch\s*\([^)]*\)/g) || [];
-  ok(fetchesUI.length > 0 && fetchesUI.every((f) => /fetch\("data\//.test(f)), "la UI del chat solo carga datasets locales cacheables data/* (sin red externa; el nucleo no usa fetch)");
+  /* Unico permiso de red de la interfaz: datasets locales data/* y la ruta RELATIVA del proxy
+     api/simsimi/talk (mismo origen). Ninguna URL absoluta, ninguna credencial en el navegador. */
+  ok(
+    fetchesUI.length > 0 &&
+      fetchesUI.every((f) => /fetch\("data\//.test(f) || /fetch\("api\/simsimi\/talk"/.test(f)),
+    "la UI del chat solo carga datasets locales data/* y, con el modo en linea encendido, la ruta relativa api/simsimi/talk"
+  );
+  ok(
+    !/x-api-key|SIMSIMI_API_KEY|wsapi\.simsimi\.com/.test(fuenteUI),
+    "la clave y la URL del proveedor NUNCA estan en el navegador (viven solo en el proxy del servidor)"
+  );
+}
+
+// Modo en linea (opcional y apagado por defecto): solo conversacion abierta sin resolver
+{
+  const { puedeConsultarOnline } = core;
+  const abierto = responder("zxqw plmn bvcd", estadoBase("amigo"), []);
+  ok(puedeConsultarOnline(abierto) === true, "modo en linea: el fallback sin crisis si puede consultar el proveedor");
+  const crisis = responder("quiero matarme", estadoBase("amigo"), []);
+  ok(puedeConsultarOnline(crisis) === false, "modo en linea: una senal de crisis NUNCA sale al proveedor");
+  const ruta = responder("como llego de suba a bosa", estadoBase("amigo"), [], null, null, null, null);
+  ok(puedeConsultarOnline(ruta) === false, "modo en linea: una ruta TransMilenio se resuelve local (grafo verificado)");
+  const saludo = responder("hola", estadoBase("amigo"), []);
+  ok(puedeConsultarOnline(saludo) === false, "modo en linea: un saludo reconocido tampoco sale al proveedor");
+  ok(puedeConsultarOnline(null) === false && puedeConsultarOnline(undefined) === false, "modo en linea: sin respuesta local no consulta nada");
 }
 
 // Terapeuta: con humor suave y sin insultos protegidos ni escalada

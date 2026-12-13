@@ -514,6 +514,13 @@
     };
   }
 
+  /* El motor local decide ANTES de cualquier red. Solo la conversacion abierta que el motor
+     no pudo resolver ("fallback") puede consultar el modo en linea si la persona lo enciende.
+     Crisis, rutas, tramites, conteos, fichas, memoria compartida y ensenanza exacta NUNCA salen. */
+  function puedeConsultarOnline(respuesta) {
+    return !!respuesta && respuesta.intencion === "fallback" && !respuesta.crisis;
+  }
+
   function responder(mensaje, estado, ensenadas, datosTM, memoria, datosInst, indiceFichas) {
     estado = estado || { nombre: null, personalidad: "amigo", ultimos: {} };
     estado.personalidad = (estado.personalidad === "terapeuta" || estado.personalidad === "terapeuta") ? "terapeuta" : "amigo";
@@ -956,6 +963,7 @@
     buscarMemory: buscarMemory,
     conocerRutasMemory: conocerRutasMemory,
     buscarEnFichas: buscarEnFichas,
+    puedeConsultarOnline: puedeConsultarOnline,
     URL_PLANIFICADOR: URL_PLANIFICADOR
   };
   global.ChatCore = api;

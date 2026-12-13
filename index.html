@@ -273,6 +273,12 @@
         <button type="button" class="personalidad-btn" data-personalidad="terapeuta" aria-pressed="false">Terapeuta</button>
       </div>
     </div>
+    <div class="chat-pers chat-online">
+      <span class="control-label">Modo en línea:</span>
+      <button type="button" id="btn-modo-online" class="secundario-btn" aria-pressed="false">Apagado (100% offline)</button>
+      <p id="aviso-modo-online" class="ayuda" hidden><strong>En línea:</strong> tus mensajes de chat conversacional saldrán a un proveedor externo; apágalo para volver a 100% offline. Crisis, rutas TransMilenio, trámites, conteos y fichas nunca salen del navegador.</p>
+      <p id="nota-modo-online" class="ayuda" hidden>En esta copia estática (GitHub Pages) no se incluye el proxy del modo en línea: queda desactivado por diseño y el chat sigue 100% local.</p>
+    </div>
     <div id="chat-log" class="chat-log" aria-live="polite" aria-label="Conversación con el bot"></div>
     <form id="form-chat">
       <label for="chat-texto">Tu mensaje</label>

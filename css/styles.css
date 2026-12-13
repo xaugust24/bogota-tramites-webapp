@@ -388,6 +388,15 @@ section[data-modulo], [data-modulo] h2, [data-modulo] h3 { scroll-margin-top: 16
   color: var(--ink); border: 1px solid #b9d6e8; border-bottom-left-radius: 6px;
 }
 .chat-ensenar-btn { min-height: 44px; font-size: .85rem; padding: .3rem .8rem; margin-top: .3rem; }
+.chat-online { gap: .5rem; margin: .3rem 0 .1rem; }
+.chat-chip-origen {
+  display: inline-block; margin-top: .3rem; padding: .1rem .5rem;
+  border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .02em;
+  border: 1px solid rgba(255, 255, 255, .9);
+}
+.chip-local { background: rgba(31, 122, 58, .12); color: #1f7a3a; }
+.chip-online { background: rgba(20, 90, 180, .14); color: #145ab4; }
+.chip-consulta { background: rgba(122, 90, 20, .14); color: #7a5a14; }
 .memoria-panel { margin-top: .8rem; }
 .memoria-panel li { justify-content: space-between; align-items: center; }
 .badge.error { color: #8a1226; border-color: #b4233f; background: linear-gradient(180deg, #fff1f5, #ffb3c2); }
